@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "entity": "clientes",
+    "endpoint": "POST /api/v1/auth/register",
+    "auth": "PUBLIC"
+  },
+  "data": [
+    {
+      "name": "Andrea Castillo Vargas",
+      "email": "andrea.castillo@example.com",
+      "password": "CustomerSecure2026!",
+      "phone": "+51 984120301",
+      "documentType": "DNI",
+      "documentNumber": "74829103"
+    },
+    {
+      "name": "Luis Fernando Rojas Mejía",
+      "email": "luis.rojas@example.com",
+      "password": "CustomerSecure2026!",
+      "phone": "+51 991234567",
+      "documentType": "DNI",
+      "documentNumber": "71543289"
+    },
+    {
+      "name": "Inversiones TechLima S.A.C.",
+      "email": "compras@techlima.pe",
+      "password": "CustomerSecure2026!",
+      "phone": "+51 945678123",
+      "documentType": "RUC",
+      "documentNumber": "20604589123"
+    },
+    {
+      "name": "Gabriela Salazar Núñez",
+      "email": "gabriela.salazar@example.com",
+      "password": "CustomerSecure2026!",
+      "phone": "+51 962345789",
+      "documentType": "DNI",
+      "documentNumber": "76321984"
+    },
+    {
+      "name": "Estudio Creativo PixelPro E.I.R.L.",
+      "email": "gerencia@pixelpro.pe",
+      "password": "CustomerSecure2026!",
+      "phone": "+51 951827364",
+      "documentType": "RUC",
+      "documentNumber": "20609876541"
+    }
+  ]
+}

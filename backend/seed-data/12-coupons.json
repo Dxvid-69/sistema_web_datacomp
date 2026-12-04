@@ -1,0 +1,153 @@
+{
+  "_meta": {
+    "entity": "cupones",
+    "endpoint": "POST /api/v1/admin/coupons",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "code": "BIENVENIDO10",
+      "discountPercentage": 10,
+      "minimumPurchase": 150,
+      "maxUses": 500,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "DATACOMP15",
+      "discountPercentage": 15,
+      "minimumPurchase": 500,
+      "maxUses": 300,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "GAMER20",
+      "discountPercentage": 20,
+      "minimumPurchase": 1500,
+      "maxUses": 150,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "LAPTOP10",
+      "discountPercentage": 10,
+      "minimumPurchase": 1800,
+      "maxUses": 200,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "PERIFERICOS12",
+      "discountPercentage": 12,
+      "minimumPurchase": 200,
+      "maxUses": 400,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "CYBER25",
+      "discountPercentage": 25,
+      "minimumPurchase": 2500,
+      "maxUses": 100,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "COMPONENTES8",
+      "discountPercentage": 8,
+      "minimumPurchase": 350,
+      "maxUses": 350,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "REDES10",
+      "discountPercentage": 10,
+      "minimumPurchase": 250,
+      "maxUses": 250,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "VIP2026",
+      "discountPercentage": 18,
+      "minimumPurchase": 1000,
+      "maxUses": 120,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "OFICINA10",
+      "discountPercentage": 10,
+      "minimumPurchase": 800,
+      "maxUses": 200,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "TECH12",
+      "discountPercentage": 12,
+      "minimumPurchase": 400,
+      "maxUses": 300,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "TECH2026",
+      "discountPercentage": 10,
+      "minimumPurchase": 100,
+      "maxUses": 500,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "GAMER15",
+      "discountPercentage": 15,
+      "minimumPurchase": 300,
+      "maxUses": 300,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "ESTUDIANTE10",
+      "discountPercentage": 10,
+      "minimumPurchase": 300,
+      "maxUses": 400,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "PROBUILD15",
+      "discountPercentage": 15,
+      "minimumPurchase": 2000,
+      "maxUses": 150,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "ACCESORIOS10",
+      "discountPercentage": 10,
+      "minimumPurchase": 80,
+      "maxUses": 600,
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "code": "NAVIDAD18",
+      "discountPercentage": 18,
+      "minimumPurchase": 900,
+      "maxUses": 200,
+      "startDate": "2026-11-01T00:00:00.000Z",
+      "endDate": "2027-01-15T23:59:59.000Z"
+    },
+    {
+      "code": "EXPIRADO50",
+      "discountPercentage": 50,
+      "minimumPurchase": 100,
+      "maxUses": 10,
+      "startDate": "2025-01-01T00:00:00.000Z",
+      "endDate": "2025-12-31T23:59:59.000Z"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "_meta": {
+    "entity": "proveedores",
+    "endpoint": "POST /api/v1/admin/suppliers",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "name": "Ingram Micro Perú S.A.",
+      "ruc": "20100047218",
+      "phone": "+51 1 614-4800",
+      "email": "ventas.pe@ingrammicro.com",
+      "address": "Av. El Derby 254, Santiago de Surco, Lima",
+      "contact": "Fernando Paredes"
+    },
+    {
+      "name": "Deltron Computer Wholesalers S.A.",
+      "ruc": "20212331377",
+      "phone": "+51 1 415-0101",
+      "email": "corporativo@deltron.com.pe",
+      "address": "Calle Raúl Rebagliati 170, La Victoria, Lima",
+      "contact": "María Elena Castro"
+    },
+    {
+      "name": "Intcomex Perú S.A.C.",
+      "ruc": "20386851672",
+      "phone": "+51 1 619-9500",
+      "email": "pedidos@intcomex.com",
+      "address": "Av. Argentina 2833, Callao",
+      "contact": "Ricardo Benavides"
+    },
+    {
+      "name": "Máxima Internacional S.A.",
+      "ruc": "20101973922",
+      "phone": "+51 1 442-0500",
+      "email": "canal.mayorista@maxima.com.pe",
+      "address": "Av. República de Panamá 3535, San Isidro, Lima",
+      "contact": "Claudia Mendoza"
+    },
+    {
+      "name": "Grupo Deltron Distribución Sur S.A.C.",
+      "ruc": "20554128901",
+      "phone": "+51 54 281-400",
+      "email": "sur@deltron.com.pe",
+      "address": "Av. Ejército 710, Yanahuara, Arequipa",
+      "contact": "Jorge Luis Quispe"
+    },
+    {
+      "name": "Tecnología y Representaciones Andinas S.A.C.",
+      "ruc": "20601234561",
+      "phone": "+51 1 480-2100",
+      "email": "comercial@tecrandina.pe",
+      "address": "Av. Javier Prado Este 4200, Surco, Lima",
+      "contact": "Paola Villanueva"
+    },
+    {
+      "name": "ASUS Distribution Partner Perú S.A.C.",
+      "ruc": "20604981234",
+      "phone": "+51 1 702-4410",
+      "email": "b2b@asuspartner.pe",
+      "address": "Av. Pardo y Aliaga 640, San Isidro, Lima",
+      "contact": "Diego Salazar"
+    },
+    {
+      "name": "Importaciones Periféricos Pro S.A.C.",
+      "ruc": "20605519872",
+      "phone": "+51 1 424-7780",
+      "email": "mayorista@perifericospro.pe",
+      "address": "Av. Garcilaso de la Vega 1251, Cercado de Lima",
+      "contact": "Héctor Morales"
+    },
+    {
+      "name": "Soluciones de Redes y Conectividad Perú S.R.L.",
+      "ruc": "20541827364",
+      "phone": "+51 1 512-3340",
+      "email": "ventas@redesconectividad.pe",
+      "address": "Av. Tomás Marsano 2145, Surquillo, Lima",
+      "contact": "Lucía Fernández"
+    },
+    {
+      "name": "Componentes Gaming LATAM S.A.C.",
+      "ruc": "20608834129",
+      "phone": "+51 1 628-9100",
+      "email": "supply@gaminglatam.pe",
+      "address": "Av. Caminos del Inca 1325, Surco, Lima",
+      "contact": "Andrés Cárdenas"
+    },
+    {
+      "name": "Lenovo Commercial Channels Perú S.A.",
+      "ruc": "20512987654",
+      "phone": "+51 1 611-7200",
+      "email": "canales@lenovoperu.pe",
+      "address": "Av. Víctor Andrés Belaunde 147, San Isidro, Lima",
+      "contact": "Valeria Soto"
+    },
+    {
+      "name": "HP Enterprise & Personal Systems Perú S.R.L.",
+      "ruc": "20100128056",
+      "phone": "+51 1 411-2000",
+      "email": "distribucion@hpperu.pe",
+      "address": "Av. Canaval y Moreyra 480, San Isidro, Lima",
+      "contact": "Martín Herrera"
+    },
+    {
+      "name": "Samsung Electronics Perú Mayorista S.A.",
+      "ruc": "20300263578",
+      "phone": "+51 1 700-3500",
+      "email": "b2b.it@samsungperu.pe",
+      "address": "Av. Rivera Navarrete 501, San Isidro, Lima",
+      "contact": "Soledad Rivas"
+    },
+    {
+      "name": "Kingston Memory & Storage LATAM S.A.C.",
+      "ruc": "20603329104",
+      "phone": "+51 1 640-1890",
+      "email": "orders@kingstonperu.pe",
+      "address": "Jr. Domingo Orué 640, Surquillo, Lima",
+      "contact": "Ernesto Chávez"
+    },
+    {
+      "name": "Logitech & Gaming Gear Imports S.A.C.",
+      "ruc": "20607112458",
+      "phone": "+51 1 495-6120",
+      "email": "canal@logitechimports.pe",
+      "address": "Av. Benavides 1944, Miraflores, Lima",
+      "contact": "Daniela Ortiz"
+    },
+    {
+      "name": "MSI & NVIDIA Authorized Supply S.A.C.",
+      "ruc": "20609445210",
+      "phone": "+51 1 633-8200",
+      "email": "gpu.supply@msiperu.pe",
+      "address": "Av. Petit Thouars 2866, San Isidro, Lima",
+      "contact": "Gonzalo Lozano"
+    },
+    {
+      "name": "Accesorios y Protección Tech Perú E.I.R.L.",
+      "ruc": "20602198431",
+      "phone": "+51 1 348-9022",
+      "email": "pedidos@protecciontech.pe",
+      "address": "Av. Aviación 2985, San Borja, Lima",
+      "contact": "Karina Aguilar"
+    },
+    {
+      "name": "LG Display & Monitors Distribution S.A.",
+      "ruc": "20375755344",
+      "phone": "+51 1 418-0900",
+      "email": "monitores@lgdist.pe",
+      "address": "Av. República de Colombia 791, San Isidro, Lima",
+      "contact": "Renato Vargas"
+    }
+  ]
+}

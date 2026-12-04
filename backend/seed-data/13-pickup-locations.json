@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "entity": "sedes_retiro",
+    "endpoint": "POST /api/v1/admin/destinations/pickup-locations",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "name": "Datacomp Showroom San Isidro",
+      "department": "Lima",
+      "province": "Lima",
+      "district": "San Isidro",
+      "address": "Av. Rivera Navarrete 765, Local 102",
+      "reference": "A una cuadra de la estación Canaval y Moreyra",
+      "phone": "+51 1 442-8810",
+      "schedule": "Lun-Vie 9:30 AM - 7:30 PM / Sáb 10:00 AM - 6:00 PM"
+    },
+    {
+      "name": "Datacomp Punto Gamer Jockey Plaza",
+      "department": "Lima",
+      "province": "Lima",
+      "district": "Santiago de Surco",
+      "address": "Av. Javier Prado Este 4200, Nivel 2 - Módulo T-14",
+      "reference": "Zona Boulevard Tecnológico",
+      "phone": "+51 1 437-9120",
+      "schedule": "Lun-Dom 10:00 AM - 9:30 PM"
+    }
+  ]
+}

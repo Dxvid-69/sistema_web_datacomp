@@ -1,0 +1,351 @@
+{
+  "_meta": {
+    "entity": "compras",
+    "endpoint": "POST /api/v1/admin/purchases",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "number": "OC-2026-0001",
+      "supplierRuc": "20100047218",
+      "currency": "PEN",
+      "note": "Reposición de inventario Ingram Micro Perú S.A. - Lote 1",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "LPG-ASU-001",
+          "quantity": 6,
+          "unitCost": 3326
+        },
+        {
+          "sku": "AUD-STE-001",
+          "quantity": 4,
+          "unitCost": 518
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0002",
+      "supplierRuc": "20212331377",
+      "currency": "PEN",
+      "note": "Reposición de inventario Deltron Computer Wholesalers S.A. - Lote 2",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "LPO-LEN-001",
+          "quantity": 7,
+          "unitCost": 2312
+        },
+        {
+          "sku": "TEC-RAZ-001",
+          "quantity": 5,
+          "unitCost": 339
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0003",
+      "supplierRuc": "20386851672",
+      "currency": "PEN",
+      "note": "Reposición de inventario Intcomex Perú S.A.C. - Lote 3",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "PCG-ASU-001",
+          "quantity": 8,
+          "unitCost": 3014
+        },
+        {
+          "sku": "LPG-HP-022",
+          "quantity": 6,
+          "unitCost": 3353
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0004",
+      "supplierRuc": "20101973922",
+      "currency": "PEN",
+      "note": "Reposición de inventario Máxima Internacional S.A. - Lote 4",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "LPO-LEN-001",
+          "quantity": 9,
+          "unitCost": 2312
+        },
+        {
+          "sku": "FUN-LEN-001",
+          "quantity": 7,
+          "unitCost": 42
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0005",
+      "supplierRuc": "20554128901",
+      "currency": "PEN",
+      "note": "Reposición de inventario Grupo Deltron Distribución Sur S.A.C. - Lote 5",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "MOU-LOG-001",
+          "quantity": 10,
+          "unitCost": 354
+        },
+        {
+          "sku": "CAB-COR-001",
+          "quantity": 4,
+          "unitCost": 23
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0006",
+      "supplierRuc": "20601234561",
+      "currency": "PEN",
+      "note": "Reposición de inventario Tecnología y Representaciones Andinas S.A.C. - Lote 6",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "AUD-STE-001",
+          "quantity": 6,
+          "unitCost": 518
+        },
+        {
+          "sku": "RAM-KIN-001",
+          "quantity": 5,
+          "unitCost": 167
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0007",
+      "supplierRuc": "20604981234",
+      "currency": "PEN",
+      "note": "Reposición de inventario ASUS Distribution Partner Perú S.A.C. - Lote 7",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "TEC-RAZ-001",
+          "quantity": 7,
+          "unitCost": 339
+        },
+        {
+          "sku": "SSD-SAM-001",
+          "quantity": 6,
+          "unitCost": 144
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0008",
+      "supplierRuc": "20605519872",
+      "currency": "PEN",
+      "note": "Reposición de inventario Importaciones Periféricos Pro S.A.C. - Lote 8",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "PCG-MSI-011",
+          "quantity": 8,
+          "unitCost": 3872
+        },
+        {
+          "sku": "GPU-NVI-001",
+          "quantity": 7,
+          "unitCost": 1142
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0009",
+      "supplierRuc": "20541827364",
+      "currency": "PEN",
+      "note": "Reposición de inventario Soluciones de Redes y Conectividad Perú S.R.L. - Lote 9",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "FUN-LEN-001",
+          "quantity": 9,
+          "unitCost": 42
+        },
+        {
+          "sku": "CPU-AMD-001",
+          "quantity": 4,
+          "unitCost": 674
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0010",
+      "supplierRuc": "20608834129",
+      "currency": "PEN",
+      "note": "Reposición de inventario Componentes Gaming LATAM S.A.C. - Lote 10",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "CAB-COR-001",
+          "quantity": 10,
+          "unitCost": 23
+        },
+        {
+          "sku": "ROU-ASU-001",
+          "quantity": 5,
+          "unitCost": 229
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0011",
+      "supplierRuc": "20512987654",
+      "currency": "PEN",
+      "note": "Reposición de inventario Lenovo Commercial Channels Perú S.A. - Lote 11",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "RAM-KIN-001",
+          "quantity": 6,
+          "unitCost": 167
+        },
+        {
+          "sku": "PCO-HP-012",
+          "quantity": 6,
+          "unitCost": 2495
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0012",
+      "supplierRuc": "20100128056",
+      "currency": "PEN",
+      "note": "Reposición de inventario HP Enterprise & Personal Systems Perú S.R.L. - Lote 12",
+      "action": "RECEIVE",
+      "items": [
+        {
+          "sku": "SSD-SAM-001",
+          "quantity": 7,
+          "unitCost": 144
+        },
+        {
+          "sku": "PCO-MSI-022",
+          "quantity": 7,
+          "unitCost": 1247
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0013",
+      "supplierRuc": "20300263578",
+      "currency": "PEN",
+      "note": "Reposición de inventario Samsung Electronics Perú Mayorista S.A. - Lote 13",
+      "action": "PENDING",
+      "items": [
+        {
+          "sku": "GPU-NVI-001",
+          "quantity": 8,
+          "unitCost": 1142
+        },
+        {
+          "sku": "MON-SAM-002",
+          "quantity": 4,
+          "unitCost": 2339
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0014",
+      "supplierRuc": "20603329104",
+      "currency": "PEN",
+      "note": "Reposición de inventario Kingston Memory & Storage LATAM S.A.C. - Lote 14",
+      "action": "PENDING",
+      "items": [
+        {
+          "sku": "CPU-AMD-001",
+          "quantity": 9,
+          "unitCost": 674
+        },
+        {
+          "sku": "MOU-RAZ-012",
+          "quantity": 5,
+          "unitCost": 428
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0015",
+      "supplierRuc": "20607112458",
+      "currency": "PEN",
+      "note": "Reposición de inventario Logitech & Gaming Gear Imports S.A.C. - Lote 15",
+      "action": "PENDING",
+      "items": [
+        {
+          "sku": "ROU-ASU-001",
+          "quantity": 10,
+          "unitCost": 229
+        },
+        {
+          "sku": "MOU-COR-022",
+          "quantity": 6,
+          "unitCost": 381
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0016",
+      "supplierRuc": "20609445210",
+      "currency": "PEN",
+      "note": "Reposición de inventario MSI & NVIDIA Authorized Supply S.A.C. - Lote 16",
+      "action": "PENDING",
+      "items": [
+        {
+          "sku": "AUD-STE-001",
+          "quantity": 6,
+          "unitCost": 518
+        },
+        {
+          "sku": "LPG-ASU-001",
+          "quantity": 7,
+          "unitCost": 3326
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0017",
+      "supplierRuc": "20602198431",
+      "currency": "PEN",
+      "note": "Reposición de inventario Accesorios y Protección Tech Perú E.I.R.L. - Lote 17",
+      "action": "CANCEL",
+      "items": [
+        {
+          "sku": "AUD-LOG-011",
+          "quantity": 7,
+          "unitCost": 713
+        },
+        {
+          "sku": "LPO-LEN-001",
+          "quantity": 4,
+          "unitCost": 2312
+        }
+      ]
+    },
+    {
+      "number": "OC-2026-0018",
+      "supplierRuc": "20375755344",
+      "currency": "PEN",
+      "note": "Reposición de inventario LG Display & Monitors Distribution S.A. - Lote 18",
+      "action": "CANCEL",
+      "items": [
+        {
+          "sku": "MON-SAM-002",
+          "quantity": 8,
+          "unitCost": 2339
+        },
+        {
+          "sku": "PCG-ASU-001",
+          "quantity": 5,
+          "unitCost": 3014
+        }
+      ]
+    }
+  ]
+}

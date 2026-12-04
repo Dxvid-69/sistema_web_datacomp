@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "entity": "configuracion_tienda",
+    "endpoint": "PATCH /api/v1/settings/admin",
+    "auth": "ADMIN"
+  },
+  "data": {
+    "name": "Datacomp Perú",
+    "businessName": "DATACOMP PERU S.A.C.",
+    "ruc": "20601248911",
+    "contactEmail": "contacto@datacomp.pe",
+    "phone": "+51 1 424-8900",
+    "address": "Av. Garcilaso de la Vega 1348, CyberPlaza Int. 2B-108, Cercado de Lima",
+    "taxPercentage": 18,
+    "logoUrl": "https://datacomp.pe/assets/logo-datacomp.png",
+    "status": "ACTIVA"
+  }
+}

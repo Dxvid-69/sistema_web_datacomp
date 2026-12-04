@@ -1,0 +1,20 @@
+export declare enum Environment {
+    Development = "development",
+    Production = "production",
+    Test = "test"
+}
+export declare class EnvironmentVariables {
+    NODE_ENV: Environment;
+    PORT: number;
+    DATABASE_URL: string;
+    JWT_SECRET: string;
+    JWT_EXPIRATION: string;
+    JWT_REFRESH_SECRET: string;
+    JWT_REFRESH_EXPIRATION: string;
+    STRIPE_SECRET_KEY: string;
+    STRIPE_WEBHOOK_SECRET: string;
+    DATA_ENCRYPTION_KEY?: string;
+    STOCK_RESERVATION_TTL_MINUTES: number;
+    CORS_ORIGIN: string;
+}
+export declare function validateEnvironment(config: Record<string, unknown>): EnvironmentVariables;

@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "entity": "subcategorias",
+    "endpoint": "POST /api/v1/admin/subcategories",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "categoryName": "Laptops",
+      "name": "Laptops Gamer",
+      "description": "Portátiles con tarjetas gráficas dedicadas y pantallas de alta frecuencia."
+    },
+    {
+      "categoryName": "Laptops",
+      "name": "Laptops Oficina",
+      "description": "Ultrabooks y laptops ejecutivas ligeras para productividad y estudios."
+    },
+    {
+      "categoryName": "Computadoras",
+      "name": "Computadoras Gamer",
+      "description": "PCs de escritorio ensambladas con hardware de alto desempeño para juegos."
+    },
+    {
+      "categoryName": "Computadoras",
+      "name": "Computadoras Oficina",
+      "description": "Equipos de escritorio eficientes y silenciosos para empresas y hogar."
+    },
+    {
+      "categoryName": "Periféricos",
+      "name": "Mouse",
+      "description": "Mouse ópticos inalámbricos y cableados de alta precisión."
+    },
+    {
+      "categoryName": "Periféricos",
+      "name": "Audífonos",
+      "description": "Headsets gamer y audífonos profesionales con sonido envolvente."
+    },
+    {
+      "categoryName": "Periféricos",
+      "name": "Teclados",
+      "description": "Teclados mecánicos, ópticos y ergonómicos para gaming y oficina."
+    },
+    {
+      "categoryName": "Periféricos",
+      "name": "Monitores",
+      "description": "Monitores IPS, OLED y curvos de alta tasa de refresco y fidelidad de color."
+    },
+    {
+      "categoryName": "Accesorios",
+      "name": "Fundas",
+      "description": "Fundas acolchadas, mochilas y maletines protectores para laptops y periféricos."
+    },
+    {
+      "categoryName": "Accesorios",
+      "name": "Cables",
+      "description": "Cables HDMI 2.1, DisplayPort, USB-C de carga rápida y red Cat 6/7."
+    },
+    {
+      "categoryName": "Componentes",
+      "name": "Memorias RAM",
+      "description": "Módulos DDR4 y DDR5 de alta frecuencia para escritorio y portátiles."
+    },
+    {
+      "categoryName": "Componentes",
+      "name": "Almacenamiento",
+      "description": "Unidades SSD M.2 NVMe PCIe 4.0/5.0 y discos externos de alta velocidad."
+    },
+    {
+      "categoryName": "Componentes",
+      "name": "Tarjetas de Video",
+      "description": "GPUs dedicadas NVIDIA GeForce RTX y AMD Radeon RX."
+    },
+    {
+      "categoryName": "Componentes",
+      "name": "Procesadores",
+      "description": "CPUs Intel Core y AMD Ryzen para gaming, estaciones de trabajo y productividad."
+    },
+    {
+      "categoryName": "Redes",
+      "name": "Routers",
+      "description": "Routers Wi-Fi 6/6E/7 de alto alcance y sistemas Mesh."
+    }
+  ]
+}

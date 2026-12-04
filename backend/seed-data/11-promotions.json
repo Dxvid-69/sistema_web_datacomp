@@ -1,0 +1,201 @@
+{
+  "_meta": {
+    "entity": "producto_promociones",
+    "endpoint": "POST /api/v1/admin/promotions",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "sku": "LPG-ASU-003",
+      "name": "Oferta Relámpago Gamer #1",
+      "description": "Descuento promocional directo aplicable a Laptop Gamer ASUS TUF Gaming A15 16\" OLED 240Hz Intel Core Ultra 9 185H RTX 4080 12GB 32GB DDR5 2TB NVMe.",
+      "discountPercentage": 8,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "LPG-MSI-018",
+      "name": "Semana Tech DataComp #2",
+      "description": "Descuento promocional directo aplicable a Laptop Gamer MSI Pulse 16 AI 16\" OLED 240Hz Intel Core Ultra 9 185H RTX 4080 12GB 32GB DDR5 2TB NVMe.",
+      "discountPercentage": 10,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "LPO-LEN-003",
+      "name": "Descuento Especial Setup #3",
+      "description": "Descuento promocional directo aplicable a Laptop Oficina Lenovo IdeaPad Slim 5 15.6\" FHD IPS Intel Core i5-1335U 16GB DDR4 512GB SSD.",
+      "discountPercentage": 12,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "LPO-ASU-018",
+      "name": "Campaña Renovación Hardware #4",
+      "description": "Descuento promocional directo aplicable a Laptop Oficina ASUS ExpertBook B9 15.6\" FHD IPS Intel Core i5-1335U 16GB DDR4 512GB SSD.",
+      "discountPercentage": 15,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "PCG-ASU-003",
+      "name": "Liquidación Temporada #5",
+      "description": "Descuento promocional directo aplicable a Computadora Gamer ASUS TUF Gaming Build Pro AMD Ryzen 9 9900X RTX 4080 Super 16GB 64GB DDR5 2TB NVMe.",
+      "discountPercentage": 18,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "PCG-COR-018",
+      "name": "Promo Back to Office #6",
+      "description": "Descuento promocional directo aplicable a Computadora Gamer Corsair iCUE Certified 4000D AMD Ryzen 9 9900X RTX 4080 Super 16GB 64GB DDR5 2TB NVMe.",
+      "discountPercentage": 20,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "PCO-LEN-003",
+      "name": "Oferta Relámpago Gamer #7",
+      "description": "Descuento promocional directo aplicable a Computadora Oficina Lenovo IdeaCentre AIO 24 AMD Ryzen 7 Pro 8700G 32GB DDR5 1TB NVMe.",
+      "discountPercentage": 8,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "PCO-ASU-018",
+      "name": "Semana Tech DataComp #8",
+      "description": "Descuento promocional directo aplicable a Computadora Oficina ASUS ExpertCenter E5 AiO AMD Ryzen 7 Pro 8700G 32GB DDR5 1TB NVMe.",
+      "discountPercentage": 10,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "MOU-LOG-003",
+      "name": "Descuento Especial Setup #9",
+      "description": "Descuento promocional directo aplicable a Mouse Logitech G305 Lightspeed Ultraligero 54g 4000Hz Polling Rate.",
+      "discountPercentage": 12,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "MOU-STE-018",
+      "name": "Campaña Renovación Hardware #10",
+      "description": "Descuento promocional directo aplicable a Mouse SteelSeries Prime Neo Noir Ultraligero 54g 4000Hz Polling Rate.",
+      "discountPercentage": 15,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "AUD-STE-003",
+      "name": "Liquidación Temporada #11",
+      "description": "Descuento promocional directo aplicable a Audífonos SteelSeries Arctis Nova 5 Alámbricos 3.5mm Hi-Res con Almohadillas Memory Foam.",
+      "discountPercentage": 18,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "AUD-RAZ-018",
+      "name": "Promo Back to Office #12",
+      "description": "Descuento promocional directo aplicable a Audífonos Razer Opus X ANC Alámbricos 3.5mm Hi-Res con Almohadillas Memory Foam.",
+      "discountPercentage": 20,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "TEC-RAZ-003",
+      "name": "Oferta Relámpago Gamer #13",
+      "description": "Descuento promocional directo aplicable a Teclado Razer DeathStalker V2 Pro Compacto TKL Teclas PBT Double-Shot Negro.",
+      "discountPercentage": 8,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "TEC-COR-018",
+      "name": "Semana Tech DataComp #14",
+      "description": "Descuento promocional directo aplicable a Teclado Corsair K60 Pro Low Profile Compacto TKL Teclas PBT Double-Shot Negro.",
+      "discountPercentage": 10,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "MON-SAM-003",
+      "name": "Descuento Especial Setup #15",
+      "description": "Descuento promocional directo aplicable a Monitor Samsung Odyssey OLED G8 34\" UWQHD Curvo 165Hz Ultrawide.",
+      "discountPercentage": 12,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "MON-ASU-018",
+      "name": "Campaña Renovación Hardware #16",
+      "description": "Descuento promocional directo aplicable a Monitor ASUS ZenScreen MB166C 34\" UWQHD Curvo 165Hz Ultrawide.",
+      "discountPercentage": 15,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "FUN-LEN-003",
+      "name": "Liquidación Temporada #17",
+      "description": "Descuento promocional directo aplicable a Funda Lenovo Legion Armored Backpack Estuche Rígido EVA para Periféricos y Mouse.",
+      "discountPercentage": 18,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "FUN-ASU-018",
+      "name": "Promo Back to Office #18",
+      "description": "Descuento promocional directo aplicable a Funda ASUS ROG Ranger Carry Case Estuche Rígido EVA para Periféricos y Mouse.",
+      "discountPercentage": 20,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "CAB-COR-003",
+      "name": "Oferta Relámpago Gamer #19",
+      "description": "Descuento promocional directo aplicable a Cable Corsair HDMI 2.1 Ultra High Speed 2.0m 40Gbps Datos y Video 4K.",
+      "discountPercentage": 8,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "CAB-SAM-018",
+      "name": "Semana Tech DataComp #20",
+      "description": "Descuento promocional directo aplicable a Cable Samsung Cable Datos USB 3.2 Gen2 2.0m 40Gbps Datos y Video 4K.",
+      "discountPercentage": 10,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "RAM-KIN-003",
+      "name": "Descuento Especial Setup #21",
+      "description": "Descuento promocional directo aplicable a Memoria RAM Kingston FURY Impact SODIMM 32GB (2x16GB) DDR4 3600MHz CL18.",
+      "discountPercentage": 12,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "RAM-SAM-018",
+      "name": "Campaña Renovación Hardware #22",
+      "description": "Descuento promocional directo aplicable a Memoria RAM Samsung Pro Workstation DDR5 32GB (2x16GB) DDR4 3600MHz CL18.",
+      "discountPercentage": 15,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "SSD-SAM-003",
+      "name": "Liquidación Temporada #23",
+      "description": "Descuento promocional directo aplicable a Almacenamiento SSD Samsung 980 PRO con Disipador 2TB M.2 NVMe PCIe 5.0 12400 MB/s.",
+      "discountPercentage": 18,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "sku": "SSD-COR-018",
+      "name": "Promo Back to Office #24",
+      "description": "Descuento promocional directo aplicable a Almacenamiento SSD Corsair MP700 ELITE Gen5 2TB M.2 NVMe PCIe 5.0 12400 MB/s.",
+      "discountPercentage": 20,
+      "startsAt": "2026-01-01T00:00:00.000Z",
+      "endsAt": "2027-06-30T23:59:59.000Z"
+    }
+  ]
+}

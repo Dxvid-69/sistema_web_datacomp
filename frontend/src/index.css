@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --font-mono: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ============================================================== */
+  /* DATICOMP OFFICIAL BRAND PALETTE (Based on Definitive DC Logo)  */
+  /* ============================================================== */
+  
+  /* Predominant Obsidian Carbon / Pure High-Tech Black Foundation */
+  --color-dc-midnight: #09090B;      /* Base ultra oscura / canvas fondo */
+  --color-dc-deep: #121216;          /* Carbon corporativo profundo */
+  --color-dc-black: #050507;         /* Negro puro */
+  --color-dc-charcoal: #18181B;      /* Carbon de componentes y tarjetas */
+  --color-dc-graphite: #27272A;      /* Grafito intermedio */
+  --color-dc-surface: #F4F4F5;       /* Superficie suave neutra */
+
+  /* The Iconic 3D DC Sphere (Solar Fiery Red-Orange Accent) */
+  --color-dc-peach: #FFA07A;         /* Brillo especular superior de la esfera */
+  --color-dc-orange: #FF5500;        /* Naranja solar vibrante */
+  --color-dc-red: #FF3B1E;           /* Rojo fuego oficial característico de la esfera */
+  --color-dc-crimson: #DC2626;       /* Carmesí primario */
+  --color-dc-dark-red: #991B1B;      /* Límite de sombra esférica */
+
+  /* Cybernetic PCB Circuit Micro-traces */
+  --color-dc-cyan: #00D4FF;          /* Líneas de circuitos cian neón */
+  --color-dc-blue: #0099FF;          /* Nodos de circuito azul eléctrico */
+  --color-dc-pink: #FF1493;          /* Puntos de soldadura rosa neón */
+}
+
+:root {
+  --dc-gradient-brand: linear-gradient(135deg, #09090B 0%, #18181B 50%, #27272A 100%);
+  --dc-gradient-hero: linear-gradient(135deg, #09090B 0%, #111116 50%, #18181B 100%);
+  --dc-gradient-sphere: radial-gradient(circle at 35% 35%, #FFA040 0%, #FF3B1E 45%, #B30E00 80%, #680500 100%);
+}
+
+.bg-dc-brand {
+  background: var(--dc-gradient-brand);
+}
+
+.bg-dc-hero {
+  background: var(--dc-gradient-hero);
+}
+
+.bg-dc-sphere {
+  background: var(--dc-gradient-sphere);
+}
+
+.glow-dc-cyan {
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.glow-dc-red {
+  box-shadow: 0 0 15px rgba(255, 59, 30, 0.45);
+}
+
+.glow-dc-carbon {
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
+}
+
+*, ::before, ::after {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body, button, input, select, textarea {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Custom utility to completely hide scrollbars while maintaining scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+::selection {
+  background-color: #0066FF;
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background-color: #0066FF;
+  color: #FFFFFF;
+}

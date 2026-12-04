@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "entity": "marcas",
+    "endpoint": "POST /api/v1/admin/brands",
+    "auth": "ADMIN"
+  },
+  "data": [
+    { "name": "ASUS" },
+    { "name": "Lenovo" },
+    { "name": "HP" },
+    { "name": "NVIDIA" },
+    { "name": "AMD" },
+    { "name": "Intel" },
+    { "name": "Samsung" },
+    { "name": "Kingston" },
+    { "name": "Logitech" },
+    { "name": "Corsair" },
+    { "name": "MSI" },
+    { "name": "Razer" },
+    { "name": "SteelSeries" },
+    { "name": "LG" }
+  ]
+}

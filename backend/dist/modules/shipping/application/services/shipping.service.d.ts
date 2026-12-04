@@ -1,0 +1,40 @@
+import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { ConfirmDeliveryRequestDto, HandoverShalomRequestDto, ShippingDetailResponseDto } from '../../presentation/dto/shipping.dto';
+export declare class ShippingService {
+    private readonly prisma;
+    private readonly logger;
+    private readonly encryptionKey;
+    constructor(prisma: PrismaService);
+    getShipping(orderId: bigint): Promise<ShippingDetailResponseDto>;
+    startPreparation(orderId: bigint, userId: bigint): Promise<ShippingDetailResponseDto>;
+    markReadyForDispatch(orderId: bigint, userId: bigint): Promise<ShippingDetailResponseDto>;
+    handoverToShalom(orderId: bigint, dto: HandoverShalomRequestDto, userId: bigint): Promise<ShippingDetailResponseDto>;
+    confirmDelivery(orderId: bigint, dto: ConfirmDeliveryRequestDto, userId: bigint): Promise<ShippingDetailResponseDto>;
+    listShippings(): Promise<{
+        orderId: string;
+        orderNumber: string;
+        customerName: string;
+        deliveryMethod: string;
+        pickupLocationId: string | null;
+        shalomAgencyId: string | null;
+        destinationName: string;
+        destinationDepartment: string;
+        destinationProvince: string | null;
+        destinationDistrict: string | null;
+        destinationAddress: string;
+        destinationPhone: string | null;
+        destinationSchedule: string | null;
+        costPayableAtDestination: string | null;
+        status: string;
+        shalomOrderNumber: string | null;
+        shalomCode: string | null;
+        agencyOriginName: string | null;
+        agencyHandoverAt: string | null;
+        customerDeliveredAt: string | null;
+        deliveryNote: string | null;
+        createdAt: string;
+        updatedAt: string;
+    }[]>;
+    private encrypt;
+    decrypt(encryptedText: string): string;
+}

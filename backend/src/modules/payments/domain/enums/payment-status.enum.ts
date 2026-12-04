@@ -1,0 +1,14 @@
+export enum PaymentState {
+  PENDIENTE = 'PENDIENTE',
+  PAGADO = 'PAGADO',
+  FALLIDO = 'FALLIDO',
+  CANCELADO = 'CANCELADO',
+  REEMBOLSADO = 'REEMBOLSADO',
+}
+
+export enum RefundState {
+  PENDIENTE = 'PENDIENTE',
+  PROCESANDO = 'PROCESANDO',
+  EXITOSO = 'EXITOSO',
+  FALLIDO = 'FALLIDO',
+}

@@ -1,0 +1,109 @@
+{
+  "_meta": {
+    "entity": "movimientos_inventario",
+    "endpoint": "POST /api/v1/admin/inventory/:productId/adjustments",
+    "auth": "ADMIN"
+  },
+  "data": [
+    {
+      "sku": "LPG-ASU-001",
+      "quantityDelta": -1,
+      "reason": "Regularización por auditoría física de almacén"
+    },
+    {
+      "sku": "LPG-HP-020",
+      "quantityDelta": 5,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "LPO-HP-009",
+      "quantityDelta": 6,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "LPO-LG-028",
+      "quantityDelta": 7,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "PCG-COR-017",
+      "quantityDelta": -1,
+      "reason": "Regularización por auditoría física de almacén"
+    },
+    {
+      "sku": "PCO-LEN-006",
+      "quantityDelta": 9,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "PCO-INT-025",
+      "quantityDelta": 4,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "MOU-STE-014",
+      "quantityDelta": 5,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "AUD-STE-003",
+      "quantityDelta": -1,
+      "reason": "Regularización por auditoría física de almacén"
+    },
+    {
+      "sku": "AUD-COR-022",
+      "quantityDelta": 7,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "TEC-LOG-011",
+      "quantityDelta": 8,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "TEC-ASU-030",
+      "quantityDelta": 9,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "MON-MSI-019",
+      "quantityDelta": -1,
+      "reason": "Regularización por auditoría física de almacén"
+    },
+    {
+      "sku": "FUN-HP-008",
+      "quantityDelta": 5,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "FUN-LOG-027",
+      "quantityDelta": 6,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "CAB-SAM-016",
+      "quantityDelta": 7,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "RAM-KIN-005",
+      "quantityDelta": -1,
+      "reason": "Regularización por auditoría física de almacén"
+    },
+    {
+      "sku": "RAM-ASU-024",
+      "quantityDelta": 9,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "SSD-COR-013",
+      "quantityDelta": 4,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    },
+    {
+      "sku": "GPU-NVI-002",
+      "quantityDelta": 5,
+      "reason": "Ingreso de stock de reposición rápida por demanda comercial"
+    }
+  ]
+}

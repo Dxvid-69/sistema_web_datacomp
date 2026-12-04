@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "entity": "producto_resenas",
+    "endpoints": [
+      "POST /api/v1/reviews",
+      "PATCH /api/v1/admin/reviews/{id}/moderate"
+    ],
+    "auth": "CUSTOMER + ADMIN"
+  },
+  "data": [
+    {
+      "customerEmail": "andrea.castillo@example.com",
+      "productSku": "MOU-LOG-001",
+      "verifiedOrderKey": "order-retiro-completado",
+      "rating": 5,
+      "title": "Precisión increíble y peso pluma",
+      "comment": "Se desliza suavemente y la batería dura semanas. Recogido en San Isidro en menos de 10 minutos.",
+      "moderationStatus": "PUBLICADA"
+    },
+    {
+      "customerEmail": "andrea.castillo@example.com",
+      "productSku": "AUD-STE-001",
+      "verifiedOrderKey": "order-retiro-completado",
+      "rating": 5,
+      "title": "Sonido espacial cristalino y comodísimos",
+      "comment": "Excelente aislamiento y micrófono súper limpio para llamadas y gaming.",
+      "moderationStatus": "PUBLICADA"
+    },
+    {
+      "customerEmail": "luis.rojas@example.com",
+      "productSku": "ROU-ASU-001",
+      "verifiedOrderKey": "order-shalom-completado",
+      "rating": 5,
+      "title": "Cobertura total y cero latencia",
+      "comment": "Llegó perfectamente embalado por Shalom a Arequipa. La estabilidad del Wi-Fi superó mis expectativas.",
+      "moderationStatus": "PUBLICADA"
+    },
+    {
+      "customerEmail": "luis.rojas@example.com",
+      "productSku": "SSD-SAM-001",
+      "verifiedOrderKey": "order-shalom-completado",
+      "rating": 5,
+      "title": "Arranque instantáneo y altísima velocidad",
+      "comment": "Instalado en mi PC principal y las cargas en edición 4K y juegos bajaron drásticamente.",
+      "moderationStatus": "PUBLICADA"
+    },
+    {
+      "customerEmail": "gabriela.salazar@example.com",
+      "productSku": "TEC-RAZ-001",
+      "rating": 5,
+      "title": "Excelente sensación táctil y acabados",
+      "comment": "Switches súper precisos y chasis sólido. Muy recomendado para programar y jugar.",
+      "moderationStatus": "PENDIENTE"
+    }
+  ]
+}
