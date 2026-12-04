@@ -130,7 +130,9 @@ function mapBackendOrderToUiOrder(raw: any, fallbackUser: any): Order {
       reference: raw.shipping?.reference || '',
       estimatedDeliveryDate: raw.shipping?.estimatedDeliveryDate || 'En coordinación',
       cost: shippingCost,
-    },
+      ...(raw.shipping?.status ? { status: String(raw.shipping.status).toUpperCase() } : {}),
+      ...(raw.shipping?.shalomCode ? { shalomCode: raw.shipping.shalomCode } : {}),
+    } as any,
     payment: {
       method: 'card',
       stripeStatus: statusRaw === 'CONFIRMADO' || statusRaw === 'FINALIZADO' ? 'PAID' : 'PENDING',
@@ -556,55 +558,88 @@ export const AccountView: React.FC = () => {
                     </div>
                   </div>
 
-                  {selectedOrder.trackingNumber && selectedOrder.shipping.type !== 'store-pickup' && (
-                    <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
-                      <span className="text-slate-500">Código de seguimiento:</span>
-                      <span className="font-bold text-[#09090B]">{selectedOrder.trackingNumber}</span>
-                      <button
-                        onClick={() => copyTracking(selectedOrder.trackingNumber!)}
-                        className="p-1 text-slate-400 hover:text-[#09090B] cursor-pointer"
-                        title="Copiar código"
-                      >
-                        <Copy className="w-3.5 h-3.5" />
-                      </button>
+                  {(selectedOrder.trackingNumber || (selectedOrder.shipping as any)?.shalomCode) &&
+                    selectedOrder.shipping.type !== 'store-pickup' && (
+                    <div className="flex flex-wrap items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-xs">
+                      {selectedOrder.trackingNumber && (
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-slate-500">Número de orden:</span>
+                          <span className="font-bold text-[#09090B]">{selectedOrder.trackingNumber}</span>
+                          <button
+                            onClick={() => copyTracking(selectedOrder.trackingNumber!)}
+                            className="p-1 text-slate-400 hover:text-[#09090B] cursor-pointer"
+                            title="Copiar número de orden"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                      {(selectedOrder.shipping as any)?.shalomCode && (
+                        <div className="flex items-center gap-1.5 border-l border-slate-200 pl-3">
+                          <span className="text-slate-500">Código:</span>
+                          <span className="font-bold text-[#FF3B1E]">{(selectedOrder.shipping as any).shalomCode}</span>
+                          <button
+                            onClick={() => copyTracking((selectedOrder.shipping as any).shalomCode)}
+                            className="p-1 text-slate-400 hover:text-[#09090B] cursor-pointer"
+                            title="Copiar código"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
                       {copiedTracking && <span className="text-[10px] text-emerald-600 font-bold">¡Copiado!</span>}
                     </div>
                   )}
                 </div>
 
-                {/* Progress Stepper */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-red-50/50 p-4 rounded-2xl border border-zinc-200">
-                  {[
-                    { step: 1, title: 'Pedido Realizado', desc: 'Confirmado en sistema', done: true },
-                    { step: 2, title: 'Pago Validado', desc: 'Transacción aprobada', done: true },
-                    {
-                      step: 3,
-                      title: selectedOrder.shipping.type === 'store-pickup' ? 'Listo en Tienda' : 'Enviado a Shalom',
-                      desc: selectedOrder.shipping.type === 'store-pickup' ? 'Disponible para retiro' : 'En tránsito nacional',
-                      done: ['LISTO_DESPACHO', 'FINALIZADO', 'ENVIADO', 'ENTREGADO'].includes(String(selectedOrder.estado || selectedOrder.status).toUpperCase())
-                    },
-                    {
-                      step: 4,
-                      title: 'Entregado',
-                      desc: 'Recepción conforme',
-                      done: ['FINALIZADO', 'ENTREGADO', 'COMPLETADO'].includes(String(selectedOrder.estado || selectedOrder.status).toUpperCase())
-                    }
-                  ].map((s) => (
-                    <div key={s.step} className="flex flex-col items-center text-center">
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mb-1.5 ${
-                          s.done ? 'bg-[#09090B] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
-                        }`}
-                      >
-                        {s.done ? <Check className="w-4 h-4" /> : s.step}
-                      </div>
-                      <span className={`text-xs font-bold ${s.done ? 'text-slate-900' : 'text-slate-400'}`}>
-                        {s.title}
-                      </span>
-                      <span className="text-[10px] text-slate-500">{s.desc}</span>
+                {/* Progress Stepper — separado por modalidad RETIRO vs ENVIO */}
+                {(() => {
+                  const orderSt = String(selectedOrder.estado || selectedOrder.status).toUpperCase();
+                  const shipSt = String((selectedOrder.shipping as any)?.status || orderSt).toUpperCase();
+                  const isPickup = selectedOrder.shipping.type === 'store-pickup';
+                  const isPaid = orderSt !== 'PENDIENTE' && orderSt !== 'CANCELADO';
+                  const isPreparing = ['PREPARANDO', 'LISTO_DESPACHO', 'ENTREGADO_A_SHALOM', 'ENTREGADO', 'FINALIZADO', 'COMPLETADO'].includes(shipSt) || orderSt === 'COMPLETADO';
+                  const isReadyOrShipped = isPickup
+                    ? ['LISTO_DESPACHO', 'ENTREGADO', 'FINALIZADO', 'COMPLETADO'].includes(shipSt) || orderSt === 'COMPLETADO'
+                    : ['ENTREGADO_A_SHALOM', 'ENTREGADO', 'FINALIZADO', 'COMPLETADO'].includes(shipSt) || orderSt === 'COMPLETADO';
+                  const isDelivered = ['ENTREGADO', 'FINALIZADO', 'COMPLETADO'].includes(shipSt) || orderSt === 'COMPLETADO';
+
+                  const stepperItems = isPickup
+                    ? [
+                        { step: 1, title: 'Pedido Realizado', desc: 'Confirmado en sistema', done: true },
+                        { step: 2, title: 'Pago Validado', desc: 'Transacción aprobada', done: isPaid },
+                        { step: 3, title: 'En Preparación', desc: 'Alistando en almacén', done: isPreparing },
+                        { step: 4, title: 'Listo para Retiro', desc: 'Disponible en sede', done: isReadyOrShipped },
+                        { step: 5, title: 'Retirado en Sede', desc: 'Recepción conforme', done: isDelivered },
+                      ]
+                    : [
+                        { step: 1, title: 'Pedido Realizado', desc: 'Confirmado en sistema', done: true },
+                        { step: 2, title: 'Pago Validado', desc: 'Transacción aprobada', done: isPaid },
+                        { step: 3, title: 'En Preparación', desc: 'Empacado en almacén', done: isPreparing },
+                        { step: 4, title: 'Entregado a Shalom', desc: 'En tránsito nacional', done: isReadyOrShipped },
+                        { step: 5, title: 'Entregado al Cliente', desc: 'Recepción conforme', done: isDelivered },
+                      ];
+
+                  return (
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-red-50/50 p-4 rounded-2xl border border-zinc-200">
+                      {stepperItems.map((s) => (
+                        <div key={s.step} className="flex flex-col items-center text-center">
+                          <div
+                            className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mb-1.5 ${
+                              s.done ? 'bg-[#09090B] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
+                            }`}
+                          >
+                            {s.done ? <Check className="w-4 h-4" /> : s.step}
+                          </div>
+                          <span className={`text-xs font-bold ${s.done ? 'text-slate-900' : 'text-slate-400'}`}>
+                            {s.title}
+                          </span>
+                          <span className="text-[10px] text-slate-500">{s.desc}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  );
+                })()}
 
                 {/* Details Grid: Destinatario / Consignatario + Destino */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">

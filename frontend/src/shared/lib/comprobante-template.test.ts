@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ComprobanteDocument,
+  HtmlA4ComprobanteRenderer,
+  PlainTextComprobanteRenderer,
+  SunatXmlComprobanteRenderer,
   buildComprobanteHtml,
   getComprobanteFullCode,
   getComprobanteTipoLabel,
@@ -126,5 +130,44 @@ describe('comprobante-template', () => {
     expect(html).toContain('54.33');
     expect(html).toContain('356.15');
     expect(html).toContain('TRESCIENTOS CINCUENTA Y SEIS CON 15/100 SOLES');
+  });
+
+  it('separa abstracción y renderizador mediante el patrón Bridge', () => {
+    const comp: Comprobante = {
+      id: '20',
+      pedido_id: '20',
+      serie_id: '1',
+      serie_codigo: 'F001',
+      serie_tipo: 'FACTURA',
+      numero: 99,
+      emisor_nombre: 'DATACOMP PERU S.A.C.',
+      emisor_ruc: '20601248911',
+      cliente_nombre: 'EMPRESA DEMO S.A.C.',
+      cliente_tipo_documento: 'RUC',
+      cliente_documento: '20123456789',
+      moneda: 'PEN',
+      subtotal: 100,
+      descuento: 0,
+      impuesto: 18,
+      total: 118,
+      estado: 'EMITIDO',
+      fecha_emision: '2026-12-04T12:00:00.000Z',
+    };
+
+    const htmlDoc = new ComprobanteDocument(comp, new HtmlA4ComprobanteRenderer('data:logo'));
+    const txtDoc = new ComprobanteDocument(comp, new PlainTextComprobanteRenderer());
+    const xmlDoc = new ComprobanteDocument(comp, new SunatXmlComprobanteRenderer());
+
+    expect(htmlDoc.render()).toContain('<!DOCTYPE html>');
+    const textOut = txtDoc.render();
+    expect(textOut).toContain('FACTURA ELECTRÓNICA F001-00000099');
+    expect(textOut).toContain('EMPRESA DEMO S.A.C.');
+    expect(textOut).toContain('CIENTO DIECIOCHO CON 00/100 SOLES');
+
+    const xmlOut = xmlDoc.render();
+    expect(xmlOut).toContain('<cbc:UBLVersionID>2.1</cbc:UBLVersionID>');
+    expect(xmlOut).toContain('<cbc:ID>F001-00000099</cbc:ID>');
+    expect(xmlOut).toContain('<cbc:InvoiceTypeCode>01</cbc:InvoiceTypeCode>');
+    expect(xmlOut).toContain('<cbc:PayableAmount currencyID="PEN">118.00</cbc:PayableAmount>');
   });
 });

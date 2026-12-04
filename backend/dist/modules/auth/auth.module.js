@@ -20,12 +20,14 @@ const jwt_token_issuer_adapter_1 = require("./infrastructure/jwt-token-issuer.ad
 const google_token_verifier_port_1 = require("./application/ports/outbound/google-token-verifier.port");
 const google_token_verifier_adapter_1 = require("./infrastructure/google-token-verifier.adapter");
 const jwt_strategy_1 = require("./infrastructure/strategies/jwt.strategy");
+const notifications_module_1 = require("../notifications/notifications.module");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
 exports.AuthModule = AuthModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            notifications_module_1.NotificationsModule,
             passport_1.PassportModule.register({ defaultStrategy: 'jwt' }),
             jwt_1.JwtModule.registerAsync({
                 imports: [config_1.ConfigModule],

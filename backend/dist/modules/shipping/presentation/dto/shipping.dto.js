@@ -42,8 +42,8 @@ __decorate([
     __metadata("design:type", String)
 ], HandoverShalomRequestDto.prototype, "shalomCode", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Security PIN / key for Shalom agency pickup' }),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional security PIN / key for Shalom agency pickup' }),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], HandoverShalomRequestDto.prototype, "shalomKey", void 0);

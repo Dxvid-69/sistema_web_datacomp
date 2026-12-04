@@ -17,20 +17,28 @@ exports.CheckoutService = void 0;
 const common_1 = require("@nestjs/common");
 const crypto_1 = require("crypto");
 const prisma_service_1 = require("../../../../infrastructure/database/prisma.service");
+const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
 const domain_exception_1 = require("../../../../shared/domain/exceptions/domain.exception");
 const pricing_service_1 = require("../../../carts/domain/services/pricing.service");
 const stock_reservation_port_1 = require("../../../inventory/application/ports/outbound/stock-reservation.port");
 const payment_gateway_port_1 = require("../../../payments/application/ports/payment-gateway.port");
-const order_status_enum_1 = require("../../domain/enums/order-status.enum");
+const delivery_strategy_1 = require("../../domain/strategies/delivery.strategy");
+const checkout_validation_chain_1 = require("../../domain/validators/checkout-validation.chain");
 let CheckoutService = CheckoutService_1 = class CheckoutService {
     prisma;
     stockReservationPort;
     paymentGateway;
+    validationChain;
+    deliveryStrategyResolver;
+    eventBus;
     logger = new common_1.Logger(CheckoutService_1.name);
-    constructor(prisma, stockReservationPort, paymentGateway) {
+    constructor(prisma, stockReservationPort, paymentGateway, validationChain, deliveryStrategyResolver, eventBus) {
         this.prisma = prisma;
         this.stockReservationPort = stockReservationPort;
         this.paymentGateway = paymentGateway;
+        this.validationChain = validationChain;
+        this.deliveryStrategyResolver = deliveryStrategyResolver;
+        this.eventBus = eventBus;
     }
     async createCheckout(dto, authenticatedCustomerId) {
         let cartId;
@@ -61,83 +69,14 @@ let CheckoutService = CheckoutService_1 = class CheckoutService {
                 },
             },
         });
+        await this.validationChain.validate({ dto, cart });
         if (!cart) {
-            throw new domain_exception_1.EntityNotFoundException('Cart', dto.cartId);
-        }
-        if (cart.status !== 'ACTIVO') {
-            throw new domain_exception_1.BusinessRuleViolationException(`Cart ${dto.cartId} is not ACTIVO`);
-        }
-        if (cart.items.length === 0) {
-            throw new domain_exception_1.BusinessRuleViolationException('Cannot checkout an empty cart');
+            throw new domain_exception_1.BusinessRuleViolationException(`Cart ${dto.cartId} not found`);
         }
         const customerId = authenticatedCustomerId || cart.customerId || null;
-        let destinationName = '';
-        let destinationDepartment = '';
-        let destinationProvince = null;
-        let destinationDistrict = null;
-        let destinationAddress = '';
-        let destinationPhone = null;
-        let destinationSchedule = null;
-        let pickupLocationId = null;
-        let shalomAgencyId = null;
-        if (dto.deliveryMethod === order_status_enum_1.DeliveryMethod.RETIRO) {
-            if (!dto.pickupLocationId) {
-                throw new domain_exception_1.ValidationException('pickupLocationId is required when deliveryMethod is RETIRO');
-            }
-            if (dto.shalomAgencyId) {
-                throw new domain_exception_1.ValidationException('shalomAgencyId cannot be provided when deliveryMethod is RETIRO');
-            }
-            pickupLocationId = BigInt(dto.pickupLocationId);
-            const location = await this.prisma.pickupLocation.findUnique({
-                where: { id: pickupLocationId },
-            });
-            if (!location || !location.active) {
-                throw new domain_exception_1.BusinessRuleViolationException('Pickup location is inactive or invalid');
-            }
-            destinationName = location.name;
-            destinationDepartment = location.department;
-            destinationProvince = location.province;
-            destinationDistrict = location.district;
-            destinationAddress = location.address;
-            destinationPhone = location.phone;
-            destinationSchedule = location.schedule;
-        }
-        else if (dto.deliveryMethod === order_status_enum_1.DeliveryMethod.ENVIO) {
-            if (!dto.shalomAgencyId) {
-                throw new domain_exception_1.ValidationException('shalomAgencyId is required when deliveryMethod is ENVIO');
-            }
-            if (dto.pickupLocationId) {
-                throw new domain_exception_1.ValidationException('pickupLocationId cannot be provided when deliveryMethod is ENVIO');
-            }
-            shalomAgencyId = BigInt(dto.shalomAgencyId);
-            const agency = await this.prisma.shalomAgency.findUnique({
-                where: { id: shalomAgencyId },
-            });
-            if (!agency || !agency.active) {
-                throw new domain_exception_1.BusinessRuleViolationException('Shalom agency is inactive or invalid');
-            }
-            destinationName = agency.name;
-            destinationDepartment = agency.department;
-            destinationProvince = agency.province;
-            destinationDistrict = agency.district;
-            destinationAddress = agency.address;
-            destinationPhone = agency.phone;
-            destinationSchedule = agency.schedule;
-        }
-        if (dto.billing.receiptType === order_status_enum_1.ReceiptType.FACTURA) {
-            if (dto.billing.documentType !== order_status_enum_1.BillingDocumentType.RUC || dto.billing.documentNumber.length !== 11) {
-                throw new domain_exception_1.ValidationException('FACTURA requires a valid 11-digit RUC');
-            }
-            if (!dto.billing.taxAddress) {
-                throw new domain_exception_1.ValidationException('FACTURA requires taxAddress (dirección fiscal)');
-            }
-        }
-        else {
-            if (dto.billing.documentType === order_status_enum_1.BillingDocumentType.DNI &&
-                dto.billing.documentNumber.length !== 8) {
-                throw new domain_exception_1.ValidationException('BOLETA with DNI requires an 8-digit number');
-            }
-        }
+        const deliveryStrategy = this.deliveryStrategyResolver.resolveStrategy(dto.deliveryMethod);
+        const delivery = await deliveryStrategy.resolve(dto);
+        const { pickupLocationId, shalomAgencyId, destinationName, destinationDepartment, destinationProvince, destinationDistrict, destinationAddress, destinationPhone, destinationSchedule, shippingCost, } = delivery;
         let couponInput;
         let couponId = null;
         if (dto.couponCode) {
@@ -180,15 +119,7 @@ let CheckoutService = CheckoutService_1 = class CheckoutService {
                 promotionalId: activePromo ? activePromo.id : undefined,
             };
         });
-        const pricingResult = pricing_service_1.OrderPricingService.calculate(pricingItems, couponInput);
-        for (const item of cart.items) {
-            const available = item.product.inventory
-                ? item.product.inventory.stock - item.product.inventory.reservedStock
-                : 0;
-            if (available < item.quantity) {
-                throw new domain_exception_1.BusinessRuleViolationException(`Insufficient stock for ${item.product.name}. Available: ${available}, required: ${item.quantity}`);
-            }
-        }
+        const pricingResult = pricing_service_1.OrderPricingService.calculate(pricingItems, couponInput, shippingCost);
         const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
         const createdOrder = await this.prisma.$transaction(async (tx) => {
             const seqResult = await tx.$queryRaw `
@@ -363,6 +294,13 @@ let CheckoutService = CheckoutService_1 = class CheckoutService {
             this.logger.error(`Failed to initialize payment session for order ${createdOrder.number}: ${err.message}`);
             throw new domain_exception_1.BusinessRuleViolationException('No se pudo iniciar la sesión de pago. Por favor intenta nuevamente.');
         }
+        this.eventBus.publish('order.created', {
+            orderId: createdOrder.id.toString(),
+            orderNumber: createdOrder.number,
+            customerId: customerId?.toString(),
+            total: pricingResult.total.toString(),
+            deliveryMethod: dto.deliveryMethod,
+        });
         return {
             orderId: createdOrder.id.toString(),
             orderNumber: createdOrder.number,
@@ -385,6 +323,8 @@ exports.CheckoutService = CheckoutService = CheckoutService_1 = __decorate([
     (0, common_1.Injectable)(),
     __param(1, (0, common_1.Inject)(stock_reservation_port_1.STOCK_RESERVATION_PORT)),
     __param(2, (0, common_1.Inject)(payment_gateway_port_1.PAYMENT_GATEWAY_PORT)),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object, Object])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object, Object, checkout_validation_chain_1.CheckoutValidationChain,
+        delivery_strategy_1.DeliveryStrategyResolver,
+        domain_event_bus_service_1.DomainEventBus])
 ], CheckoutService);
 //# sourceMappingURL=checkout.service.js.map

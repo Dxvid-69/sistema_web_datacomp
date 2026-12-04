@@ -4,10 +4,14 @@ import { AdjustStockRequestDto, InventoryMovementResponseDto, InventoryResponseD
 import { PaginationQueryDto } from '../../../../shared/presentation/dto/pagination.query.dto';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dto/paginated.response.dto';
 import { InventoryEntity } from '../../domain/entities/inventory.entity';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 
 @Injectable()
 export class InventoryService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly eventBus: DomainEventBus,
+  ) {}
 
   async getInventory(productId: bigint): Promise<InventoryResponseDto> {
     const inv = await this.prisma.inventory.findUnique({
@@ -86,6 +90,21 @@ export class InventoryService {
         },
       });
 
+      return updated;
+    }).then((updated) => {
+      this.eventBus.publish('inventory.updated', {
+        productId: updated.productId.toString(),
+        stock: updated.stock,
+      });
+      if (updated.stock <= updated.minimumStock) {
+        this.eventBus.publish('stock.low', {
+          productId: updated.productId.toString(),
+          sku: updated.product.sku,
+          productName: updated.product.name,
+          stock: updated.stock,
+          minimumStock: updated.minimumStock,
+        });
+      }
       return this.toResponse(updated);
     });
   }

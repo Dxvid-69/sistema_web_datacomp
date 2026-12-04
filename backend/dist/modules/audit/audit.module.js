@@ -9,6 +9,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuditModule = void 0;
 const common_1 = require("@nestjs/common");
 const audit_service_1 = require("./application/services/audit.service");
+const audited_command_bus_1 = require("./application/commands/audited-command-bus");
+const domain_audit_listener_1 = require("./application/listeners/domain-audit.listener");
 const audit_controller_1 = require("./presentation/controllers/audit.controller");
 let AuditModule = class AuditModule {
 };
@@ -17,8 +19,8 @@ exports.AuditModule = AuditModule = __decorate([
     (0, common_1.Global)(),
     (0, common_1.Module)({
         controllers: [audit_controller_1.AuditController],
-        providers: [audit_service_1.AuditService],
-        exports: [audit_service_1.AuditService],
+        providers: [audit_service_1.AuditService, audited_command_bus_1.AuditedCommandBus, domain_audit_listener_1.DomainAuditListener],
+        exports: [audit_service_1.AuditService, audited_command_bus_1.AuditedCommandBus],
     })
 ], AuditModule);
 //# sourceMappingURL=audit.module.js.map

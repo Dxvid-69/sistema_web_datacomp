@@ -7,6 +7,11 @@ import { StripeWebhookController } from './presentation/controllers/stripe-webho
 import { StripePublicController } from './presentation/controllers/stripe-public.controller';
 import { PaymentsController } from './presentation/controllers/payments.controller';
 import { InventoryModule } from '../inventory/inventory.module';
+import {
+  PaymentProviderRegistry,
+  StripePaymentProviderFactory,
+} from './domain/factories/payment-provider.factory';
+import { StripeWebhookProcessor } from './application/webhooks/abstract-webhook.processor';
 
 @Module({
   imports: [InventoryModule],
@@ -14,11 +19,14 @@ import { InventoryModule } from '../inventory/inventory.module';
   providers: [
     PaymentsService,
     ReservationExpirationJob,
+    StripePaymentProviderFactory,
+    PaymentProviderRegistry,
+    StripeWebhookProcessor,
     {
       provide: PAYMENT_GATEWAY_PORT,
       useClass: StripePaymentAdapter,
     },
   ],
-  exports: [PAYMENT_GATEWAY_PORT, PaymentsService],
+  exports: [PAYMENT_GATEWAY_PORT, PaymentsService, PaymentProviderRegistry],
 })
 export class PaymentsModule {}

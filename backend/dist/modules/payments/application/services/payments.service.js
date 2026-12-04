@@ -20,15 +20,20 @@ const prisma_service_1 = require("../../../../infrastructure/database/prisma.ser
 const domain_exception_1 = require("../../../../shared/domain/exceptions/domain.exception");
 const stock_reservation_port_1 = require("../../../inventory/application/ports/outbound/stock-reservation.port");
 const payment_gateway_port_1 = require("../ports/payment-gateway.port");
+const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
+const order_status_enum_1 = require("../../../orders/domain/enums/order-status.enum");
+const order_state_machine_1 = require("../../../orders/domain/states/order-state-machine");
 let PaymentsService = PaymentsService_1 = class PaymentsService {
     prisma;
     stockReservationPort;
     paymentGateway;
+    eventBus;
     logger = new common_1.Logger(PaymentsService_1.name);
-    constructor(prisma, stockReservationPort, paymentGateway) {
+    constructor(prisma, stockReservationPort, paymentGateway, eventBus) {
         this.prisma = prisma;
         this.stockReservationPort = stockReservationPort;
         this.paymentGateway = paymentGateway;
+        this.eventBus = eventBus;
     }
     async reconcilePayment(paymentIntentId, stripeAmount, chargeId, cardBrand, cardLast4) {
         const payment = await this.prisma.payment.findUnique({
@@ -48,6 +53,7 @@ let PaymentsService = PaymentsService_1 = class PaymentsService {
             return;
         }
         const order = payment.order;
+        order_state_machine_1.OrderStateMachine.assertCanTransition(order.status, order_status_enum_1.OrderState.CONFIRMADO);
         const expectedCents = Math.round(Number(order.total) * 100);
         if (stripeAmount < expectedCents) {
             this.logger.error(`Discrepancy: Received amount ${stripeAmount} is less than order ${order.number} total ${expectedCents}`);
@@ -93,6 +99,15 @@ let PaymentsService = PaymentsService_1 = class PaymentsService {
             });
         }, {
             timeout: 15000,
+        });
+        this.eventBus.publish('order.paid', {
+            orderId: order.id.toString(),
+            orderNumber: order.number,
+            customerId: order.customerId ? order.customerId.toString() : undefined,
+            paymentIntentId,
+            amountCents: stripeAmount,
+            cardBrand,
+            cardLast4,
         });
         this.logger.log(`Successfully reconciled and confirmed Order ${order.number}`);
     }
@@ -318,6 +333,6 @@ exports.PaymentsService = PaymentsService = PaymentsService_1 = __decorate([
     (0, common_1.Injectable)(),
     __param(1, (0, common_1.Inject)(stock_reservation_port_1.STOCK_RESERVATION_PORT)),
     __param(2, (0, common_1.Inject)(payment_gateway_port_1.PAYMENT_GATEWAY_PORT)),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object, Object])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object, Object, domain_event_bus_service_1.DomainEventBus])
 ], PaymentsService);
 //# sourceMappingURL=payments.service.js.map

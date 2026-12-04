@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
+import { ReceiptIssuerFactory } from '../../domain/factories/receipt-issuer.factory';
+import { AuditedCommandBus } from '../../../audit/application/commands/audited-command-bus';
+import { VoidReceiptCommand } from '../commands/void-receipt.command';
 import {
   BusinessRuleViolationException,
   EntityNotFoundException,
@@ -44,7 +48,12 @@ const RECEIPT_DETAIL_INCLUDE = {
 
 @Injectable()
 export class BillingService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly receiptIssuerFactory: ReceiptIssuerFactory,
+    private readonly eventBus: DomainEventBus,
+    private readonly commandBus: AuditedCommandBus,
+  ) {}
 
   async issueReceipt(dto: IssueReceiptRequestDto): Promise<ReceiptResponseDto> {
     const orderId = BigInt(dto.orderId);
@@ -101,6 +110,13 @@ export class BillingService {
       }
     }
 
+    const issuer = this.receiptIssuerFactory.create(series.type);
+    issuer.validateCustomerDocument(
+      order.billing.documentType,
+      order.billing.documentNumber,
+      order.billing.taxAddress,
+    );
+
     // Fetch store configuration for issuer details
     const storeSetting = await this.prisma.storeSetting.findUnique({ where: { id: 1 } });
     const issuerName = storeSetting?.businessName || storeSetting?.name || 'DATACOMP PERU S.A.C.';
@@ -147,48 +163,35 @@ export class BillingService {
       return receipt;
     });
 
-    return this.mapToResponse(createdReceipt);
+    const mapped = this.mapToResponse(createdReceipt);
+    this.eventBus.publish('receipt.issued', {
+      receiptId: mapped.id,
+      orderId: mapped.orderId,
+      fullNumber: mapped.fullNumber,
+      receiptType: series.type,
+      total: mapped.total,
+    });
+
+    return mapped;
   }
 
   async voidReceipt(receiptId: bigint, dto: VoidReceiptRequestDto): Promise<ReceiptResponseDto> {
-    const receipt = await this.prisma.receipt.findUnique({
-      where: { id: receiptId },
-      include: { series: true, order: true },
+    const command = new VoidReceiptCommand(
+      this.prisma,
+      receiptId,
+      dto,
+      (receipt) => this.mapToResponse(receipt),
+    );
+    const mapped = await this.commandBus.execute(command);
+
+    this.eventBus.publish('receipt.voided', {
+      receiptId: mapped.id,
+      orderId: mapped.orderId,
+      fullNumber: mapped.fullNumber,
+      reason: dto.reason,
     });
 
-    if (!receipt) {
-      throw new EntityNotFoundException('Receipt', receiptId.toString());
-    }
-
-    if (receipt.status === 'ANULADO') {
-      throw new BusinessRuleViolationException('Receipt is already voided');
-    }
-
-    const updated = await this.prisma.$transaction(async (tx) => {
-      const res = await tx.receipt.update({
-        where: { id: receiptId },
-        data: {
-          status: 'ANULADO',
-          voidReason: dto.reason,
-          voidedAt: new Date(),
-        },
-        include: { series: true },
-      });
-
-      await tx.orderEvent.create({
-        data: {
-          orderId: receipt.orderId,
-          origin: 'ADMIN',
-          eventType: 'PEDIDO',
-          stateNew: receipt.order.status,
-          description: `Comprobante ${receipt.series.series}-${receipt.number.toString().padStart(8, '0')} anulado. Motivo: ${dto.reason}`,
-        },
-      });
-
-      return res;
-    });
-
-    return this.mapToResponse(updated);
+    return mapped;
   }
 
   async listReceipts(): Promise<ReceiptResponseDto[]> {

@@ -12,12 +12,22 @@ const global_exception_filter_1 = require("./shared/presentation/filters/global-
 const logging_interceptor_1 = require("./shared/presentation/interceptors/logging.interceptor");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, { rawBody: true });
+    const httpAdapter = app.getHttpAdapter();
+    const instance = httpAdapter?.getInstance?.();
+    if (instance && typeof instance.set === 'function') {
+        instance.set('trust proxy', 1);
+    }
     app.use((0, helmet_1.default)({
         crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
     }));
-    const corsOrigin = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*';
+    const isProd = process.env.NODE_ENV === 'production';
+    const rawCors = process.env.CORS_ORIGIN || '';
+    const allowedOrigins = rawCors
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => Boolean(s) && s !== '*');
     app.enableCors({
-        origin: corsOrigin,
+        origin: allowedOrigins.length > 0 ? allowedOrigins : isProd ? false : ['http://localhost:5173', 'http://localhost'],
         credentials: true,
     });
     app.setGlobalPrefix('api/v1');
@@ -29,19 +39,20 @@ async function bootstrap() {
     }));
     app.useGlobalFilters(new global_exception_filter_1.GlobalExceptionFilter());
     app.useGlobalInterceptors(new logging_interceptor_1.LoggingInterceptor());
-    const swaggerConfig = new swagger_1.DocumentBuilder()
-        .setTitle('Datacomp E-Commerce API')
-        .setDescription('API REST oficial del backend de Datacomp E-Commerce (PostgreSQL 15+, NestJS, Hexagonal)')
-        .setVersion('1.0')
-        .addBearerAuth()
-        .build();
-    const document = swagger_1.SwaggerModule.createDocument(app, swaggerConfig);
-    swagger_1.SwaggerModule.setup('api/docs', app, document);
+    if (!isProd || process.env.ENABLE_SWAGGER === 'true') {
+        const swaggerConfig = new swagger_1.DocumentBuilder()
+            .setTitle('Datacomp E-Commerce API')
+            .setDescription('API REST oficial del backend de Datacomp E-Commerce (PostgreSQL 15+, NestJS, Hexagonal)')
+            .setVersion('1.0')
+            .addBearerAuth()
+            .build();
+        const document = swagger_1.SwaggerModule.createDocument(app, swaggerConfig);
+        swagger_1.SwaggerModule.setup('api/docs', app, document);
+    }
     app.enableShutdownHooks();
-    const port = process.env.PORT || 3000;
-    await app.listen(port);
-    console.log(`🚀 Datacomp Backend running on port ${port} at /api/v1`);
-    console.log(`📖 Swagger docs available at http://localhost:${port}/api/docs`);
+    const port = Number(process.env.PORT) || 3000;
+    await app.listen(port, '0.0.0.0');
+    console.log(`🚀 Datacomp Backend running on 0.0.0.0:${port} at /api/v1`);
 }
 bootstrap();
 //# sourceMappingURL=main.js.map

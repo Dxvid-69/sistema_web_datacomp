@@ -1,9 +1,11 @@
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
 import { BrandResponseDto, CategoryResponseDto, CreateBrandRequestDto, CreateCategoryRequestDto, CreateProductRequestDto, CreateSpecificationRequestDto, CreateSubcategoryRequestDto, ProductDetailResponseDto, ProductQueryDto, ProductSpecInputDto, ProductSummaryResponseDto, UpdateBrandRequestDto, UpdateCategoryRequestDto, UpdateProductRequestDto, UpdateSpecificationRequestDto, UpdateSubcategoryRequestDto } from '../../presentation/dto/catalog.dto';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dto/paginated.response.dto';
+import { CatalogCacheProxy } from '../../infrastructure/catalog-cache.proxy';
 export declare class CatalogService {
     private readonly prisma;
-    constructor(prisma: PrismaService);
+    private readonly cacheProxy;
+    constructor(prisma: PrismaService, cacheProxy: CatalogCacheProxy);
     listCategories(onlyActive?: boolean): Promise<CategoryResponseDto[]>;
     createCategory(dto: CreateCategoryRequestDto): Promise<CategoryResponseDto>;
     updateCategory(id: bigint, dto: UpdateCategoryRequestDto): Promise<CategoryResponseDto>;

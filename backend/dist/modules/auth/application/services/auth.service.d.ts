@@ -1,4 +1,5 @@
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { EmailService } from '../../../notifications/application/services/email.service';
 import { AuthTokens } from '../../domain/enums/actor-type.enum';
 import { PasswordHasherPort } from '../ports/outbound/password-hasher.port';
 import { TokenIssuerPort } from '../ports/outbound/token-issuer.port';
@@ -12,7 +13,10 @@ export declare class AuthService {
     private readonly passwordHasher;
     private readonly tokenIssuer;
     private readonly googleTokenVerifier;
-    constructor(prisma: PrismaService, passwordHasher: PasswordHasherPort, tokenIssuer: TokenIssuerPort, googleTokenVerifier: GoogleTokenVerifierPort);
+    private readonly emailService?;
+    private readonly logger;
+    private readonly passwordResetStore;
+    constructor(prisma: PrismaService, passwordHasher: PasswordHasherPort, tokenIssuer: TokenIssuerPort, googleTokenVerifier: GoogleTokenVerifierPort, emailService?: EmailService | undefined);
     getGoogleAuthConfig(): {
         enabled: boolean;
         clientId: string | null;
@@ -22,4 +26,16 @@ export declare class AuthService {
     loginAdmin(dto: LoginRequestDto): Promise<AuthResponseDto>;
     refreshToken(refreshToken: string): Promise<AuthTokens>;
     loginWithGoogle(dto: GoogleLoginRequestDto): Promise<AuthResponseDto>;
+    requestPasswordReset(rawEmail: string): Promise<{
+        ok: boolean;
+        message: string;
+    }>;
+    verifyResetCode(rawEmail: string, code: string): Promise<{
+        ok: boolean;
+        message: string;
+    }>;
+    resetPassword(rawEmail: string, code: string, newPassword: string): Promise<{
+        ok: boolean;
+        message: string;
+    }>;
 }

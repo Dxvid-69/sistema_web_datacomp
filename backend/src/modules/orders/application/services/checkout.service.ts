@@ -1,9 +1,9 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 import {
   BusinessRuleViolationException,
-  EntityNotFoundException,
   ValidationException,
 } from '../../../../shared/domain/exceptions/domain.exception';
 import {
@@ -19,16 +19,19 @@ import {
   PAYMENT_GATEWAY_PORT,
   PaymentGatewayPort,
 } from '../../../payments/application/ports/payment-gateway.port';
-import {
-  BillingDocumentType,
-  DeliveryMethod,
-  ReceiptType,
-} from '../../domain/enums/order-status.enum';
+import { DeliveryMethod } from '../../domain/enums/order-status.enum';
+import { DeliveryStrategyResolver } from '../../domain/strategies/delivery.strategy';
+import { CheckoutValidationChain } from '../../domain/validators/checkout-validation.chain';
 import {
   CheckoutResponseDto,
   CreateCheckoutRequestDto,
 } from '../../presentation/dto/checkout.dto';
 
+/**
+ * Patrón GoF: Facade.
+ * Orquesta los subsistemas de validación (Chain of Responsibility), entrega (Strategy),
+ * cálculo comercial (Decorator), reserva de stock (Adapter), pasarela y eventos (Observer).
+ */
 @Injectable()
 export class CheckoutService {
   private readonly logger = new Logger(CheckoutService.name);
@@ -39,6 +42,9 @@ export class CheckoutService {
     private readonly stockReservationPort: StockReservationPort,
     @Inject(PAYMENT_GATEWAY_PORT)
     private readonly paymentGateway: PaymentGatewayPort,
+    private readonly validationChain: CheckoutValidationChain,
+    private readonly deliveryStrategyResolver: DeliveryStrategyResolver,
+    private readonly eventBus: DomainEventBus,
   ) {}
 
   async createCheckout(
@@ -75,89 +81,29 @@ export class CheckoutService {
       },
     });
 
+    // 2. Validate cart, billing rules and stock via Chain of Responsibility
+    await this.validationChain.validate({ dto, cart });
     if (!cart) {
-      throw new EntityNotFoundException('Cart', dto.cartId);
-    }
-    if (cart.status !== 'ACTIVO') {
-      throw new BusinessRuleViolationException(`Cart ${dto.cartId} is not ACTIVO`);
-    }
-    if (cart.items.length === 0) {
-      throw new BusinessRuleViolationException('Cannot checkout an empty cart');
+      throw new BusinessRuleViolationException(`Cart ${dto.cartId} not found`);
     }
 
     const customerId = authenticatedCustomerId || cart.customerId || null;
 
-    // 2. Validate Delivery Method and Destination
-    let destinationName = '';
-    let destinationDepartment = '';
-    let destinationProvince: string | null = null;
-    let destinationDistrict: string | null = null;
-    let destinationAddress = '';
-    let destinationPhone: string | null = null;
-    let destinationSchedule: string | null = null;
-    let pickupLocationId: bigint | null = null;
-    let shalomAgencyId: bigint | null = null;
-
-    if (dto.deliveryMethod === DeliveryMethod.RETIRO) {
-      if (!dto.pickupLocationId) {
-        throw new ValidationException('pickupLocationId is required when deliveryMethod is RETIRO');
-      }
-      if (dto.shalomAgencyId) {
-        throw new ValidationException('shalomAgencyId cannot be provided when deliveryMethod is RETIRO');
-      }
-      pickupLocationId = BigInt(dto.pickupLocationId);
-      const location = await this.prisma.pickupLocation.findUnique({
-        where: { id: pickupLocationId },
-      });
-      if (!location || !location.active) {
-        throw new BusinessRuleViolationException('Pickup location is inactive or invalid');
-      }
-      destinationName = location.name;
-      destinationDepartment = location.department;
-      destinationProvince = location.province;
-      destinationDistrict = location.district;
-      destinationAddress = location.address;
-      destinationPhone = location.phone;
-      destinationSchedule = location.schedule;
-    } else if (dto.deliveryMethod === DeliveryMethod.ENVIO) {
-      if (!dto.shalomAgencyId) {
-        throw new ValidationException('shalomAgencyId is required when deliveryMethod is ENVIO');
-      }
-      if (dto.pickupLocationId) {
-        throw new ValidationException('pickupLocationId cannot be provided when deliveryMethod is ENVIO');
-      }
-      shalomAgencyId = BigInt(dto.shalomAgencyId);
-      const agency = await this.prisma.shalomAgency.findUnique({
-        where: { id: shalomAgencyId },
-      });
-      if (!agency || !agency.active) {
-        throw new BusinessRuleViolationException('Shalom agency is inactive or invalid');
-      }
-      destinationName = agency.name;
-      destinationDepartment = agency.department;
-      destinationProvince = agency.province;
-      destinationDistrict = agency.district;
-      destinationAddress = agency.address;
-      destinationPhone = agency.phone;
-      destinationSchedule = agency.schedule;
-    }
-
-    // 3. Validate Billing Rules (SUNAT Boleta/Factura consistency)
-    if (dto.billing.receiptType === ReceiptType.FACTURA) {
-      if (dto.billing.documentType !== BillingDocumentType.RUC || dto.billing.documentNumber.length !== 11) {
-        throw new ValidationException('FACTURA requires a valid 11-digit RUC');
-      }
-      if (!dto.billing.taxAddress) {
-        throw new ValidationException('FACTURA requires taxAddress (dirección fiscal)');
-      }
-    } else {
-      if (
-        dto.billing.documentType === BillingDocumentType.DNI &&
-        dto.billing.documentNumber.length !== 8
-      ) {
-        throw new ValidationException('BOLETA with DNI requires an 8-digit number');
-      }
-    }
+    // 3. Resolve Delivery Method & Destination via Strategy
+    const deliveryStrategy = this.deliveryStrategyResolver.resolveStrategy(dto.deliveryMethod);
+    const delivery = await deliveryStrategy.resolve(dto);
+    const {
+      pickupLocationId,
+      shalomAgencyId,
+      destinationName,
+      destinationDepartment,
+      destinationProvince,
+      destinationDistrict,
+      destinationAddress,
+      destinationPhone,
+      destinationSchedule,
+      shippingCost,
+    } = delivery;
 
     // 4. Validate Coupon if provided
     let couponInput: PricingCouponInput | undefined;
@@ -207,21 +153,9 @@ export class CheckoutService {
       };
     });
 
-    const pricingResult = OrderPricingService.calculate(pricingItems, couponInput);
+    const pricingResult = OrderPricingService.calculate(pricingItems, couponInput, shippingCost);
 
-    // 6. Verify Stock for every item
-    for (const item of cart.items) {
-      const available = item.product.inventory
-        ? item.product.inventory.stock - item.product.inventory.reservedStock
-        : 0;
-      if (available < item.quantity) {
-        throw new BusinessRuleViolationException(
-          `Insufficient stock for ${item.product.name}. Available: ${available}, required: ${item.quantity}`,
-        );
-      }
-    }
-
-    // 7. Calculate Reservation TTL (15 minutes)
+    // 6. Calculate Reservation TTL (15 minutes)
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
 
     // 8. Transactional Order Creation
@@ -441,6 +375,14 @@ export class CheckoutService {
         'No se pudo iniciar la sesión de pago. Por favor intenta nuevamente.',
       );
     }
+
+    this.eventBus.publish('order.created', {
+      orderId: createdOrder.id.toString(),
+      orderNumber: createdOrder.number,
+      customerId: customerId?.toString(),
+      total: pricingResult.total.toString(),
+      deliveryMethod: dto.deliveryMethod,
+    });
 
     return {
       orderId: createdOrder.id.toString(),

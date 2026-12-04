@@ -35,7 +35,6 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
   const [modalEstado, setModalEstado] = useState<EnvioEstado>('PENDIENTE');
   const [shalomOrden, setShalomOrden] = useState('');
   const [shalomCodigo, setShalomCodigo] = useState('');
-  const [shalomClave, setShalomClave] = useState('');
   const [observacionEntrega, setObservacionEntrega] = useState('');
   const [evidenciaUrl, setEvidenciaUrl] = useState('');
 
@@ -67,6 +66,31 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
     paginatedItems: paginatedShipments,
   } = useAdminPagination(filteredShipments, 15, [search, filterModalidad, filterEstado]);
 
+  const isRetiroShipment = (s?: Envio | null) =>
+    s?.modalidad === 'RETIRO' || s?.modalidad === 'RETIRO_TIENDA';
+
+  const getEstadoLabel = (estado: EnvioEstado | string, modalidad?: string) => {
+    const isRetiro = modalidad === 'RETIRO' || modalidad === 'RETIRO_TIENDA';
+    switch (estado) {
+      case 'PENDIENTE':
+        return 'Pendiente';
+      case 'PREPARANDO':
+        return 'Preparando';
+      case 'LISTO_DESPACHO':
+        return isRetiro ? 'Listo para retiro' : 'Listo para despacho';
+      case 'ENTREGADO_A_SHALOM':
+        return 'Entregado a Shalom';
+      case 'ENTREGADO':
+      case 'ENTREGADO_CLIENTE':
+      case 'RETIRADO_TIENDA':
+        return isRetiro ? 'Retirado en sede' : 'Entregado al cliente';
+      case 'CANCELADO':
+        return 'Cancelado';
+      default:
+        return estado;
+    }
+  };
+
   const getEstadoBadge = (estado: EnvioEstado) => {
     switch (estado) {
       case 'PENDIENTE':
@@ -77,10 +101,7 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
         return 'bg-indigo-50 text-indigo-700 border-indigo-200';
       case 'ENTREGADO_A_SHALOM':
         return 'bg-purple-50 text-purple-700 border-purple-200';
-      case 'EN_DESTINO':
-        return 'bg-sky-50 text-sky-700 border-sky-200';
-      case 'LISTO_RETIRO':
-        return 'bg-cyan-50 text-cyan-700 border-cyan-200';
+      case 'ENTREGADO':
       case 'ENTREGADO_CLIENTE':
       case 'RETIRADO_TIENDA':
         return 'bg-emerald-50 text-emerald-700 border-emerald-200';
@@ -96,7 +117,6 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
     setModalEstado(shipment.estado);
     setShalomOrden(shipment.shalom_numero_orden || '');
     setShalomCodigo(shipment.shalom_codigo || '');
-    setShalomClave(shipment.shalom_clave_cifrada || '');
     setObservacionEntrega(shipment.observacion_entrega || '');
     setEvidenciaUrl(shipment.evidencia_entrega_url || '');
   };
@@ -105,11 +125,19 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
     e.preventDefault();
     if (!selectedShipment) return;
 
+    if (modalEstado === 'ENTREGADO_A_SHALOM' && (!shalomOrden.trim() || !shalomCodigo.trim())) {
+      addToast(
+        'Datos requeridos',
+        'Ingresa el número de orden y código entregados por Shalom.',
+        'error',
+      );
+      return;
+    }
+
     const updates: Partial<Envio> = {
       estado: modalEstado,
       shalom_numero_orden: shalomOrden.trim() || undefined,
       shalom_codigo: shalomCodigo.trim() || undefined,
-      shalom_clave_cifrada: shalomClave.trim() || undefined,
       observacion_entrega: observacionEntrega.trim() || undefined,
       evidencia_entrega_url: evidenciaUrl.trim() || undefined
     };
@@ -119,10 +147,12 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
     if (modalEstado === 'ENTREGADO_A_SHALOM' && !selectedShipment.fecha_entrega_agencia) {
       updates.fecha_entrega_agencia = now;
     }
-    if (modalEstado === 'EN_DESTINO' && !selectedShipment.fecha_llegada_destino) {
-      updates.fecha_llegada_destino = now;
-    }
-    if ((modalEstado === 'ENTREGADO_CLIENTE' || modalEstado === 'RETIRADO_TIENDA') && !selectedShipment.fecha_entrega_cliente) {
+    if (
+      (modalEstado === 'ENTREGADO' ||
+        modalEstado === 'ENTREGADO_CLIENTE' ||
+        modalEstado === 'RETIRADO_TIENDA') &&
+      !selectedShipment.fecha_entrega_cliente
+    ) {
       updates.fecha_entrega_cliente = now;
       updates.fecha_retiro_tienda = now;
     }
@@ -149,7 +179,10 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
         <div className="flex items-center gap-2">
           <select
             value={filterModalidad}
-            onChange={(e) => setFilterModalidad(e.target.value as any)}
+            onChange={(e) => {
+              setFilterModalidad(e.target.value as any);
+              setFilterEstado('all');
+            }}
             className="px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none bg-white text-slate-700 font-medium"
           >
             <option value="all">Todas las Modalidades</option>
@@ -165,11 +198,15 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
             <option value="all">Todos los Estados</option>
             <option value="PENDIENTE">PENDIENTE</option>
             <option value="PREPARANDO">PREPARANDO</option>
-            <option value="LISTO_DESPACHO">LISTO_DESPACHO</option>
-            <option value="ENTREGADO_A_SHALOM">ENTREGADO_A_SHALOM</option>
-            <option value="EN_DESTINO">EN_DESTINO</option>
-            <option value="LISTO_RETIRO">LISTO_RETIRO</option>
-            <option value="ENTREGADO_CLIENTE">ENTREGADO_CLIENTE</option>
+            <option value="LISTO_DESPACHO">
+              {filterModalidad === 'RETIRO' ? 'LISTO PARA RETIRO' : 'LISTO_DESPACHO'}
+            </option>
+            {filterModalidad !== 'RETIRO' && (
+              <option value="ENTREGADO_A_SHALOM">ENTREGADO_A_SHALOM</option>
+            )}
+            <option value="ENTREGADO">
+              {filterModalidad === 'RETIRO' ? 'RETIRADO EN SEDE' : 'ENTREGADO'}
+            </option>
             <option value="CANCELADO">CANCELADO</option>
           </select>
         </div>
@@ -243,16 +280,11 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
                       {env.shalom_numero_orden ? (
                         <div>
                           <span className="font-bold text-[#FF2D1A] block">
-                            Guía: {env.shalom_numero_orden}
+                            N° Orden: {env.shalom_numero_orden}
                           </span>
                           {env.shalom_codigo && (
                             <span className="text-xs text-slate-500 block">
-                              Cód: {env.shalom_codigo}
-                            </span>
-                          )}
-                          {env.shalom_clave_cifrada && (
-                            <span className="text-[10px] text-emerald-600 font-bold block">
-                              Clave: {env.shalom_clave_cifrada}
+                              Código: {env.shalom_codigo}
                             </span>
                           )}
                         </div>
@@ -279,7 +311,7 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
                           env.estado
                         )}`}
                       >
-                        {env.estado === 'RETIRADO_TIENDA' ? 'ENTREGADO_CLIENTE' : env.estado}
+                        {getEstadoLabel(env.estado, env.modalidad)}
                       </span>
                     </td>
 
@@ -343,21 +375,31 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
               <form onSubmit={handleSaveShipment} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Estado de Entrega
+                    Estado de Entrega ({isRetiroShipment(selectedShipment) ? 'Retiro en Sede' : 'Envío por Agencia Shalom'})
                   </label>
                   <select
                     value={modalEstado}
                     onChange={(e) => setModalEstado(e.target.value as EnvioEstado)}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-[#FF2D1A]"
                   >
-                    <option value="PENDIENTE">PENDIENTE</option>
-                    <option value="PREPARANDO">PREPARANDO</option>
-                    <option value="LISTO_DESPACHO">LISTO_DESPACHO</option>
-                    <option value="ENTREGADO_A_SHALOM">ENTREGADO_A_SHALOM</option>
-                    <option value="EN_DESTINO">EN_DESTINO (Arribó a Agencia Destino)</option>
-                    <option value="LISTO_RETIRO">LISTO_RETIRO (En Sede)</option>
-                    <option value="ENTREGADO_CLIENTE">ENTREGADO_CLIENTE (Entregado con Conformidad)</option>
-                    <option value="CANCELADO">CANCELADO</option>
+                    {isRetiroShipment(selectedShipment) ? (
+                      <>
+                        <option value="PENDIENTE">PENDIENTE</option>
+                        <option value="PREPARANDO">PREPARANDO (En Almacén)</option>
+                        <option value="LISTO_DESPACHO">LISTO PARA RETIRO (En Sede)</option>
+                        <option value="ENTREGADO">RETIRADO POR CLIENTE (Conformidad)</option>
+                        <option value="CANCELADO">CANCELADO</option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="PENDIENTE">PENDIENTE</option>
+                        <option value="PREPARANDO">PREPARANDO (En Almacén)</option>
+                        <option value="LISTO_DESPACHO">LISTO PARA DESPACHO (Empacado)</option>
+                        <option value="ENTREGADO_A_SHALOM">ENTREGADO A SHALOM (En Tránsito)</option>
+                        <option value="ENTREGADO">ENTREGADO AL CLIENTE (Conformidad)</option>
+                        <option value="CANCELADO">CANCELADO</option>
+                      </>
+                    )}
                   </select>
                 </div>
 
@@ -367,50 +409,37 @@ export const AdminEnviosSection: React.FC<AdminEnviosSectionProps> = ({
                       Datos de Despacho y Seguimiento Shalom
                     </p>
 
-                    <div>
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
-                        Nº de Guía Shalom
-                      </label>
-                      <input
-                        type="text"
-                        value={shalomOrden}
-                        onChange={(e) => setShalomOrden(e.target.value)}
-                        placeholder="Ej. SH-2026-99214"
-                        className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#FF2D1A]"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-medium text-slate-600 mb-1">
-                          Código de Rastreo
+                          Número de orden
                         </label>
                         <input
                           type="text"
-                          value={shalomCodigo}
-                          onChange={(e) => setShalomCodigo(e.target.value)}
-                          placeholder="Ej. COD-88219"
+                          value={shalomOrden}
+                          onChange={(e) => setShalomOrden(e.target.value)}
                           className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#FF2D1A]"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-medium text-slate-600 mb-1">
-                          Clave de Seguridad SMS
+                          Código
                         </label>
                         <input
                           type="text"
-                          value={shalomClave}
-                          onChange={(e) => setShalomClave(e.target.value)}
-                          placeholder="Ej. 4912"
-                          className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-[#FF2D1A] focus:outline-none focus:border-[#FF2D1A]"
+                          value={shalomCodigo}
+                          onChange={(e) => setShalomCodigo(e.target.value)}
+                          className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#FF2D1A]"
                         />
                       </div>
                     </div>
                   </div>
                 )}
 
-                {(modalEstado === 'ENTREGADO_CLIENTE' || modalEstado === 'RETIRADO_TIENDA') && (
+                {(modalEstado === 'ENTREGADO' ||
+                  modalEstado === 'ENTREGADO_CLIENTE' ||
+                  modalEstado === 'RETIRADO_TIENDA') && (
                   <div className="space-y-3 pt-2 border-t border-slate-100">
                     <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5 text-emerald-700">
                       <CheckCircle2 className="w-4 h-4" />

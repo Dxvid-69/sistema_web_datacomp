@@ -19,10 +19,10 @@ export class HandoverShalomRequestDto {
   @IsString()
   shalomCode!: string;
 
-  @ApiProperty({ description: 'Security PIN / key for Shalom agency pickup' })
-  @IsNotEmpty()
+  @ApiPropertyOptional({ description: 'Optional security PIN / key for Shalom agency pickup' })
+  @IsOptional()
   @IsString()
-  shalomKey!: string;
+  shalomKey?: string;
 
   @ApiPropertyOptional({ example: 'Agencia Central La Victoria' })
   @IsOptional()

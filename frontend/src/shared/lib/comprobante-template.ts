@@ -234,11 +234,117 @@ function buildFallbackHash(comp: Comprobante): string {
 }
 
 /**
+ * Patrón GoF: Bridge.
+ * Desacopla la abstracción del documento comercial (ComprobanteDocument)
+ * de su formato de representación concreta (HTML A4, Texto Plano, XML/PDF futuro).
+ */
+export interface DocumentRenderer<TData> {
+  render(data: TData): string;
+}
+
+export abstract class BusinessDocument<TData> {
+  constructor(protected readonly renderer: DocumentRenderer<TData>) {}
+  abstract render(): string;
+}
+
+export class HtmlA4ComprobanteRenderer implements DocumentRenderer<Comprobante> {
+  constructor(
+    private readonly logoSrc: string = datacompLogoLight,
+    private readonly options: ComprobanteTemplateOptions = {}
+  ) {}
+
+  render(comp: Comprobante): string {
+    return renderComprobanteHtmlA4(comp, this.logoSrc, this.options);
+  }
+}
+
+export class PlainTextComprobanteRenderer implements DocumentRenderer<Comprobante> {
+  render(comp: Comprobante): string {
+    const fullCode = getComprobanteFullCode(comp);
+    const tipo = getComprobanteTipoLabel(comp);
+    const total = formatMoney(comp.total);
+    return [
+      `${comp.emisor_nombre || DEFAULT_COMPANY.razonSocial} (RUC ${comp.emisor_ruc || DEFAULT_COMPANY.ruc})`,
+      `${tipo} ${fullCode}`,
+      `Cliente: ${comp.cliente_nombre} (${comp.cliente_tipo_documento}: ${comp.cliente_documento})`,
+      `Total: ${comp.moneda === 'USD' ? '$' : 'S/'} ${total}`,
+      `SON: ${numeroALetras(comp.total, comp.moneda || 'PEN')}`,
+    ].join('\n');
+  }
+}
+
+export class SunatXmlComprobanteRenderer implements DocumentRenderer<Comprobante> {
+  render(comp: Comprobante): string {
+    const fullCode = getComprobanteFullCode(comp);
+    const issueDate = comp.fecha_emision ? comp.fecha_emision.slice(0, 10) : '';
+    const invoiceTypeCode = comp.serie_tipo === 'FACTURA' ? '01' : '03';
+    const currency = comp.moneda || 'PEN';
+    const importeTotal = Number(comp.total || 0);
+    const igvTotal = Number(comp.impuesto || 0);
+    const opGravada = Number(Math.max(0, importeTotal - igvTotal).toFixed(2));
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+  <cbc:CustomizationID>2.0</cbc:CustomizationID>
+  <cbc:ID>${escapeHtml(fullCode)}</cbc:ID>
+  <cbc:IssueDate>${escapeHtml(issueDate)}</cbc:IssueDate>
+  <cbc:InvoiceTypeCode>${invoiceTypeCode}</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>${escapeHtml(currency)}</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PartyIdentification><cbc:ID schemeID="6">${escapeHtml(comp.emisor_ruc || DEFAULT_COMPANY.ruc)}</cbc:ID></cac:PartyIdentification>
+      <cac:PartyLegalEntity><cbc:RegistrationName>${escapeHtml(comp.emisor_nombre || DEFAULT_COMPANY.razonSocial)}</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PartyIdentification><cbc:ID>${escapeHtml(comp.cliente_documento || '')}</cbc:ID></cac:PartyIdentification>
+      <cac:PartyLegalEntity><cbc:RegistrationName>${escapeHtml(comp.cliente_nombre || 'CLIENTE VARIOS')}</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="${escapeHtml(currency)}">${igvTotal.toFixed(2)}</cbc:TaxAmount>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="${escapeHtml(currency)}">${opGravada.toFixed(2)}</cbc:LineExtensionAmount>
+    <cbc:PayableAmount currencyID="${escapeHtml(currency)}">${importeTotal.toFixed(2)}</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+</Invoice>`;
+  }
+}
+
+export class ComprobanteDocument extends BusinessDocument<Comprobante> {
+  constructor(
+    private readonly comprobante: Comprobante,
+    renderer: DocumentRenderer<Comprobante>
+  ) {
+    super(renderer);
+  }
+
+  render(): string {
+    return this.renderer.render(this.comprobante);
+  }
+}
+
+/**
  * Genera el HTML completo A4 (210mm x 297mm) basado en plantilla_comprobante.html,
  * adaptado con el rojo oficial del sistema DataComp (#FF2D1A / #FF3B1E), logo oficial
  * y datos reales del comprobante desde PostgreSQL.
  */
 export function buildComprobanteHtml(
+  comp: Comprobante,
+  logoSrc: string = datacompLogoLight,
+  options: ComprobanteTemplateOptions = {}
+): string {
+  return new ComprobanteDocument(
+    comp,
+    new HtmlA4ComprobanteRenderer(logoSrc, options)
+  ).render();
+}
+
+function renderComprobanteHtmlA4(
   comp: Comprobante,
   logoSrc: string = datacompLogoLight,
   options: ComprobanteTemplateOptions = {}

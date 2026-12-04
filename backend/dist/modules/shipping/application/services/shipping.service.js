@@ -14,16 +14,20 @@ exports.ShippingService = void 0;
 const common_1 = require("@nestjs/common");
 const crypto_1 = require("crypto");
 const prisma_service_1 = require("../../../../infrastructure/database/prisma.service");
+const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
 const domain_exception_1 = require("../../../../shared/domain/exceptions/domain.exception");
 const order_status_enum_1 = require("../../../orders/domain/enums/order-status.enum");
 const shipping_status_enum_1 = require("../../domain/enums/shipping-status.enum");
 const shipping_transition_policy_1 = require("../../domain/policies/shipping-transition.policy");
+const shipping_state_machine_1 = require("../../domain/states/shipping-state-machine");
 let ShippingService = ShippingService_1 = class ShippingService {
     prisma;
+    eventBus;
     logger = new common_1.Logger(ShippingService_1.name);
     encryptionKey;
-    constructor(prisma) {
+    constructor(prisma, eventBus) {
         this.prisma = prisma;
+        this.eventBus = eventBus;
         const rawKey = process.env.DATA_ENCRYPTION_KEY || 'datacomp_default_secret_key_32b!';
         this.encryptionKey = Buffer.alloc(32);
         Buffer.from(rawKey).copy(this.encryptionKey);
@@ -86,6 +90,13 @@ let ShippingService = ShippingService_1 = class ShippingService {
                 },
             });
         });
+        this.eventBus.publish('shipping.status_changed', {
+            orderId: orderId.toString(),
+            previousStatus: shipping.status,
+            newStatus: shipping_status_enum_1.ShippingStatus.PREPARING,
+            deliveryMethod: shipping.deliveryMethod,
+            userId: userId.toString(),
+        });
         return this.getShipping(orderId);
     }
     async markReadyForDispatch(orderId, userId) {
@@ -118,6 +129,13 @@ let ShippingService = ShippingService_1 = class ShippingService {
                 },
             });
         });
+        this.eventBus.publish('shipping.status_changed', {
+            orderId: orderId.toString(),
+            previousStatus: shipping.status,
+            newStatus: shipping_status_enum_1.ShippingStatus.READY,
+            deliveryMethod: shipping.deliveryMethod,
+            userId: userId.toString(),
+        });
         return this.getShipping(orderId);
     }
     async handoverToShalom(orderId, dto, userId) {
@@ -130,11 +148,11 @@ let ShippingService = ShippingService_1 = class ShippingService {
         if (shipping.deliveryMethod !== order_status_enum_1.DeliveryMethod.ENVIO) {
             throw new domain_exception_1.BusinessRuleViolationException('Handover to Shalom is strictly allowed only for ENVIO delivery method');
         }
-        const canAdvance = shipping_transition_policy_1.ShippingTransitionPolicy.canAdvance(shipping.status, shipping_status_enum_1.ShippingStatus.HANDED_TO_SHALOM, shipping.deliveryMethod);
-        if (!canAdvance) {
-            throw new domain_exception_1.BusinessRuleViolationException(`Invalid transition from ${shipping.status} to ENTREGADO_A_SHALOM`);
-        }
-        const encryptedKey = this.encrypt(dto.shalomKey);
+        shipping_state_machine_1.ShippingStateMachine.assertCanAdvance(shipping.status, shipping_status_enum_1.ShippingStatus.HANDED_TO_SHALOM, shipping.deliveryMethod, {
+            shalomOrderNumber: dto.shalomOrderNumber,
+            shalomCode: dto.shalomCode,
+        });
+        const encryptedKey = dto.shalomKey ? this.encrypt(dto.shalomKey) : null;
         await this.prisma.$transaction(async (tx) => {
             await tx.shipping.update({
                 where: { orderId },
@@ -159,6 +177,13 @@ let ShippingService = ShippingService_1 = class ShippingService {
                     description: `Paquete entregado a agencia Shalom. Guía/Orden: ${dto.shalomOrderNumber}, Código: ${dto.shalomCode}`,
                 },
             });
+        });
+        this.eventBus.publish('shipping.status_changed', {
+            orderId: orderId.toString(),
+            previousStatus: shipping.status,
+            newStatus: shipping_status_enum_1.ShippingStatus.HANDED_TO_SHALOM,
+            deliveryMethod: shipping.deliveryMethod,
+            userId: userId.toString(),
         });
         return this.getShipping(orderId);
     }
@@ -199,6 +224,13 @@ let ShippingService = ShippingService_1 = class ShippingService {
                     description: `Entrega al cliente confirmada. Orden ${shipping.order.number} completada.`,
                 },
             });
+        });
+        this.eventBus.publish('shipping.status_changed', {
+            orderId: orderId.toString(),
+            previousStatus: shipping.status,
+            newStatus: shipping_status_enum_1.ShippingStatus.DELIVERED,
+            deliveryMethod: shipping.deliveryMethod,
+            userId: userId.toString(),
         });
         return this.getShipping(orderId);
     }
@@ -266,6 +298,7 @@ let ShippingService = ShippingService_1 = class ShippingService {
 exports.ShippingService = ShippingService;
 exports.ShippingService = ShippingService = ShippingService_1 = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        domain_event_bus_service_1.DomainEventBus])
 ], ShippingService);
 //# sourceMappingURL=shipping.service.js.map

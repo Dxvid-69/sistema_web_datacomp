@@ -124,30 +124,32 @@ export const OrderDetailModal: React.FC = () => {
   const statusBadge = getStatusBadge();
 
   const orderCurrentStatus = String(order.estado || order.status).toUpperCase();
-  const isPreparandoOrBeyond = ['PREPARANDO', 'LISTO_DESPACHO', 'FINALIZADO', 'PROCESANDO', 'ENVIADO', 'ENTREGADO'].includes(orderCurrentStatus);
-  const isDespachoOrBeyond = ['LISTO_DESPACHO', 'FINALIZADO', 'ENVIADO', 'ENTREGADO'].includes(orderCurrentStatus);
-  const isFinalizado = ['FINALIZADO', 'ENTREGADO', 'COMPLETADO'].includes(orderCurrentStatus);
+  const shipCurrentStatus = String((order.shipping as any)?.status || orderCurrentStatus).toUpperCase();
+  const isPickupOrder = order.shipping?.type === 'store-pickup';
+  const isPreparandoOrBeyond =
+    ['PREPARANDO', 'LISTO_DESPACHO', 'ENTREGADO_A_SHALOM', 'ENTREGADO', 'FINALIZADO', 'PROCESANDO', 'ENVIADO', 'COMPLETADO'].includes(shipCurrentStatus) ||
+    orderCurrentStatus === 'COMPLETADO';
+  const isDespachoOrBeyond = isPickupOrder
+    ? ['LISTO_DESPACHO', 'ENTREGADO', 'FINALIZADO', 'COMPLETADO'].includes(shipCurrentStatus) || orderCurrentStatus === 'COMPLETADO'
+    : ['ENTREGADO_A_SHALOM', 'ENTREGADO', 'FINALIZADO', 'ENVIADO', 'COMPLETADO'].includes(shipCurrentStatus) || orderCurrentStatus === 'COMPLETADO';
+  const isFinalizado = ['ENTREGADO', 'FINALIZADO', 'COMPLETADO'].includes(shipCurrentStatus) || orderCurrentStatus === 'COMPLETADO';
 
-  // Timeline steps
-  const steps = [
-    { title: 'Pedido Realizado', desc: 'Validación en sistema', done: true },
-    { title: 'Pago Verificado', desc: 'Transacción aprobada', done: orderCurrentStatus !== 'PENDIENTE' },
-    {
-      title: 'Almacén & Embalaje',
-      desc: 'Inspección de hardware',
-      done: isPreparandoOrBeyond
-    },
-    {
-      title: 'Despacho Courier',
-      desc: order.courier || 'DataComp Express',
-      done: isDespachoOrBeyond
-    },
-    {
-      title: 'Entregado',
-      desc: order.deliveryEstimated || 'Recepción conforme',
-      done: isFinalizado
-    }
-  ];
+  // Timeline steps diferenciados por modalidad (RETIRO vs ENVIO)
+  const steps = isPickupOrder
+    ? [
+        { title: 'Pedido Realizado', desc: 'Validación en sistema', done: true },
+        { title: 'Pago Verificado', desc: 'Transacción aprobada', done: orderCurrentStatus !== 'PENDIENTE' && orderCurrentStatus !== 'CANCELADO' },
+        { title: 'En Preparación', desc: 'Alistando en almacén', done: isPreparandoOrBeyond },
+        { title: 'Listo para Retiro', desc: order.shipping?.storePickupName || 'Sede DataComp', done: isDespachoOrBeyond },
+        { title: 'Retirado en Sede', desc: 'Recepción conforme', done: isFinalizado },
+      ]
+    : [
+        { title: 'Pedido Realizado', desc: 'Validación en sistema', done: true },
+        { title: 'Pago Verificado', desc: 'Transacción aprobada', done: orderCurrentStatus !== 'PENDIENTE' && orderCurrentStatus !== 'CANCELADO' },
+        { title: 'Almacén & Embalaje', desc: 'Inspección de hardware', done: isPreparandoOrBeyond },
+        { title: 'Entregado a Shalom', desc: order.courier || 'Agencia Shalom', done: isDespachoOrBeyond },
+        { title: 'Entregado al Cliente', desc: order.deliveryEstimated || 'Recepción conforme', done: isFinalizado },
+      ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
@@ -212,17 +214,27 @@ export const OrderDetailModal: React.FC = () => {
                 </h4>
               </div>
 
-              {order.trackingNumber && (
-                <div className="flex items-center gap-2 bg-white px-2.5 py-1 rounded-lg border border-zinc-300 text-xs">
-                  <span className="text-slate-400 text-[11px]">Código de seguimiento:</span>
-                  <span className="font-bold text-[#09090B]">{order.trackingNumber}</span>
-                  <button
-                    onClick={copyTracking}
-                    className="p-1 text-slate-400 hover:text-[#09090B] transition-colors"
-                    title="Copiar código"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
+              {(order.trackingNumber || (order.shipping as any)?.shalomCode) && (
+                <div className="flex flex-wrap items-center gap-3 bg-white px-3 py-1.5 rounded-lg border border-zinc-300 text-xs">
+                  {order.trackingNumber && (
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-slate-400 text-[11px]">Número de orden:</span>
+                      <span className="font-bold text-[#09090B]">{order.trackingNumber}</span>
+                      <button
+                        onClick={copyTracking}
+                        className="p-1 text-slate-400 hover:text-[#09090B] transition-colors"
+                        title="Copiar número de orden"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+                  {(order.shipping as any)?.shalomCode && (
+                    <div className="flex items-center gap-1.5 border-l border-zinc-200 pl-3">
+                      <span className="text-slate-400 text-[11px]">Código:</span>
+                      <span className="font-bold text-[#FF3B1E]">{(order.shipping as any).shalomCode}</span>
+                    </div>
+                  )}
                   {copiedTracking && (
                     <span className="text-[10px] text-emerald-600 font-bold">¡Copiado!</span>
                   )}

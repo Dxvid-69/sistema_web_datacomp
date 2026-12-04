@@ -53,19 +53,22 @@ CREATE TABLE usuario_roles (
 
 -- 02. CATALOGO, PROMOCIONES, COMPRAS E INVENTARIO
 CREATE TABLE categorias (
- id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
- nombre VARCHAR(120) NOT NULL CHECK(length(btrim(nombre))>0), 
- slug VARCHAR(140) NOT NULL UNIQUE,
- descripcion TEXT, destacada BOOLEAN NOT NULL DEFAULT FALSE, 
+ id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ nombre VARCHAR(120) NOT NULL UNIQUE CHECK(length(btrim(nombre))>0),
+ descripcion TEXT,
+ imagen_url TEXT,
  activo BOOLEAN NOT NULL DEFAULT TRUE,
- created_at TIMESTAMPTZ NOT NULL DEFAULT now(), 
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE TABLE subcategorias (
- id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
+ id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  categoria_id BIGINT NOT NULL REFERENCES categorias(id) ON DELETE RESTRICT,
- nombre VARCHAR(120) NOT NULL, slug VARCHAR(140) NOT NULL UNIQUE, descripcion TEXT,
- activo BOOLEAN NOT NULL DEFAULT TRUE, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ nombre VARCHAR(120) NOT NULL,
+ descripcion TEXT,
+ activo BOOLEAN NOT NULL DEFAULT TRUE,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
  UNIQUE(categoria_id,nombre)
 );
 
@@ -76,17 +79,21 @@ CREATE TABLE marcas (
 );
 
 CREATE TABLE productos (
- id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, subcategoria_id BIGINT NOT NULL REFERENCES subcategorias(id) ON DELETE RESTRICT,
+ id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ subcategoria_id BIGINT NOT NULL REFERENCES subcategorias(id) ON DELETE RESTRICT,
  marca_id BIGINT REFERENCES marcas(id) ON DELETE RESTRICT,
- sku VARCHAR(80) NOT NULL UNIQUE, nombre VARCHAR(200) NOT NULL CHECK(length(btrim(nombre))>0),
- slug VARCHAR(220) NOT NULL UNIQUE, descripcion TEXT,
+ sku VARCHAR(80) NOT NULL UNIQUE,
+ nombre VARCHAR(200) NOT NULL CHECK(length(btrim(nombre))>0),
+ imagen_url TEXT,
+ descripcion TEXT,
  precio_compra NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK(precio_compra>=0),
  precio_venta NUMERIC(14,2) NOT NULL CHECK(precio_venta>=0),
  descuento NUMERIC(5,2) NOT NULL DEFAULT 0 CHECK(descuento BETWEEN 0 AND 100),
  peso_kg NUMERIC(12,3) CHECK(peso_kg IS NULL OR peso_kg>=0),
  garantia_meses SMALLINT CHECK(garantia_meses IS NULL OR garantia_meses>=0),
  estado VARCHAR(15) NOT NULL DEFAULT 'ACTIVO' CHECK(estado IN ('ACTIVO','INACTIVO')),
- created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX idx_productos_subcategoria_estado ON productos(subcategoria_id,estado);
 CREATE TABLE producto_promociones (
@@ -250,17 +257,16 @@ CREATE TABLE sedes_retiro (
  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE TABLE shalom_agencias (
- id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
+ id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  codigo_externo VARCHAR(80) UNIQUE,
- nombre VARCHAR(200) NOT NULL, 
- departamento VARCHAR(100) NOT NULL, 
- provincia VARCHAR(100), 
+ nombre VARCHAR(200) NOT NULL,
+ departamento VARCHAR(100) NOT NULL,
+ provincia VARCHAR(100),
  distrito VARCHAR(100),
- direccion TEXT NOT NULL, 
- referencia TEXT, 
- telefono VARCHAR(30), 
+ direccion TEXT NOT NULL,
+ telefono VARCHAR(30),
  horario TEXT,
- activo BOOLEAN NOT NULL DEFAULT TRUE, 
+ activo BOOLEAN NOT NULL DEFAULT TRUE,
  actualizado_en TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE TABLE pedidos (
@@ -604,4 +610,5 @@ BEGIN
  RETURN NEW;
 END; $$;
 CREATE TRIGGER trg_confirmar_pedido BEFORE INSERT OR UPDATE OF estado ON pedidos FOR EACH ROW EXECUTE FUNCTION validar_confirmacion_pedido();
+CREATE SEQUENCE IF NOT EXISTS pedido_numero_seq START WITH 1001;
 COMMIT;

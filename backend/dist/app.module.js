@@ -20,6 +20,7 @@ const jwt_config_1 = __importDefault(require("./config/jwt.config"));
 const stripe_config_1 = __importDefault(require("./config/stripe.config"));
 const env_validation_1 = require("./config/env.validation");
 const prisma_module_1 = require("./infrastructure/database/prisma.module");
+const domain_events_module_1 = require("./shared/application/events/domain-events.module");
 const auth_module_1 = require("./modules/auth/auth.module");
 const users_module_1 = require("./modules/users/users.module");
 const customers_module_1 = require("./modules/customers/customers.module");
@@ -58,6 +59,7 @@ exports.AppModule = AppModule = __decorate([
                 },
             ]),
             prisma_module_1.PrismaModule,
+            domain_events_module_1.DomainEventsModule,
             auth_module_1.AuthModule,
             users_module_1.UsersModule,
             customers_module_1.CustomersModule,

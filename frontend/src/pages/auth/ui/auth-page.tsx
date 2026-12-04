@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useShop } from '@/context/ShopContext';
+import { authApi } from '@/features/auth/api/auth.api';
 import { DataCompLogo } from '@/shared/ui';
 import { GoogleSignInButton } from '@/features/auth/ui/google-sign-in-button';
 import { motion, AnimatePresence } from 'motion/react';
@@ -11,7 +12,6 @@ import {
   EyeOff,
   ArrowRight,
   ArrowLeft,
-  ShieldCheck,
   AlertCircle,
   Check,
   X
@@ -26,9 +26,16 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
   const { login, loginWithGoogle, register } = useAuth();
   const { navigateTo, addToast, activeView } = useShop();
 
-  const [mode, setMode] = useState<'login' | 'register'>(
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(
     activeView === 'register' || initialMode === 'register' ? 'register' : 'login'
   );
+
+  // Recovery states (solo cuentas nativas)
+  const [recoveryStep, setRecoveryStep] = useState<'email' | 'code' | 'password'>('email');
+  const [recoveryEmail, setRecoveryEmail] = useState('');
+  const [recoveryCode, setRecoveryCode] = useState('');
+  const [recoveryNewPassword, setRecoveryNewPassword] = useState('');
+  const [recoveryConfirmPassword, setRecoveryConfirmPassword] = useState('');
 
   useEffect(() => {
     if (activeView === 'register') {
@@ -41,6 +48,11 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
   // Form states
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  useEffect(() => {
+    setEmail('');
+    setPassword('');
+  }, []);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
 
@@ -152,6 +164,97 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
       }
     };
   }, [password]);
+
+  const handleForgotRequestSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+    setIsLoading(true);
+    try {
+      const res = await authApi.forgotPassword(recoveryEmail.trim());
+      if (!res?.ok) {
+        setErrorMessage(res?.message || 'No se pudo enviar el código de verificación.');
+        return;
+      }
+      setRecoveryCode('');
+      setRecoveryStep('code');
+      addToast('Código enviado', res.message, 'info');
+    } catch (err: any) {
+      setErrorMessage(
+        err?.response?.data?.message ||
+          err?.detail ||
+          err?.message ||
+          'No se pudo enviar el código de verificación.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleVerifyResetCodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+    setIsLoading(true);
+    try {
+      const res = await authApi.verifyResetCode({
+        email: recoveryEmail.trim(),
+        code: recoveryCode.trim(),
+      });
+      if (!res?.ok) {
+        setErrorMessage(res?.message || 'El código de verificación es incorrecto.');
+        return;
+      }
+      setRecoveryNewPassword('');
+      setRecoveryConfirmPassword('');
+      setRecoveryStep('password');
+      addToast('Código verificado', res.message, 'success');
+    } catch (err: any) {
+      setErrorMessage(
+        err?.response?.data?.message ||
+          err?.detail ||
+          err?.message ||
+          'El código de verificación es incorrecto.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleResetPasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+    if (recoveryNewPassword.length < 6) {
+      setErrorMessage('La nueva contraseña debe tener al menos 6 caracteres.');
+      return;
+    }
+    if (recoveryNewPassword !== recoveryConfirmPassword) {
+      setErrorMessage('Las contraseñas no coinciden.');
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const res = await authApi.resetPassword({
+        email: recoveryEmail.trim(),
+        code: recoveryCode.trim(),
+        newPassword: recoveryNewPassword,
+      });
+      addToast('Contraseña actualizada', res.message, 'success');
+      setEmail(recoveryEmail.trim());
+      setPassword('');
+      setRecoveryCode('');
+      setRecoveryNewPassword('');
+      setRecoveryConfirmPassword('');
+      setRecoveryStep('email');
+      setMode('login');
+    } catch (err: any) {
+      setErrorMessage(
+        err?.response?.data?.message ||
+          err?.message ||
+          'No se pudo restablecer la contraseña.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -405,7 +508,128 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
 
             {/* Dynamic Body Area: Campos y textos agrandados con distribución natural */}
             <AnimatePresence mode="wait">
-              {mode === 'login' ? (
+              {mode === 'forgot' ? (
+                <motion.div
+                  key="forgot-form"
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.15 }}
+                  className="space-y-4"
+                >
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-600 leading-relaxed">
+                    La recuperación de contraseña aplica únicamente para cuentas registradas con correo y contraseña. Si ingresas con <strong>Google</strong>, usa el botón de Google.
+                  </div>
+
+                  {recoveryStep === 'email' ? (
+                    <form onSubmit={handleForgotRequestSubmit} className="space-y-4">
+                      <div>
+                        <label className="block text-xs sm:text-[13px] font-bold text-slate-800 mb-1.5">
+                          Correo Electrónico Registrado
+                        </label>
+                        <div className="relative">
+                          <input
+                            type="email"
+                            required
+                            value={recoveryEmail}
+                            onChange={(e) => setRecoveryEmail(e.target.value)}
+                            placeholder="Ingresa el correo de tu cuenta"
+                            className="w-full pl-11 pr-4 py-2.5 sm:py-3 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 focus:border-[#FF2D1A] focus:ring-2 focus:ring-[#FF2D1A]/10 outline-none transition-all placeholder:text-slate-400"
+                          />
+                          <Mail className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full bg-[#FF2D1A] hover:bg-[#E02416] text-white font-bold py-3 sm:py-3.5 px-6 rounded-full shadow-md shadow-red-500/20 text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      >
+                        <span>{isLoading ? 'Verificando...' : 'Enviar código de recuperación'}</span>
+                        <ArrowRight className="w-4.5 h-4.5" />
+                      </button>
+                    </form>
+                  ) : recoveryStep === 'code' ? (
+                    <form onSubmit={handleVerifyResetCodeSubmit} className="space-y-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                          Código de Verificación
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={recoveryCode}
+                          onChange={(e) => setRecoveryCode(e.target.value)}
+                          placeholder="Ingresa el código de 6 dígitos enviado a tu correo"
+                          className="w-full px-4 py-2.5 sm:py-3 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm font-mono font-bold text-slate-900 focus:border-[#FF2D1A] outline-none"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full bg-[#FF2D1A] hover:bg-[#E02416] text-white font-bold py-3 px-6 rounded-full shadow-md shadow-red-500/20 text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      >
+                        <span>{isLoading ? 'Validando código...' : 'Verificar Código'}</span>
+                        <ArrowRight className="w-4.5 h-4.5" />
+                      </button>
+                    </form>
+                  ) : (
+                    <form onSubmit={handleResetPasswordSubmit} className="space-y-3.5">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                          Nueva Contraseña
+                        </label>
+                        <input
+                          type="password"
+                          required
+                          minLength={6}
+                          value={recoveryNewPassword}
+                          onChange={(e) => setRecoveryNewPassword(e.target.value)}
+                          placeholder="Mínimo 6 caracteres"
+                          className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 focus:border-[#FF2D1A] outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                          Confirmar Nueva Contraseña
+                        </label>
+                        <input
+                          type="password"
+                          required
+                          minLength={6}
+                          value={recoveryConfirmPassword}
+                          onChange={(e) => setRecoveryConfirmPassword(e.target.value)}
+                          placeholder="Repite la nueva contraseña"
+                          className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 focus:border-[#FF2D1A] outline-none"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full bg-[#FF2D1A] hover:bg-[#E02416] text-white font-bold py-3 px-6 rounded-full shadow-md shadow-red-500/20 text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      >
+                        <span>{isLoading ? 'Actualizando...' : 'Restablecer Contraseña'}</span>
+                        <ArrowRight className="w-4.5 h-4.5" />
+                      </button>
+                    </form>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setErrorMessage('');
+                      setRecoveryStep('email');
+                      setMode('login');
+                    }}
+                    className="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-900 py-1 cursor-pointer"
+                  >
+                    ← Volver a Iniciar Sesión
+                  </button>
+                </motion.div>
+              ) : mode === 'login' ? (
                 /* =================== LOGIN FORM (AGRANDADO Y ESPACIOSO) =================== */
                 <motion.form
                   key="login-form"
@@ -425,8 +649,10 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
                     <div className="relative">
                       <input
                         type="email"
-                        name="customer_login_email"
+                        name="customer_login_email_input"
                         autoComplete="off"
+                        readOnly
+                        onFocus={(e) => e.currentTarget.removeAttribute('readonly')}
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -445,13 +671,12 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
                       </label>
                       <button
                         type="button"
-                        onClick={() =>
-                          addToast(
-                            'Recuperación de contraseña',
-                            'Se envió un enlace temporal de restablecimiento a tu bandeja de entrada.',
-                            'info'
-                          )
-                        }
+                        onClick={() => {
+                          setErrorMessage('');
+                          setRecoveryEmail(email);
+                          setRecoveryStep('email');
+                          setMode('forgot');
+                        }}
                         className="text-xs font-medium text-slate-500 hover:text-[#FF2D1A] transition-colors cursor-pointer"
                       >
                         ¿Olvidaste tu contraseña?
@@ -460,8 +685,10 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
                     <div className="relative">
                       <input
                         type={showPassword ? 'text' : 'password'}
-                        name="customer_login_password"
+                        name="customer_login_password_input"
                         autoComplete="new-password"
+                        readOnly
+                        onFocus={(e) => e.currentTarget.removeAttribute('readonly')}
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -511,11 +738,6 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
                       onCredential={handleGoogleCredential}
                       onError={(msg) => setErrorMessage(msg)}
                     />
-
-                    <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 pt-1">
-                      <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                      <span>Conexión protegida con cifrado SSL de 256 bits</span>
-                    </div>
                   </div>
                 </motion.form>
               ) : (
@@ -843,9 +1065,9 @@ export const AuthView: React.FC<AuthViewProps> = ({ initialMode = 'login' }) => 
           </div>
         </div>
 
-        {/* Subtle Bottom Trust note */}
+        {/* Footer */}
         <div className="text-center pt-2 text-xs text-slate-400 shrink-0 w-full max-w-[520px] xl:max-w-[550px] mx-auto">
-          Protegido por cifrado SSL · Todos los derechos reservados © {new Date().getFullYear()} DataComp
+          Todos los derechos reservados © {new Date().getFullYear()} DataComp
         </div>
       </div>
     </div>

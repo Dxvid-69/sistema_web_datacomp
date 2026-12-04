@@ -12,6 +12,7 @@ const inventory_service_1 = require("./application/services/inventory.service");
 const inventory_controller_1 = require("./presentation/controllers/inventory.controller");
 const stock_reservation_port_1 = require("./application/ports/outbound/stock-reservation.port");
 const prisma_stock_reservation_adapter_1 = require("./infrastructure/prisma-stock-reservation.adapter");
+const inventory_movement_iterator_1 = require("./domain/iterators/inventory-movement.iterator");
 let InventoryModule = class InventoryModule {
 };
 exports.InventoryModule = InventoryModule;
@@ -20,12 +21,13 @@ exports.InventoryModule = InventoryModule = __decorate([
         controllers: [inventory_controller_1.InventoryController],
         providers: [
             inventory_service_1.InventoryService,
+            inventory_movement_iterator_1.InventoryMovementIterator,
             {
                 provide: stock_reservation_port_1.STOCK_RESERVATION_PORT,
                 useClass: prisma_stock_reservation_adapter_1.PrismaStockReservationAdapter,
             },
         ],
-        exports: [inventory_service_1.InventoryService, stock_reservation_port_1.STOCK_RESERVATION_PORT],
+        exports: [inventory_service_1.InventoryService, inventory_movement_iterator_1.InventoryMovementIterator, stock_reservation_port_1.STOCK_RESERVATION_PORT],
     })
 ], InventoryModule);
 //# sourceMappingURL=inventory.module.js.map

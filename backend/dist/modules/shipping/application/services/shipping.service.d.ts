@@ -1,10 +1,12 @@
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 import { ConfirmDeliveryRequestDto, HandoverShalomRequestDto, ShippingDetailResponseDto } from '../../presentation/dto/shipping.dto';
 export declare class ShippingService {
     private readonly prisma;
+    private readonly eventBus;
     private readonly logger;
     private readonly encryptionKey;
-    constructor(prisma: PrismaService);
+    constructor(prisma: PrismaService, eventBus: DomainEventBus);
     getShipping(orderId: bigint): Promise<ShippingDetailResponseDto>;
     startPreparation(orderId: bigint, userId: bigint): Promise<ShippingDetailResponseDto>;
     markReadyForDispatch(orderId: bigint, userId: bigint): Promise<ShippingDetailResponseDto>;

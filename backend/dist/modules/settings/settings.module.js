@@ -10,14 +10,15 @@ exports.SettingsModule = void 0;
 const common_1 = require("@nestjs/common");
 const settings_service_1 = require("./application/services/settings.service");
 const settings_controller_1 = require("./presentation/controllers/settings.controller");
+const store_settings_memento_1 = require("./domain/memento/store-settings.memento");
 let SettingsModule = class SettingsModule {
 };
 exports.SettingsModule = SettingsModule;
 exports.SettingsModule = SettingsModule = __decorate([
     (0, common_1.Module)({
         controllers: [settings_controller_1.SettingsController],
-        providers: [settings_service_1.SettingsService],
-        exports: [settings_service_1.SettingsService],
+        providers: [settings_service_1.SettingsService, store_settings_memento_1.ConfigHistoryCaretaker],
+        exports: [settings_service_1.SettingsService, store_settings_memento_1.ConfigHistoryCaretaker],
     })
 ], SettingsModule);
 //# sourceMappingURL=settings.module.js.map

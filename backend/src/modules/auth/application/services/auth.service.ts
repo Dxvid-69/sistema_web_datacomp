@@ -1,5 +1,16 @@
-import { ConflictException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Inject,
+  Injectable,
+  Logger,
+  Optional,
+  ServiceUnavailableException,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { randomInt } from 'crypto';
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { EmailService } from '../../../notifications/application/services/email.service';
 import { ActorType, AuthTokens } from '../../domain/enums/actor-type.enum';
 import { PASSWORD_HASHER, PasswordHasherPort } from '../ports/outbound/password-hasher.port';
 import { TOKEN_ISSUER, TokenIssuerPort } from '../ports/outbound/token-issuer.port';
@@ -12,13 +23,22 @@ import { LoginRequestDto } from '../../presentation/dto/request/login.request.dt
 import { GoogleLoginRequestDto } from '../../presentation/dto/request/google-login.request.dto';
 import { AuthResponseDto } from '../../presentation/dto/response/auth.response.dto';
 
+interface PasswordResetEntry {
+  code: string;
+  expiresAt: number;
+  attempts: number;
+}
+
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+  private readonly passwordResetStore = new Map<string, PasswordResetEntry>();
   constructor(
     private readonly prisma: PrismaService,
     @Inject(PASSWORD_HASHER) private readonly passwordHasher: PasswordHasherPort,
     @Inject(TOKEN_ISSUER) private readonly tokenIssuer: TokenIssuerPort,
     @Inject(GOOGLE_TOKEN_VERIFIER) private readonly googleTokenVerifier: GoogleTokenVerifierPort,
+    @Optional() private readonly emailService?: EmailService,
   ) {}
 
   getGoogleAuthConfig(): { enabled: boolean; clientId: string | null } {
@@ -288,6 +308,148 @@ export class AuthService {
         email: customer.email!,
         actorType: ActorType.CUSTOMER,
       },
+    };
+  }
+
+  async requestPasswordReset(
+    rawEmail: string,
+  ): Promise<{ ok: boolean; message: string }> {
+    const email = rawEmail.trim().toLowerCase();
+
+    const customer = await this.prisma.customer.findFirst({
+      where: { email: { equals: email, mode: 'insensitive' }, registered: true },
+      include: { identities: true },
+    });
+
+    if (!customer) {
+      throw new BadRequestException(
+        'No existe una cuenta registrada con ese correo electrónico.',
+      );
+    }
+
+    if (!customer.active) {
+      throw new UnauthorizedException('La cuenta se encuentra inactiva. Contacte a soporte.');
+    }
+
+    // Solo cuentas registradas de forma nativa (con contraseña propia), NO cuentas Google
+    if (!customer.passwordHash) {
+      const hasGoogle = customer.identities.some((id) => id.provider === 'GOOGLE');
+      throw new BadRequestException(
+        hasGoogle
+          ? 'Esta cuenta se registró con Google. Por favor inicia sesión usando el botón de Google.'
+          : 'Esta cuenta no tiene una contraseña nativa configurada.',
+      );
+    }
+
+    if (!this.emailService?.isConfigured()) {
+      throw new ServiceUnavailableException(
+        'El servicio de envío de correos no está configurado. No se pudo enviar el código de verificación.',
+      );
+    }
+
+    const code = String(randomInt(100000, 1000000));
+    const emailSent = await this.emailService.sendPasswordResetCodeEmail(email, code);
+
+    if (!emailSent) {
+      throw new ServiceUnavailableException(
+        'No se pudo enviar el correo de verificación en este momento. Verifica la configuración SMTP e inténtalo nuevamente.',
+      );
+    }
+
+    this.passwordResetStore.set(email, {
+      code,
+      expiresAt: Date.now() + 15 * 60 * 1000,
+      attempts: 0,
+    });
+
+    this.logger.log(`Código de recuperación enviado por correo a cuenta nativa ${email}`);
+
+    return {
+      ok: true,
+      message: 'Se envió un código de verificación a tu correo electrónico.',
+    };
+  }
+
+  async verifyResetCode(
+    rawEmail: string,
+    code: string,
+  ): Promise<{ ok: boolean; message: string }> {
+    const email = rawEmail.trim().toLowerCase();
+    const entry = this.passwordResetStore.get(email);
+
+    if (!entry || entry.expiresAt < Date.now()) {
+      this.passwordResetStore.delete(email);
+      throw new BadRequestException(
+        'El código de recuperación ha expirado o no fue solicitado.',
+      );
+    }
+
+    if (entry.attempts >= 5) {
+      this.passwordResetStore.delete(email);
+      throw new BadRequestException(
+        'Superaste el máximo de intentos permitidos. Solicita un nuevo código.',
+      );
+    }
+
+    if (entry.code !== code.trim()) {
+      entry.attempts += 1;
+      throw new BadRequestException('El código de verificación es incorrecto.');
+    }
+
+    return {
+      ok: true,
+      message: 'Código verificado correctamente. Ahora ingresa tu nueva contraseña.',
+    };
+  }
+
+  async resetPassword(
+    rawEmail: string,
+    code: string,
+    newPassword: string,
+  ): Promise<{ ok: boolean; message: string }> {
+    const email = rawEmail.trim().toLowerCase();
+    const entry = this.passwordResetStore.get(email);
+
+    if (!entry || entry.expiresAt < Date.now()) {
+      this.passwordResetStore.delete(email);
+      throw new BadRequestException(
+        'El código de recuperación ha expirado o no fue solicitado.',
+      );
+    }
+
+    if (entry.attempts >= 5) {
+      this.passwordResetStore.delete(email);
+      throw new BadRequestException(
+        'Superaste el máximo de intentos permitidos. Solicita un nuevo código.',
+      );
+    }
+
+    if (entry.code !== code.trim()) {
+      entry.attempts += 1;
+      throw new BadRequestException('El código de verificación es incorrecto.');
+    }
+
+    const customer = await this.prisma.customer.findFirst({
+      where: { email: { equals: email, mode: 'insensitive' }, registered: true },
+    });
+
+    if (!customer || !customer.passwordHash) {
+      this.passwordResetStore.delete(email);
+      throw new BadRequestException(
+        'La recuperación de contraseña solo está disponible para cuentas nativas.',
+      );
+    }
+
+    const newHash = await this.passwordHasher.hash(newPassword);
+    await this.prisma.customer.update({
+      where: { id: customer.id },
+      data: { passwordHash: newHash },
+    });
+
+    this.passwordResetStore.delete(email);
+    return {
+      ok: true,
+      message: 'Contraseña restablecida correctamente. Ya puedes iniciar sesión.',
     };
   }
 }

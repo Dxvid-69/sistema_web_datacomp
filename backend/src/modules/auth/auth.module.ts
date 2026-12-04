@@ -11,9 +11,11 @@ import { JwtTokenIssuerAdapter } from './infrastructure/jwt-token-issuer.adapter
 import { GOOGLE_TOKEN_VERIFIER } from './application/ports/outbound/google-token-verifier.port';
 import { GoogleOAuthTokenVerifierAdapter } from './infrastructure/google-token-verifier.adapter';
 import { JwtStrategy } from './infrastructure/strategies/jwt.strategy';
+import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
   imports: [
+    NotificationsModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       imports: [ConfigModule],

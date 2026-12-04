@@ -16,6 +16,8 @@ const stripe_webhook_controller_1 = require("./presentation/controllers/stripe-w
 const stripe_public_controller_1 = require("./presentation/controllers/stripe-public.controller");
 const payments_controller_1 = require("./presentation/controllers/payments.controller");
 const inventory_module_1 = require("../inventory/inventory.module");
+const payment_provider_factory_1 = require("./domain/factories/payment-provider.factory");
+const abstract_webhook_processor_1 = require("./application/webhooks/abstract-webhook.processor");
 let PaymentsModule = class PaymentsModule {
 };
 exports.PaymentsModule = PaymentsModule;
@@ -26,12 +28,15 @@ exports.PaymentsModule = PaymentsModule = __decorate([
         providers: [
             payments_service_1.PaymentsService,
             reservation_expiration_job_1.ReservationExpirationJob,
+            payment_provider_factory_1.StripePaymentProviderFactory,
+            payment_provider_factory_1.PaymentProviderRegistry,
+            abstract_webhook_processor_1.StripeWebhookProcessor,
             {
                 provide: payment_gateway_port_1.PAYMENT_GATEWAY_PORT,
                 useClass: stripe_payment_adapter_1.StripePaymentAdapter,
             },
         ],
-        exports: [payment_gateway_port_1.PAYMENT_GATEWAY_PORT, payments_service_1.PaymentsService],
+        exports: [payment_gateway_port_1.PAYMENT_GATEWAY_PORT, payments_service_1.PaymentsService, payment_provider_factory_1.PaymentProviderRegistry],
     })
 ], PaymentsModule);
 //# sourceMappingURL=payments.module.js.map

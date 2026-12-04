@@ -20,6 +20,7 @@ const register_customer_request_dto_1 = require("../dto/request/register-custome
 const login_request_dto_1 = require("../dto/request/login.request.dto");
 const refresh_request_dto_1 = require("../dto/request/refresh.request.dto");
 const google_login_request_dto_1 = require("../dto/request/google-login.request.dto");
+const password_recovery_request_dto_1 = require("../dto/request/password-recovery.request.dto");
 const auth_response_dto_1 = require("../dto/response/auth.response.dto");
 const public_decorator_1 = require("../../../../shared/presentation/decorators/public.decorator");
 let AuthController = class AuthController {
@@ -44,6 +45,15 @@ let AuthController = class AuthController {
     }
     async googleLogin(dto) {
         return this.authService.loginWithGoogle(dto);
+    }
+    async forgotPassword(dto) {
+        return this.authService.requestPasswordReset(dto.email);
+    }
+    async verifyResetCode(dto) {
+        return this.authService.verifyResetCode(dto.email, dto.code);
+    }
+    async resetPassword(dto) {
+        return this.authService.resetPassword(dto.email, dto.code, dto.newPassword);
     }
 };
 exports.AuthController = AuthController;
@@ -108,6 +118,36 @@ __decorate([
     __metadata("design:paramtypes", [google_login_request_dto_1.GoogleLoginRequestDto]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "googleLogin", null);
+__decorate([
+    (0, public_decorator_1.Public)(),
+    (0, common_1.Post)('forgot-password'),
+    (0, common_1.HttpCode)(common_1.HttpStatus.OK),
+    (0, swagger_1.ApiOperation)({ summary: 'Solicita código de recuperación (solo cuentas nativas, no Google)' }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [password_recovery_request_dto_1.ForgotPasswordRequestDto]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "forgotPassword", null);
+__decorate([
+    (0, public_decorator_1.Public)(),
+    (0, common_1.Post)('verify-reset-code'),
+    (0, common_1.HttpCode)(common_1.HttpStatus.OK),
+    (0, swagger_1.ApiOperation)({ summary: 'Valida el código de recuperación antes de solicitar la nueva contraseña' }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [password_recovery_request_dto_1.VerifyResetCodeRequestDto]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "verifyResetCode", null);
+__decorate([
+    (0, public_decorator_1.Public)(),
+    (0, common_1.Post)('reset-password'),
+    (0, common_1.HttpCode)(common_1.HttpStatus.OK),
+    (0, swagger_1.ApiOperation)({ summary: 'Restablece la contraseña de una cuenta nativa mediante código' }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [password_recovery_request_dto_1.ResetPasswordRequestDto]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "resetPassword", null);
 exports.AuthController = AuthController = __decorate([
     (0, swagger_1.ApiTags)('Auth'),
     (0, common_1.Controller)('auth'),

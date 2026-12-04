@@ -1108,11 +1108,14 @@ export const AdminLayout: React.FC = () => {
         await adminApi.readyShipping(pedido_id);
       } else if (updates.estado === 'ENTREGADO_A_SHALOM') {
         await adminApi.handoverShalom(pedido_id, {
-          shalomOrderNumber: updates.shalom_numero_orden || `SH-${pedido_id}`,
-          shalomCode: updates.shalom_codigo || `COD-${pedido_id}`,
-          shalomKey: updates.shalom_clave_cifrada || '1234',
+          shalomOrderNumber: updates.shalom_numero_orden || '',
+          shalomCode: updates.shalom_codigo || '',
         });
-      } else if (updates.estado === 'ENTREGADO_CLIENTE' || updates.estado === 'RETIRADO_TIENDA') {
+      } else if (
+        updates.estado === 'ENTREGADO' ||
+        updates.estado === 'ENTREGADO_CLIENTE' ||
+        updates.estado === 'RETIRADO_TIENDA'
+      ) {
         await adminApi.confirmDelivery(pedido_id, {
           deliveryNote: updates.observacion_entrega || undefined,
           deliveryProofUrl: updates.evidencia_entrega_url || undefined,

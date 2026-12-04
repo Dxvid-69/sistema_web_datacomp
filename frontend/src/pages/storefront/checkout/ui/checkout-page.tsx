@@ -128,8 +128,9 @@ export const CheckoutView: React.FC = () => {
     }
   }, [physicalStores, selectedStoreId]);
 
-  // Shalom Logistics Selection
+  // Shalom Logistics Selection (Departamento -> Provincia -> Agencia)
   const [selectedDept, setSelectedDept] = useState('Lima');
+  const [selectedProvince, setSelectedProvince] = useState('');
   const [selectedAgencyId, setSelectedAgencyId] = useState('');
 
   useEffect(() => {
@@ -137,6 +138,23 @@ export const CheckoutView: React.FC = () => {
       setSelectedDept(shalomDepts[0]);
     }
   }, [shalomDepts, selectedDept]);
+
+  const shalomProvinces = Array.from(
+    new Set(
+      apiShalomAgencies
+        .filter((a: any) => (a.department || a.departamento) === selectedDept)
+        .map((a: any) => a.province || a.provincia || selectedDept)
+        .filter(Boolean)
+    )
+  ) as string[];
+
+  useEffect(() => {
+    if (shalomProvinces.length > 0 && !shalomProvinces.includes(selectedProvince)) {
+      setSelectedProvince(shalomProvinces[0]);
+    } else if (shalomProvinces.length === 0 && selectedProvince !== '') {
+      setSelectedProvince('');
+    }
+  }, [shalomProvinces, selectedProvince]);
 
   // 1. Datos de Facturación (Comprobante SUNAT)
   const [invoiceType, setInvoiceType] = useState<'boleta' | 'factura'>('boleta');
@@ -210,9 +228,13 @@ export const CheckoutView: React.FC = () => {
   const stripeSuccessUrl = `${window.location.origin}/?view=order-confirmation&payment_status=success`;
   const stripeCancelUrl = `${window.location.origin}/?view=checkout&canceled=true`;
 
-  // Available agencies for current department from DB
+  // Available agencies for current department & province from DB
   const availableAgencies = apiShalomAgencies
-    .filter((a: any) => a.department === selectedDept)
+    .filter((a: any) => {
+      const dept = a.department || a.departamento;
+      const prov = a.province || a.provincia || dept;
+      return dept === selectedDept && (!selectedProvince || prov === selectedProvince);
+    })
     .map((a: any) => ({
       id: String(a.id),
       name: a.name || a.nombre,
@@ -231,7 +253,7 @@ export const CheckoutView: React.FC = () => {
     if (availableAgencies.length > 0 && !availableAgencies.find((a) => a.id === selectedAgencyId)) {
       setSelectedAgencyId(availableAgencies[0].id);
     }
-  }, [selectedDept, availableAgencies, selectedAgencyId]);
+  }, [selectedDept, selectedProvince, availableAgencies, selectedAgencyId]);
 
   // Validaciones del Paso 2
   const validateStep2 = () => {
@@ -796,16 +818,30 @@ export const CheckoutView: React.FC = () => {
 
                 {/* Sub-view: Envío por Shalom Selection */}
                 {deliveryMethod === 'shalom-agency' && (
-                  <div className="space-y-4 pt-1 text-xs">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 sm:p-5 bg-zinc-50/90 border border-zinc-200 rounded-2xl space-y-4 text-xs">
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200/80">
+                      <span className="font-bold text-slate-900 flex items-center gap-2">
+                        <Building2 className="w-4 h-4 text-[#FF3B1E]" />
+                        <span>Selecciona tu destino Shalom</span>
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        {availableAgencies.length} {availableAgencies.length === 1 ? 'agencia disponible' : 'agencias disponibles'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1.5">
-                          Departamento de Destino *
+                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                          1. Departamento *
                         </label>
                         <select
                           value={selectedDept}
-                          onChange={(e) => setSelectedDept(e.target.value)}
-                          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none font-bold text-slate-900 text-xs focus:border-[#09090B] focus:bg-white cursor-pointer transition-colors"
+                          onChange={(e) => {
+                            setSelectedDept(e.target.value);
+                            setSelectedProvince('');
+                            setSelectedAgencyId('');
+                          }}
+                          className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl outline-none font-bold text-slate-900 text-xs focus:border-[#09090B] cursor-pointer transition-colors"
                         >
                           {shalomDepts.map((dept) => (
                             <option key={dept} value={dept}>
@@ -816,36 +852,61 @@ export const CheckoutView: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1.5">
-                          Agencia Shalom Oficial *
+                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                          2. Provincia *
                         </label>
                         <select
-                          value={selectedAgencyId}
-                          onChange={(e) => setSelectedAgencyId(e.target.value)}
-                          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none font-bold text-slate-900 text-xs focus:border-[#09090B] focus:bg-white cursor-pointer transition-colors"
+                          value={selectedProvince}
+                          onChange={(e) => {
+                            setSelectedProvince(e.target.value);
+                            setSelectedAgencyId('');
+                          }}
+                          disabled={shalomProvinces.length === 0}
+                          className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl outline-none font-bold text-slate-900 text-xs focus:border-[#09090B] cursor-pointer transition-colors disabled:opacity-60"
                         >
-                          {availableAgencies.map((agency) => (
-                            <option key={agency.id} value={agency.id}>
-                              {agency.name} - {agency.district}
+                          {shalomProvinces.map((prov) => (
+                            <option key={prov} value={prov}>
+                              {prov}
                             </option>
                           ))}
                         </select>
                       </div>
                     </div>
 
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                        3. Agencia Shalom Oficial *
+                      </label>
+                      <select
+                        value={selectedAgencyId}
+                        onChange={(e) => setSelectedAgencyId(e.target.value)}
+                        disabled={availableAgencies.length === 0}
+                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl outline-none font-bold text-slate-900 text-xs focus:border-[#09090B] cursor-pointer transition-colors disabled:opacity-60"
+                      >
+                        {availableAgencies.map((agency) => (
+                          <option key={agency.id} value={agency.id}>
+                            {agency.name} — {agency.district}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
                     {currentAgency && (
-                      <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-2xl space-y-2.5">
-                        <div className="flex items-center justify-between">
+                      <div className="p-4 bg-white border border-slate-200/90 rounded-2xl space-y-2.5 shadow-2xs">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="font-bold text-[#09090B] text-sm flex items-center gap-1.5">
                             <MapPin className="w-4 h-4 text-[#FF3B1E]" />
                             {currentAgency.name}
                           </span>
-                          <span className="text-[10px] font-bold text-slate-600 bg-white px-2.5 py-1 rounded-full border border-zinc-200">
+                          <span className="text-[10px] font-bold text-slate-600 bg-slate-50 px-2.5 py-1 rounded-full border border-zinc-200">
                             {currentAgency.phone}
                           </span>
                         </div>
                         <p className="text-slate-700">
-                          <strong>Dirección:</strong> {currentAgency.address} - {currentAgency.district}, {currentAgency.province}
+                          <strong>Ubicación:</strong> {currentAgency.department} · {currentAgency.province} · {currentAgency.district}
+                        </p>
+                        <p className="text-slate-700">
+                          <strong>Dirección:</strong> {currentAgency.address}
                         </p>
                         <p className="text-slate-500 text-[11px] flex items-center gap-1">
                           <Clock className="w-3 h-3 text-slate-400" />
@@ -853,7 +914,7 @@ export const CheckoutView: React.FC = () => {
                         </p>
 
                         {/* Detalle informativo de condiciones de Envío Shalom */}
-                        <div className="pt-2.5 mt-2 border-t border-zinc-200/80 flex items-start gap-2.5 text-xs">
+                        <div className="pt-2.5 mt-2 border-t border-slate-100 flex items-start gap-2.5 text-xs">
                           <Truck className="w-4 h-4 text-[#FF3B1E] shrink-0 mt-0.5" />
                           <div className="space-y-0.5">
                             <p className="font-bold text-slate-900">
@@ -1271,13 +1332,6 @@ export const CheckoutView: React.FC = () => {
                       </p>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-                      <Lock className="w-3.5 h-3.5 text-emerald-600" />
-                      Compra 100% Protegida
-                    </span>
-                  </div>
                 </div>
 
                 {/* Estado de procesamiento: solo círculo de carga limpio sin mencionar pasarela */}
@@ -1432,7 +1486,7 @@ export const CheckoutView: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Card 3: Verificación de Pago (sin mencionar proveedores externos) */}
+                {/* Estado de disponibilidad de pasarela (solo se muestra si está verificando o no disponible) */}
                 {isCheckingStripe ? (
                   <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex items-center justify-center gap-3 text-xs text-slate-600">
                     <span className="w-4 h-4 rounded-full border-2 border-slate-300 border-t-slate-700 animate-spin shrink-0" />
@@ -1459,34 +1513,7 @@ export const CheckoutView: React.FC = () => {
                       Reintentar
                     </button>
                   </div>
-                ) : (
-                  <div className="bg-slate-50/70 rounded-2xl p-5 border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-800 shadow-2xs shrink-0">
-                        <CreditCard className="w-5 h-5 text-slate-800" />
-                      </div>
-                      <div>
-                        <h4 className="font-black text-slate-900 text-sm">
-                          Pago Seguro con Tarjeta en Línea
-                        </h4>
-                        <p className="text-xs text-slate-500">
-                          Pago protegido en Soles (PEN) con tarjeta de crédito o débito.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200 shadow-2xs self-stretch sm:self-auto justify-center">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <span>Cifrado SSL 256-bit</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Trust Notice */}
-                <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-1 text-center">
-                  <Lock className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Tus datos de pago viajan cifrados y no se almacenan en servidores locales.</span>
-                </div>
+                ) : null}
               </div>
 
               {/* Action Navigation Buttons */}
@@ -1517,7 +1544,7 @@ export const CheckoutView: React.FC = () => {
                     ) : (
                       <>
                         <Lock className="w-4 h-4" />
-                        <span>Pagar y Completar Pedido — S/ {finalTotal.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        <span>Pagar</span>
                         <ChevronRight className="w-4 h-4" />
                       </>
                     )}
@@ -1645,51 +1672,6 @@ export const CheckoutView: React.FC = () => {
                 S/ {finalTotal.toLocaleString()}
               </span>
             </div>
-          </div>
-
-          {/* Delivery & Billing Summary Box */}
-          <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-2xl text-xs space-y-2">
-            <p className="font-bold text-[#09090B] flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#FF3B1E]" />
-              <span>
-                {deliveryMethod === 'store-pickup'
-                  ? `Retiro: ${currentStore?.name || 'Selecciona sede'}`
-                  : `Envío a: ${currentAgency ? `${currentAgency.name} - ${currentAgency.district}, ${currentAgency.department}` : 'Selecciona agencia'}`}
-              </span>
-            </p>
-
-            <div className="pt-2 border-t border-zinc-200/80 space-y-1.5 text-[11px]">
-              {deliveryMethod === 'shalom-agency' ? (
-                <p className="text-slate-600">
-                  👤 Recibe:{' '}
-                  <strong className="text-slate-900">{effectiveConsignee.fullName}</strong>
-                  <span className="text-slate-500"> · DNI {effectiveConsignee.documentNumber}</span>
-                </p>
-              ) : (
-                <p className="text-slate-600">
-                  🏬 Titular:{' '}
-                  <strong className="text-slate-900">{billingData.fullName || billingData.companyName}</strong>
-                </p>
-              )}
-              {deliveryMethod === 'shalom-agency' && (
-                <p className="text-slate-500 text-[10px] leading-tight">
-                  📦 Pagas el costo del envío al recoger tu pedido en la agencia Shalom.
-                </p>
-              )}
-              <p className="text-slate-600">
-                📄 Comprobante:{' '}
-                <strong className="text-slate-900">
-                  {invoiceType === 'boleta' ? 'Boleta de Venta' : 'Factura Electrónica'}
-                </strong>
-              </p>
-            </div>
-          </div>
-
-          <div className="text-center pt-2">
-            <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#FF3B1E]" />
-              <span>Garantía y entrega oficial asegurada DataComp</span>
-            </p>
           </div>
         </div>
       </div>

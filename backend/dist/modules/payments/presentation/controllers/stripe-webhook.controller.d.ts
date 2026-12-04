@@ -1,18 +1,11 @@
-import { ConfigService } from '@nestjs/config';
 import { Request } from 'express';
-import { PrismaService } from '../../../../infrastructure/database/prisma.service';
-import { PaymentsService } from '../../application/services/payments.service';
+import { StripeWebhookProcessor } from '../../application/webhooks/abstract-webhook.processor';
 export declare class StripeWebhookController {
-    private readonly configService;
-    private readonly prisma;
-    private readonly paymentsService;
-    private readonly logger;
-    private readonly stripe;
-    private readonly webhookSecret;
-    constructor(configService: ConfigService, prisma: PrismaService, paymentsService: PaymentsService);
+    private readonly webhookProcessor;
+    constructor(webhookProcessor: StripeWebhookProcessor);
     handleWebhook(req: Request & {
         rawBody?: Buffer;
     }, signature?: string): Promise<{
-        received: boolean;
+        received: true;
     }>;
 }

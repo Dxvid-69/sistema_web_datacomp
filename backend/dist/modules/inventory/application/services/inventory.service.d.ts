@@ -2,9 +2,11 @@ import { PrismaService } from '../../../../infrastructure/database/prisma.servic
 import { AdjustStockRequestDto, InventoryMovementResponseDto, InventoryResponseDto } from '../../presentation/dto/inventory.dto';
 import { PaginationQueryDto } from '../../../../shared/presentation/dto/pagination.query.dto';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dto/paginated.response.dto';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 export declare class InventoryService {
     private readonly prisma;
-    constructor(prisma: PrismaService);
+    private readonly eventBus;
+    constructor(prisma: PrismaService, eventBus: DomainEventBus);
     getInventory(productId: bigint): Promise<InventoryResponseDto>;
     listInventory(pagination: PaginationQueryDto): Promise<PaginatedResponseDto<InventoryResponseDto>>;
     adjustStock(productId: bigint, dto: AdjustStockRequestDto, userId?: bigint): Promise<InventoryResponseDto>;

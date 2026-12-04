@@ -8,6 +8,7 @@ import jwtConfig from './config/jwt.config';
 import stripeConfig from './config/stripe.config';
 import { validateEnvironment } from './config/env.validation';
 import { PrismaModule } from './infrastructure/database/prisma.module';
+import { DomainEventsModule } from './shared/application/events/domain-events.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { CustomersModule } from './modules/customers/customers.module';
@@ -43,6 +44,7 @@ import { AppService } from './app.service';
       },
     ]),
     PrismaModule,
+    DomainEventsModule,
     AuthModule,
     UsersModule,
     CustomersModule,

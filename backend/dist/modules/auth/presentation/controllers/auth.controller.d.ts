@@ -3,6 +3,7 @@ import { RegisterCustomerRequestDto } from '../dto/request/register-customer.req
 import { LoginRequestDto } from '../dto/request/login.request.dto';
 import { RefreshRequestDto } from '../dto/request/refresh.request.dto';
 import { GoogleLoginRequestDto } from '../dto/request/google-login.request.dto';
+import { ForgotPasswordRequestDto, ResetPasswordRequestDto, VerifyResetCodeRequestDto } from '../dto/request/password-recovery.request.dto';
 import { AuthResponseDto } from '../dto/response/auth.response.dto';
 export declare class AuthController {
     private readonly authService;
@@ -16,4 +17,16 @@ export declare class AuthController {
         clientId: string | null;
     };
     googleLogin(dto: GoogleLoginRequestDto): Promise<AuthResponseDto>;
+    forgotPassword(dto: ForgotPasswordRequestDto): Promise<{
+        ok: boolean;
+        message: string;
+    }>;
+    verifyResetCode(dto: VerifyResetCodeRequestDto): Promise<{
+        ok: boolean;
+        message: string;
+    }>;
+    resetPassword(dto: ResetPasswordRequestDto): Promise<{
+        ok: boolean;
+        message: string;
+    }>;
 }

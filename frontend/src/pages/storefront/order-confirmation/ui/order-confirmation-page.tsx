@@ -17,6 +17,59 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
+const CELEBRATION_PARTICLES = Array.from({ length: 28 }, (_, i) => {
+  const angle = (i / 28) * Math.PI * 2 + (i % 3) * 0.12;
+  const distance = 90 + (i % 4) * 38;
+  const colors = ['#FF2D1A', '#10B981', '#F59E0B', '#38BDF8', '#FFFFFF', '#FF3B1E'];
+  return {
+    id: i,
+    x: Math.cos(angle) * distance,
+    y: Math.sin(angle) * distance - 12,
+    rotate: (i % 2 === 0 ? 1 : -1) * (120 + (i % 5) * 45),
+    scale: 0.7 + (i % 3) * 0.35,
+    color: colors[i % colors.length],
+    isCircle: i % 3 === 0,
+    delay: (i % 4) * 0.03,
+  };
+});
+
+const PaymentCelebrationBurst: React.FC = () => (
+  <div className="pointer-events-none absolute inset-0 flex items-start justify-center pt-12 overflow-hidden">
+    {/* Onda expansiva principal */}
+    <motion.div
+      initial={{ scale: 0.4, opacity: 0.9 }}
+      animate={{ scale: 3.2, opacity: 0 }}
+      transition={{ duration: 0.95, ease: 'easeOut' }}
+      className="absolute w-16 h-16 rounded-full border-2 border-emerald-400/80"
+    />
+    <motion.div
+      initial={{ scale: 0.4, opacity: 0.75 }}
+      animate={{ scale: 2.5, opacity: 0 }}
+      transition={{ duration: 0.8, delay: 0.08, ease: 'easeOut' }}
+      className="absolute w-16 h-16 rounded-full border-2 border-[#FF3B1E]/70"
+    />
+    {/* Partículas de explosión */}
+    <div className="relative w-16 h-16 flex items-center justify-center">
+      {CELEBRATION_PARTICLES.map((p) => (
+        <motion.span
+          key={p.id}
+          initial={{ x: 0, y: 0, scale: 0, opacity: 1, rotate: 0 }}
+          animate={{
+            x: p.x,
+            y: p.y,
+            scale: [0, p.scale, 0.3],
+            opacity: [1, 1, 0],
+            rotate: p.rotate,
+          }}
+          transition={{ duration: 1.05, delay: p.delay, ease: [0.16, 1, 0.3, 1] }}
+          style={{ backgroundColor: p.color }}
+          className={`absolute ${p.isCircle ? 'w-2.5 h-2.5 rounded-full' : 'w-2.5 h-1.5 rounded-xs'}`}
+        />
+      ))}
+    </div>
+  </div>
+);
+
 export const OrderConfirmationView: React.FC = () => {
   const { completedOrder, navigateTo } = useShop();
 
@@ -60,14 +113,20 @@ export const OrderConfirmationView: React.FC = () => {
     <div className="py-10 max-w-4xl mx-auto px-4 sm:px-6 space-y-8 font-sans">
       {/* Success Top Banner */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="bg-[#09090B] text-white rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden shadow-xl border border-zinc-800"
       >
-        <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <PaymentCelebrationBurst />
+        <motion.div
+          initial={{ scale: 0.2, rotate: -25 }}
+          animate={{ scale: [0.2, 1.18, 1], rotate: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20"
+        >
           <CheckCircle2 className="w-8 h-8" />
-        </div>
+        </motion.div>
 
         <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-300 bg-white/10 px-3 py-1 rounded-full">
           Transacción Exitosa · DataComp

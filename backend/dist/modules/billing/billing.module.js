@@ -10,14 +10,18 @@ exports.BillingModule = void 0;
 const common_1 = require("@nestjs/common");
 const billing_service_1 = require("./application/services/billing.service");
 const billing_controller_1 = require("./presentation/controllers/billing.controller");
+const receipt_issuer_factory_1 = require("./domain/factories/receipt-issuer.factory");
+const audit_module_1 = require("../audit/audit.module");
+const billing_order_listener_1 = require("./application/listeners/billing-order.listener");
 let BillingModule = class BillingModule {
 };
 exports.BillingModule = BillingModule;
 exports.BillingModule = BillingModule = __decorate([
     (0, common_1.Module)({
+        imports: [audit_module_1.AuditModule],
         controllers: [billing_controller_1.BillingController],
-        providers: [billing_service_1.BillingService],
-        exports: [billing_service_1.BillingService],
+        providers: [billing_service_1.BillingService, receipt_issuer_factory_1.ReceiptIssuerFactory, billing_order_listener_1.BillingOrderListener],
+        exports: [billing_service_1.BillingService, receipt_issuer_factory_1.ReceiptIssuerFactory],
     })
 ], BillingModule);
 //# sourceMappingURL=billing.module.js.map

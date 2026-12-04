@@ -14,6 +14,7 @@ import { ToastContainer } from '@/shared/ui';
 import { ErrorBoundary } from '@/shared/ui/error-boundary';
 import { CompareModal, CompareFloatingBar } from '@/widgets/compare-modal';
 import { orderCustomerApi } from '@/entities/order/api/customer/order-customer.api';
+import { useRealtimeSync } from '@/shared/api/realtime/realtime-sync';
 import { motion, AnimatePresence } from 'motion/react';
 import { AppQueryProvider } from './providers/query-provider';
 
@@ -30,6 +31,7 @@ const FallbackSpinner: React.FC = () => (
 );
 
 const AppContent: React.FC = () => {
+  useRealtimeSync();
   const { activeView, navigateTo, setCompletedOrder, clearCart, addToast } = useShop();
   const { isAdmin, addOrder } = useAuth();
   const stripeConfirmedRef = useRef(false);

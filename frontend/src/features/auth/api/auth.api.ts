@@ -45,4 +45,19 @@ export const authApi = {
     const res = await publicClient.post('/auth/refresh', { refreshToken });
     return res.data;
   },
+
+  async forgotPassword(email: string): Promise<{ ok: boolean; message: string }> {
+    const res = await publicClient.post('/auth/forgot-password', { email });
+    return res.data;
+  },
+
+  async verifyResetCode(data: { email: string; code: string }): Promise<{ ok: boolean; message: string }> {
+    const res = await publicClient.post('/auth/verify-reset-code', data);
+    return res.data;
+  },
+
+  async resetPassword(data: { email: string; code: string; newPassword: string }): Promise<{ ok: boolean; message: string }> {
+    const res = await publicClient.post('/auth/reset-password', data);
+    return res.data;
+  },
 };

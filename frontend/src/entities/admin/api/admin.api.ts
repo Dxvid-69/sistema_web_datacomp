@@ -154,7 +154,7 @@ export const adminApi = {
     const res = await adminClient.post<any>(`/admin/shipping/${orderId}/ready`);
     return res.data;
   },
-  handoverShalom: async (orderId: string | number, dto: { shalomOrderNumber: string; shalomCode: string; shalomKey: string; agencyOriginName?: string }) => {
+  handoverShalom: async (orderId: string | number, dto: { shalomOrderNumber: string; shalomCode: string; shalomKey?: string; agencyOriginName?: string }) => {
     const res = await adminClient.post<any>(`/admin/shipping/${orderId}/handover-shalom`, dto);
     return res.data;
   },

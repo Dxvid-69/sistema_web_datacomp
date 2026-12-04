@@ -2,12 +2,14 @@ import { PrismaService } from '../../../../infrastructure/database/prisma.servic
 import { StockReservationPort } from '../../../inventory/application/ports/outbound/stock-reservation.port';
 import { PaymentGatewayPort } from '../ports/payment-gateway.port';
 import { PaymentResponseDto } from '../../presentation/dto/payments.dto';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 export declare class PaymentsService {
     private readonly prisma;
     private readonly stockReservationPort;
     private readonly paymentGateway;
+    private readonly eventBus;
     private readonly logger;
-    constructor(prisma: PrismaService, stockReservationPort: StockReservationPort, paymentGateway: PaymentGatewayPort);
+    constructor(prisma: PrismaService, stockReservationPort: StockReservationPort, paymentGateway: PaymentGatewayPort, eventBus: DomainEventBus);
     reconcilePayment(paymentIntentId: string, stripeAmount: number, chargeId?: string, cardBrand?: string, cardLast4?: string): Promise<void>;
     handlePaymentFailed(paymentIntentId: string, errorCode?: string, errorMessage?: string): Promise<void>;
     handlePaymentCanceled(paymentIntentId: string): Promise<void>;

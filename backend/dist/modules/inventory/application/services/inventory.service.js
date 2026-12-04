@@ -13,10 +13,13 @@ exports.InventoryService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../../../../infrastructure/database/prisma.service");
 const inventory_entity_1 = require("../../domain/entities/inventory.entity");
+const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
 let InventoryService = class InventoryService {
     prisma;
-    constructor(prisma) {
+    eventBus;
+    constructor(prisma, eventBus) {
         this.prisma = prisma;
+        this.eventBus = eventBus;
     }
     async getInventory(productId) {
         const inv = await this.prisma.inventory.findUnique({
@@ -83,6 +86,21 @@ let InventoryService = class InventoryService {
                     userId: userId || null,
                 },
             });
+            return updated;
+        }).then((updated) => {
+            this.eventBus.publish('inventory.updated', {
+                productId: updated.productId.toString(),
+                stock: updated.stock,
+            });
+            if (updated.stock <= updated.minimumStock) {
+                this.eventBus.publish('stock.low', {
+                    productId: updated.productId.toString(),
+                    sku: updated.product.sku,
+                    productName: updated.product.name,
+                    stock: updated.stock,
+                    minimumStock: updated.minimumStock,
+                });
+            }
             return this.toResponse(updated);
         });
     }
@@ -175,6 +193,7 @@ let InventoryService = class InventoryService {
 exports.InventoryService = InventoryService;
 exports.InventoryService = InventoryService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        domain_event_bus_service_1.DomainEventBus])
 ], InventoryService);
 //# sourceMappingURL=inventory.service.js.map

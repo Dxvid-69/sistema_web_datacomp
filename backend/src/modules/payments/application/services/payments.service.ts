@@ -14,6 +14,9 @@ import {
   PaymentGatewayPort,
 } from '../ports/payment-gateway.port';
 import { PaymentResponseDto } from '../../presentation/dto/payments.dto';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
+import { OrderState } from '../../../orders/domain/enums/order-status.enum';
+import { OrderStateMachine } from '../../../orders/domain/states/order-state-machine';
 
 @Injectable()
 export class PaymentsService {
@@ -25,6 +28,7 @@ export class PaymentsService {
     private readonly stockReservationPort: StockReservationPort,
     @Inject(PAYMENT_GATEWAY_PORT)
     private readonly paymentGateway: PaymentGatewayPort,
+    private readonly eventBus: DomainEventBus,
   ) {}
 
   async reconcilePayment(
@@ -54,6 +58,7 @@ export class PaymentsService {
     }
 
     const order = payment.order;
+    OrderStateMachine.assertCanTransition(order.status as OrderState, OrderState.CONFIRMADO);
     const expectedCents = Math.round(Number(order.total) * 100);
 
     if (stripeAmount < expectedCents) {
@@ -116,6 +121,16 @@ export class PaymentsService {
         timeout: 15000,
       },
     );
+
+    this.eventBus.publish('order.paid', {
+      orderId: order.id.toString(),
+      orderNumber: order.number,
+      customerId: order.customerId ? order.customerId.toString() : undefined,
+      paymentIntentId,
+      amountCents: stripeAmount,
+      cardBrand,
+      cardLast4,
+    });
 
     this.logger.log(`Successfully reconciled and confirmed Order ${order.number}`);
   }

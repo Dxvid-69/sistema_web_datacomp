@@ -21,6 +21,8 @@ import {
 } from '../../presentation/dto/catalog.dto';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dto/paginated.response.dto';
 import { Money } from '../../../../shared/domain/value-objects/money.vo';
+import { ProductQueryBuilder } from '../../domain/builders/product-query.builder';
+import { CatalogCacheProxy } from '../../infrastructure/catalog-cache.proxy';
 
 function normalizeKey(value: string): string {
   return value
@@ -33,15 +35,25 @@ function normalizeKey(value: string): string {
 
 @Injectable()
 export class CatalogService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cacheProxy: CatalogCacheProxy,
+  ) {}
 
   // ================= CATEGORIES =================
   async listCategories(onlyActive = true): Promise<CategoryResponseDto[]> {
-    const categories = await this.prisma.category.findMany({
-      where: onlyActive ? { active: true } : undefined,
-      orderBy: onlyActive ? { name: 'asc' } : [{ createdAt: 'desc' }, { id: 'desc' }],
-    });
-    return categories.map((c) => this.toCategoryResponse(c));
+    const loader = async () => {
+      const categories = await this.prisma.category.findMany({
+        where: onlyActive ? { active: true } : undefined,
+        orderBy: onlyActive ? { name: 'asc' } : [{ createdAt: 'desc' }, { id: 'desc' }],
+      });
+      return categories.map((c) => this.toCategoryResponse(c));
+    };
+
+    if (onlyActive) {
+      return this.cacheProxy.getOrLoad('categories', 'active', loader);
+    }
+    return loader();
   }
 
   async createCategory(dto: CreateCategoryRequestDto): Promise<CategoryResponseDto> {
@@ -61,6 +73,7 @@ export class CatalogService {
         active: true,
       },
     });
+    this.cacheProxy.invalidateAll();
     return this.toCategoryResponse(category);
   }
 
@@ -77,6 +90,7 @@ export class CatalogService {
         active: dto.active,
       },
     });
+    this.cacheProxy.invalidateAll();
     return this.toCategoryResponse(updated);
   }
 
@@ -175,15 +189,22 @@ export class CatalogService {
 
   // ================= BRANDS =================
   async listBrands(onlyActive = true): Promise<BrandResponseDto[]> {
-    const brands = await this.prisma.brand.findMany({
-      where: onlyActive ? { active: true } : undefined,
-      orderBy: onlyActive ? { name: 'asc' } : { id: 'desc' },
-    });
-    return brands.map((b) => ({
-      id: b.id.toString(),
-      name: b.name,
-      active: b.active,
-    }));
+    const loader = async () => {
+      const brands = await this.prisma.brand.findMany({
+        where: onlyActive ? { active: true } : undefined,
+        orderBy: onlyActive ? { name: 'asc' } : { id: 'desc' },
+      });
+      return brands.map((b) => ({
+        id: b.id.toString(),
+        name: b.name,
+        active: b.active,
+      }));
+    };
+
+    if (onlyActive) {
+      return this.cacheProxy.getOrLoad('brands', 'active', loader);
+    }
+    return loader();
   }
 
   async createBrand(dto: CreateBrandRequestDto): Promise<BrandResponseDto> {
@@ -193,6 +214,8 @@ export class CatalogService {
     const brand = await this.prisma.brand.create({
       data: { name: dto.name.trim(), active: true },
     });
+    this.cacheProxy.invalidate('brands');
+    this.cacheProxy.invalidate('products');
     return { id: brand.id.toString(), name: brand.name, active: brand.active };
   }
 
@@ -207,6 +230,8 @@ export class CatalogService {
         active: dto.active,
       },
     });
+    this.cacheProxy.invalidate('brands');
+    this.cacheProxy.invalidate('products');
     return { id: updated.id.toString(), name: updated.name, active: updated.active };
   }
 
@@ -329,71 +354,34 @@ export class CatalogService {
   }
 
   // ================= PRODUCTS =================
-  private async buildProductWhere(query: ProductQueryDto, onlyActive: boolean): Promise<Prisma.ProductWhereInput | null> {
-    const where: Prisma.ProductWhereInput = {};
-    if (onlyActive) {
-      where.status = 'ACTIVO';
-      where.subcategory = { active: true, category: { active: true } };
-    } else if (query.status) {
-      where.status = query.status.toUpperCase();
+  private async buildProductWhere(
+    query: ProductQueryDto,
+    onlyActive: boolean,
+  ): Promise<Prisma.ProductWhereInput | null> {
+    const builder = new ProductQueryBuilder().onlyActive(onlyActive);
+    if (!onlyActive) {
+      builder.withStatus(query.status);
     }
 
     if (query.category) {
       const catId = await this.resolveCategoryId(query.category);
       if (!catId) return null;
-      where.subcategory = {
-        ...((where.subcategory as any) || {}),
-        categoryId: catId,
-      };
+      builder.withCategoryId(catId);
     }
 
     if (query.subcategory) {
       const subId = await this.resolveSubcategoryId(query.subcategory);
       if (!subId) return null;
-      where.subcategoryId = subId;
+      builder.withSubcategoryId(subId);
     }
 
-    if (query.brand) {
-      const brands = query.brand
-        .split(',')
-        .map((b) => b.trim())
-        .filter(Boolean);
-      if (brands.length === 1) {
-        where.brand = { name: { equals: brands[0], mode: 'insensitive' } };
-      } else if (brands.length > 1) {
-        where.brand = {
-          OR: brands.map((b) => ({ name: { equals: b, mode: 'insensitive' } })),
-        };
-      }
-    }
-
-    if (query.inStock === 'true') {
-      where.inventory = { stock: { gt: 0 } };
-    }
-
-    if (query.onSale === 'true') {
-      where.discount = { gt: new Prisma.Decimal(0) };
-    }
-
-    if (query.minPrice !== undefined || query.maxPrice !== undefined) {
-      where.salePrice = {};
-      if (query.minPrice !== undefined) where.salePrice.gte = new Prisma.Decimal(query.minPrice);
-      if (query.maxPrice !== undefined) where.salePrice.lte = new Prisma.Decimal(query.maxPrice);
-    }
-
-    if (query.search) {
-      const term = query.search.trim();
-      where.OR = [
-        { name: { contains: term, mode: 'insensitive' } },
-        { description: { contains: term, mode: 'insensitive' } },
-        { sku: { contains: term, mode: 'insensitive' } },
-        { brand: { name: { contains: term, mode: 'insensitive' } } },
-        { subcategory: { name: { contains: term, mode: 'insensitive' } } },
-        { subcategory: { category: { name: { contains: term, mode: 'insensitive' } } } },
-      ];
-    }
-
-    return where;
+    return builder
+      .withBrands(query.brand)
+      .onlyInStock(query.inStock)
+      .onlyOnSale(query.onSale)
+      .withPriceRange(query.minPrice, query.maxPrice)
+      .withSearch(query.search)
+      .build();
   }
 
   private async runProductSearch(query: ProductQueryDto, onlyActive: boolean): Promise<PaginatedResponseDto<ProductSummaryResponseDto>> {
@@ -449,7 +437,20 @@ export class CatalogService {
   }
 
   async searchProducts(query: ProductQueryDto): Promise<PaginatedResponseDto<ProductSummaryResponseDto>> {
-    return this.runProductSearch(query, true);
+    const cacheKey = JSON.stringify({
+      page: query.page,
+      limit: query.limit,
+      category: query.category ?? null,
+      subcategory: query.subcategory ?? null,
+      brand: query.brand ?? null,
+      inStock: query.inStock ?? null,
+      onSale: query.onSale ?? null,
+      minPrice: query.minPrice ?? null,
+      maxPrice: query.maxPrice ?? null,
+      search: query.search ?? null,
+      sort: query.sort ?? null,
+    });
+    return this.cacheProxy.getOrLoad('products', cacheKey, () => this.runProductSearch(query, true));
   }
 
   async searchAdminProducts(query: ProductQueryDto): Promise<PaginatedResponseDto<ProductSummaryResponseDto>> {
@@ -558,6 +559,7 @@ export class CatalogService {
       },
     });
 
+    this.cacheProxy.invalidate('products');
     return this.getProductById(product.id);
   }
 
@@ -582,6 +584,7 @@ export class CatalogService {
       },
     });
 
+    this.cacheProxy.invalidate('products');
     return this.getProductById(updated.id);
   }
 
@@ -595,6 +598,7 @@ export class CatalogService {
       data: { status: 'INACTIVO' },
     });
 
+    this.cacheProxy.invalidate('products');
     return { message: `Producto '${product.name}' desactivado exitosamente.` };
   }
 

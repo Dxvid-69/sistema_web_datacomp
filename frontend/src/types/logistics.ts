@@ -40,6 +40,7 @@ export type EnvioEstado =
   | 'PREPARANDO'
   | 'LISTO_DESPACHO'
   | 'ENTREGADO_A_SHALOM'
+  | 'ENTREGADO'
   | 'EN_DESTINO'
   | 'LISTO_RETIRO'
   | 'ENTREGADO_CLIENTE'

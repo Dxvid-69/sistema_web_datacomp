@@ -1,33 +1,38 @@
-<<<<<<< HEAD
 # Datacomp E-Commerce
 
 Plataforma integral de comercio electrónico para **DATACOMP PERU S.A.C.** compuesta por tienda online y panel administrativo.
 
 ## Estructura del Proyecto
 
-- `backend/` — API REST en NestJS + Prisma ORM + PostgreSQL 16 (Docker).
-- `frontend/` — Aplicación web en React 19 + TypeScript + Vite + Tailwind CSS v4.
+- `backend/` — API REST en NestJS + Prisma ORM + PostgreSQL 16.
+- `frontend/` — Aplicación web en React 19 + TypeScript + Vite + Nginx (reverse proxy `/api/` y SPA fallback).
 
-## Despliegue y Ejecución
+## Despliegue en Producción (Docker Compose + Nginx)
 
-### 1. Backend y Base de Datos (Docker)
+Desde la raíz del proyecto:
+
+```bash
+docker compose up -d --build
+```
+
+- **Tienda Online y Panel Admin (Nginx):** `http://localhost` (puerto configurable con `FRONTEND_PORT`)
+- **API REST (vía Nginx o directo):** `/api/v1` (`http://localhost:3000/api/v1`)
+- **Documentación Swagger:** `http://localhost:3000/api/docs`
+- **Healthcheck Frontend:** `GET /healthz`
+
+> Asegúrate de configurar `backend/.env` (JWT, DB, `GOOGLE_CLIENT_ID`) y pasar `VITE_GOOGLE_CLIENT_ID` si usas Google Sign-In en el build.
+
+## Desarrollo Local
+
+### Backend y PostgreSQL
 ```bash
 cd backend
 docker compose up -d --build
 ```
-- API disponible en `http://localhost:3000/api/v1`
-- Documentación Swagger en `http://localhost:3000/api/docs`
 
-### 2. Frontend
+### Frontend (Vite dev server)
 ```bash
 cd frontend
 npm ci
-npm run build
-```
-Para entorno local de desarrollo:
-```bash
 npm run dev
 ```
-=======
-# sistema_web_datacomp
->>>>>>> d7bcadb7f97e04f1457b898520094b85ebf229b1

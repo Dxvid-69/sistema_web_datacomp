@@ -5,6 +5,11 @@ import { RegisterCustomerRequestDto } from '../dto/request/register-customer.req
 import { LoginRequestDto } from '../dto/request/login.request.dto';
 import { RefreshRequestDto } from '../dto/request/refresh.request.dto';
 import { GoogleLoginRequestDto } from '../dto/request/google-login.request.dto';
+import {
+  ForgotPasswordRequestDto,
+  ResetPasswordRequestDto,
+  VerifyResetCodeRequestDto,
+} from '../dto/request/password-recovery.request.dto';
 import { AuthResponseDto } from '../dto/response/auth.response.dto';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
 
@@ -61,5 +66,29 @@ export class AuthController {
   @ApiOkResponse({ type: AuthResponseDto })
   async googleLogin(@Body() dto: GoogleLoginRequestDto): Promise<AuthResponseDto> {
     return this.authService.loginWithGoogle(dto);
+  }
+
+  @Public()
+  @Post('forgot-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Solicita código de recuperación (solo cuentas nativas, no Google)' })
+  async forgotPassword(@Body() dto: ForgotPasswordRequestDto) {
+    return this.authService.requestPasswordReset(dto.email);
+  }
+
+  @Public()
+  @Post('verify-reset-code')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Valida el código de recuperación antes de solicitar la nueva contraseña' })
+  async verifyResetCode(@Body() dto: VerifyResetCodeRequestDto) {
+    return this.authService.verifyResetCode(dto.email, dto.code);
+  }
+
+  @Public()
+  @Post('reset-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Restablece la contraseña de una cuenta nativa mediante código' })
+  async resetPassword(@Body() dto: ResetPasswordRequestDto) {
+    return this.authService.resetPassword(dto.email, dto.code, dto.newPassword);
   }
 }

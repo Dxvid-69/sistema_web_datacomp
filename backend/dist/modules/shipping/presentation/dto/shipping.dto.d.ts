@@ -4,7 +4,7 @@ export declare class AdvanceShippingStatusDto {
 export declare class HandoverShalomRequestDto {
     shalomOrderNumber: string;
     shalomCode: string;
-    shalomKey: string;
+    shalomKey?: string;
     agencyOriginName?: string;
 }
 export declare class ConfirmDeliveryRequestDto {

@@ -26,6 +26,11 @@ export const AdminLoginView: React.FC = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  React.useEffect(() => {
+    setEmail('');
+    setPassword('');
+  }, []);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -147,8 +152,10 @@ export const AdminLoginView: React.FC = () => {
                 <Mail className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="email"
-                  name="admin_email"
+                  name="admin_email_input"
                   autoComplete="off"
+                  readOnly
+                  onFocus={(e) => e.currentTarget.removeAttribute('readonly')}
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -182,8 +189,10 @@ export const AdminLoginView: React.FC = () => {
                 <Lock className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
-                  name="admin_password"
+                  name="admin_password_input"
                   autoComplete="new-password"
+                  readOnly
+                  onFocus={(e) => e.currentTarget.removeAttribute('readonly')}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

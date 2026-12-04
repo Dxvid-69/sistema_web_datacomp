@@ -13,6 +13,10 @@ exports.BillingService = void 0;
 const common_1 = require("@nestjs/common");
 const crypto_1 = require("crypto");
 const prisma_service_1 = require("../../../../infrastructure/database/prisma.service");
+const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
+const receipt_issuer_factory_1 = require("../../domain/factories/receipt-issuer.factory");
+const audited_command_bus_1 = require("../../../audit/application/commands/audited-command-bus");
+const void_receipt_command_1 = require("../commands/void-receipt.command");
 const domain_exception_1 = require("../../../../shared/domain/exceptions/domain.exception");
 const RECEIPT_DETAIL_INCLUDE = {
     series: true,
@@ -45,8 +49,14 @@ const RECEIPT_DETAIL_INCLUDE = {
 };
 let BillingService = class BillingService {
     prisma;
-    constructor(prisma) {
+    receiptIssuerFactory;
+    eventBus;
+    commandBus;
+    constructor(prisma, receiptIssuerFactory, eventBus, commandBus) {
         this.prisma = prisma;
+        this.receiptIssuerFactory = receiptIssuerFactory;
+        this.eventBus = eventBus;
+        this.commandBus = commandBus;
     }
     async issueReceipt(dto) {
         const orderId = BigInt(dto.orderId);
@@ -89,6 +99,8 @@ let BillingService = class BillingService {
                 throw new domain_exception_1.BusinessRuleViolationException(`No active series found for receipt type ${requiredType}`);
             }
         }
+        const issuer = this.receiptIssuerFactory.create(series.type);
+        issuer.validateCustomerDocument(order.billing.documentType, order.billing.documentNumber, order.billing.taxAddress);
         const storeSetting = await this.prisma.storeSetting.findUnique({ where: { id: 1 } });
         const issuerName = storeSetting?.businessName || storeSetting?.name || 'DATACOMP PERU S.A.C.';
         const issuerRuc = storeSetting?.ruc || '20601248911';
@@ -128,41 +140,26 @@ let BillingService = class BillingService {
             });
             return receipt;
         });
-        return this.mapToResponse(createdReceipt);
+        const mapped = this.mapToResponse(createdReceipt);
+        this.eventBus.publish('receipt.issued', {
+            receiptId: mapped.id,
+            orderId: mapped.orderId,
+            fullNumber: mapped.fullNumber,
+            receiptType: series.type,
+            total: mapped.total,
+        });
+        return mapped;
     }
     async voidReceipt(receiptId, dto) {
-        const receipt = await this.prisma.receipt.findUnique({
-            where: { id: receiptId },
-            include: { series: true, order: true },
+        const command = new void_receipt_command_1.VoidReceiptCommand(this.prisma, receiptId, dto, (receipt) => this.mapToResponse(receipt));
+        const mapped = await this.commandBus.execute(command);
+        this.eventBus.publish('receipt.voided', {
+            receiptId: mapped.id,
+            orderId: mapped.orderId,
+            fullNumber: mapped.fullNumber,
+            reason: dto.reason,
         });
-        if (!receipt) {
-            throw new domain_exception_1.EntityNotFoundException('Receipt', receiptId.toString());
-        }
-        if (receipt.status === 'ANULADO') {
-            throw new domain_exception_1.BusinessRuleViolationException('Receipt is already voided');
-        }
-        const updated = await this.prisma.$transaction(async (tx) => {
-            const res = await tx.receipt.update({
-                where: { id: receiptId },
-                data: {
-                    status: 'ANULADO',
-                    voidReason: dto.reason,
-                    voidedAt: new Date(),
-                },
-                include: { series: true },
-            });
-            await tx.orderEvent.create({
-                data: {
-                    orderId: receipt.orderId,
-                    origin: 'ADMIN',
-                    eventType: 'PEDIDO',
-                    stateNew: receipt.order.status,
-                    description: `Comprobante ${receipt.series.series}-${receipt.number.toString().padStart(8, '0')} anulado. Motivo: ${dto.reason}`,
-                },
-            });
-            return res;
-        });
-        return this.mapToResponse(updated);
+        return mapped;
     }
     async listReceipts() {
         const [receipts, storeSetting] = await Promise.all([
@@ -332,6 +329,9 @@ let BillingService = class BillingService {
 exports.BillingService = BillingService;
 exports.BillingService = BillingService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        receipt_issuer_factory_1.ReceiptIssuerFactory,
+        domain_event_bus_service_1.DomainEventBus,
+        audited_command_bus_1.AuditedCommandBus])
 ], BillingService);
 //# sourceMappingURL=billing.service.js.map
