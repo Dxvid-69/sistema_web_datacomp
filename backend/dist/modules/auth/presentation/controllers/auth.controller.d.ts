@@ -11,5 +11,9 @@ export declare class AuthController {
     loginCustomer(dto: LoginRequestDto): Promise<AuthResponseDto>;
     loginAdmin(dto: LoginRequestDto): Promise<AuthResponseDto>;
     refresh(dto: RefreshRequestDto): Promise<import("../../domain/enums/actor-type.enum").AuthTokens>;
+    getGoogleConfig(): {
+        enabled: boolean;
+        clientId: string | null;
+    };
     googleLogin(dto: GoogleLoginRequestDto): Promise<AuthResponseDto>;
 }

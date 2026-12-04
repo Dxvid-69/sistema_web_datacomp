@@ -18,14 +18,24 @@ const prisma_service_1 = require("../../../../infrastructure/database/prisma.ser
 const actor_type_enum_1 = require("../../domain/enums/actor-type.enum");
 const password_hasher_port_1 = require("../ports/outbound/password-hasher.port");
 const token_issuer_port_1 = require("../ports/outbound/token-issuer.port");
+const google_token_verifier_port_1 = require("../ports/outbound/google-token-verifier.port");
 let AuthService = class AuthService {
     prisma;
     passwordHasher;
     tokenIssuer;
-    constructor(prisma, passwordHasher, tokenIssuer) {
+    googleTokenVerifier;
+    constructor(prisma, passwordHasher, tokenIssuer, googleTokenVerifier) {
         this.prisma = prisma;
         this.passwordHasher = passwordHasher;
         this.tokenIssuer = tokenIssuer;
+        this.googleTokenVerifier = googleTokenVerifier;
+    }
+    getGoogleAuthConfig() {
+        const clientId = this.googleTokenVerifier.getClientId();
+        return {
+            enabled: Boolean(clientId),
+            clientId,
+        };
     }
     async registerCustomer(dto) {
         const email = dto.email.trim().toLowerCase();
@@ -164,25 +174,40 @@ let AuthService = class AuthService {
         }
     }
     async loginWithGoogle(dto) {
-        const email = dto.email.trim().toLowerCase();
-        const identity = await this.prisma.customerIdentity.findUnique({
-            where: {
-                provider_providerUserId: {
-                    provider: 'GOOGLE',
-                    providerUserId: dto.googleId,
-                },
-            },
-            include: { customer: true },
+        const profile = await this.googleTokenVerifier.verify({
+            credential: dto.credential,
+            accessToken: dto.accessToken,
         });
-        let customer = identity?.customer;
-        if (!customer) {
-            customer = await this.prisma.customer.findFirst({
+        const email = profile.email.trim().toLowerCase();
+        const customer = await this.prisma.$transaction(async (tx) => {
+            const identity = await tx.customerIdentity.findUnique({
+                where: {
+                    provider_providerUserId: {
+                        provider: 'GOOGLE',
+                        providerUserId: profile.sub,
+                    },
+                },
+                include: { customer: true },
+            });
+            if (identity?.customer) {
+                if (!identity.customer.registered || !identity.customer.emailVerifiedAt) {
+                    return tx.customer.update({
+                        where: { id: identity.customer.id },
+                        data: {
+                            registered: true,
+                            emailVerifiedAt: identity.customer.emailVerifiedAt ?? new Date(),
+                        },
+                    });
+                }
+                return identity.customer;
+            }
+            let foundCustomer = await tx.customer.findFirst({
                 where: { email: { equals: email, mode: 'insensitive' } },
             });
-            if (!customer) {
-                customer = await this.prisma.customer.create({
+            if (!foundCustomer) {
+                foundCustomer = await tx.customer.create({
                     data: {
-                        name: dto.name,
+                        name: profile.name,
                         email,
                         registered: true,
                         emailVerifiedAt: new Date(),
@@ -190,16 +215,36 @@ let AuthService = class AuthService {
                     },
                 });
             }
-            await this.prisma.customerIdentity.create({
-                data: {
-                    customerId: customer.id,
+            else if (!foundCustomer.registered || !foundCustomer.emailVerifiedAt) {
+                foundCustomer = await tx.customer.update({
+                    where: { id: foundCustomer.id },
+                    data: {
+                        registered: true,
+                        emailVerifiedAt: foundCustomer.emailVerifiedAt ?? new Date(),
+                        name: foundCustomer.name || profile.name,
+                    },
+                });
+            }
+            await tx.customerIdentity.upsert({
+                where: {
+                    customerId_provider: {
+                        customerId: foundCustomer.id,
+                        provider: 'GOOGLE',
+                    },
+                },
+                update: {
+                    providerUserId: profile.sub,
+                },
+                create: {
+                    customerId: foundCustomer.id,
                     provider: 'GOOGLE',
-                    providerUserId: dto.googleId,
+                    providerUserId: profile.sub,
                 },
             });
-        }
+            return foundCustomer;
+        });
         if (!customer.active) {
-            throw new common_1.UnauthorizedException('Cuenta inactiva.');
+            throw new common_1.UnauthorizedException('La cuenta se encuentra inactiva. Contacte a soporte.');
         }
         const tokens = await this.tokenIssuer.issueTokens({
             sub: customer.id.toString(),
@@ -223,6 +268,7 @@ exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
     __param(1, (0, common_1.Inject)(password_hasher_port_1.PASSWORD_HASHER)),
     __param(2, (0, common_1.Inject)(token_issuer_port_1.TOKEN_ISSUER)),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object, Object])
+    __param(3, (0, common_1.Inject)(google_token_verifier_port_1.GOOGLE_TOKEN_VERIFIER)),
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object, Object, Object])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

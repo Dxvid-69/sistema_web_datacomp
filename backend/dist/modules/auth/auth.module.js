@@ -17,6 +17,8 @@ const password_hasher_port_1 = require("./application/ports/outbound/password-ha
 const argon2_password_hasher_adapter_1 = require("./infrastructure/argon2-password-hasher.adapter");
 const token_issuer_port_1 = require("./application/ports/outbound/token-issuer.port");
 const jwt_token_issuer_adapter_1 = require("./infrastructure/jwt-token-issuer.adapter");
+const google_token_verifier_port_1 = require("./application/ports/outbound/google-token-verifier.port");
+const google_token_verifier_adapter_1 = require("./infrastructure/google-token-verifier.adapter");
 const jwt_strategy_1 = require("./infrastructure/strategies/jwt.strategy");
 let AuthModule = class AuthModule {
 };
@@ -48,8 +50,12 @@ exports.AuthModule = AuthModule = __decorate([
                 provide: token_issuer_port_1.TOKEN_ISSUER,
                 useClass: jwt_token_issuer_adapter_1.JwtTokenIssuerAdapter,
             },
+            {
+                provide: google_token_verifier_port_1.GOOGLE_TOKEN_VERIFIER,
+                useClass: google_token_verifier_adapter_1.GoogleOAuthTokenVerifierAdapter,
+            },
         ],
-        exports: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy, password_hasher_port_1.PASSWORD_HASHER, token_issuer_port_1.TOKEN_ISSUER],
+        exports: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy, password_hasher_port_1.PASSWORD_HASHER, token_issuer_port_1.TOKEN_ISSUER, google_token_verifier_port_1.GOOGLE_TOKEN_VERIFIER],
     })
 ], AuthModule);
 //# sourceMappingURL=auth.module.js.map

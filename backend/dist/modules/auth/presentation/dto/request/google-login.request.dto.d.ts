@@ -1,6 +1,4 @@
 export declare class GoogleLoginRequestDto {
-    googleToken: string;
-    googleId: string;
-    email: string;
-    name: string;
+    credential?: string;
+    accessToken?: string;
 }

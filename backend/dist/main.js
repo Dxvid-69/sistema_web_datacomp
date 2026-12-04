@@ -12,7 +12,9 @@ const global_exception_filter_1 = require("./shared/presentation/filters/global-
 const logging_interceptor_1 = require("./shared/presentation/interceptors/logging.interceptor");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, { rawBody: true });
-    app.use((0, helmet_1.default)());
+    app.use((0, helmet_1.default)({
+        crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+    }));
     const corsOrigin = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*';
     app.enableCors({
         origin: corsOrigin,

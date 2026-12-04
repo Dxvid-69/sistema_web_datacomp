@@ -39,6 +39,9 @@ let AuthController = class AuthController {
     async refresh(dto) {
         return this.authService.refreshToken(dto.refreshToken);
     }
+    getGoogleConfig() {
+        return this.authService.getGoogleAuthConfig();
+    }
     async googleLogin(dto) {
         return this.authService.loginWithGoogle(dto);
     }
@@ -88,9 +91,17 @@ __decorate([
 ], AuthController.prototype, "refresh", null);
 __decorate([
     (0, public_decorator_1.Public)(),
+    (0, common_1.Get)('google/config'),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtiene la configuración pública de Google OAuth para la tienda' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "getGoogleConfig", null);
+__decorate([
+    (0, public_decorator_1.Public)(),
     (0, common_1.Post)('google'),
     (0, common_1.HttpCode)(common_1.HttpStatus.OK),
-    (0, swagger_1.ApiOperation)({ summary: 'Autenticación / vinculación con cuenta de Google' }),
+    (0, swagger_1.ApiOperation)({ summary: 'Autenticación / vinculación segura con cuenta de Google' }),
     (0, swagger_1.ApiOkResponse)({ type: auth_response_dto_1.AuthResponseDto }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),

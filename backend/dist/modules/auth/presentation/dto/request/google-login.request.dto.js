@@ -13,33 +13,26 @@ exports.GoogleLoginRequestDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class GoogleLoginRequestDto {
-    googleToken;
-    googleId;
-    email;
-    name;
+    credential;
+    accessToken;
 }
 exports.GoogleLoginRequestDto = GoogleLoginRequestDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: 'google-oauth-token-or-credential' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ID Token JWT (credential) emitido por Google Identity Services',
+        example: 'eyJhbGciOiJSUzI1NiIsImtpZCI6Ij...',
+    }),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)({ message: 'El token de Google es obligatorio.' }),
     __metadata("design:type", String)
-], GoogleLoginRequestDto.prototype, "googleToken", void 0);
+], GoogleLoginRequestDto.prototype, "credential", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: '1098230918239012' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Access Token OAuth 2.0 emitido por Google Identity Services (popup)',
+        example: 'ya29.a0AfH6SM...',
+    }),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
-], GoogleLoginRequestDto.prototype, "googleId", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 'usuario@gmail.com' }),
-    (0, class_validator_1.IsEmail)(),
-    __metadata("design:type", String)
-], GoogleLoginRequestDto.prototype, "email", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 'Usuario Google' }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], GoogleLoginRequestDto.prototype, "name", void 0);
+], GoogleLoginRequestDto.prototype, "accessToken", void 0);
 //# sourceMappingURL=google-login.request.dto.js.map

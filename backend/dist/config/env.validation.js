@@ -31,6 +31,8 @@ class EnvironmentVariables {
     STRIPE_WEBHOOK_SECRET = 'whsec_placeholder';
     DATA_ENCRYPTION_KEY;
     STOCK_RESERVATION_TTL_MINUTES = 15;
+    GOOGLE_CLIENT_ID;
+    GOOGLE_CLIENT_SECRET;
     CORS_ORIGIN = '*';
 }
 exports.EnvironmentVariables = EnvironmentVariables;
@@ -80,6 +82,16 @@ __decorate([
     (0, class_validator_1.IsNumber)(),
     __metadata("design:type", Number)
 ], EnvironmentVariables.prototype, "STOCK_RESERVATION_TTL_MINUTES", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "GOOGLE_CLIENT_ID", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "GOOGLE_CLIENT_SECRET", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),

@@ -15,6 +15,8 @@ export declare class EnvironmentVariables {
     STRIPE_WEBHOOK_SECRET: string;
     DATA_ENCRYPTION_KEY?: string;
     STOCK_RESERVATION_TTL_MINUTES: number;
+    GOOGLE_CLIENT_ID?: string;
+    GOOGLE_CLIENT_SECRET?: string;
     CORS_ORIGIN: string;
 }
 export declare function validateEnvironment(config: Record<string, unknown>): EnvironmentVariables;
