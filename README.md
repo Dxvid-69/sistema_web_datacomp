@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Datacomp E-Commerce
 
 Plataforma integral de comercio electrónico para **DATACOMP PERU S.A.C.** compuesta por tienda online y panel administrativo.
@@ -27,3 +28,6 @@ Para entorno local de desarrollo:
 ```bash
 npm run dev
 ```
+=======
+# sistema_web_datacomp
+>>>>>>> d7bcadb7f97e04f1457b898520094b85ebf229b1
