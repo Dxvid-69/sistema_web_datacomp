@@ -121,7 +121,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
                   const isSpacebar = rowIdx === 4 && colIdx >= 5 && colIdx <= 11;
                   if (rowIdx === 4 && colIdx > 5 && colIdx <= 11) return null;
                   const width = isSpacebar ? 76 : 9.5;
-                  const keyColors = ['#EC4899', '#A855F7', '#3B82F6', '#06B6D4', '#10B981'];
+                  const keyColors = ['#EF4444', '#FF3B1E', '#3B82F6', '#06B6D4', '#10B981'];
                   const color = keyColors[(rowIdx + colIdx) % keyColors.length];
                   return (
                     <rect
@@ -565,7 +565,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
             fill="#030407"
           />
 
-          {/* Screen with Vibrant Liquid Wave Wallpaper (Violet, Magenta, Warm Orange) */}
+          {/* Screen with Vibrant Liquid Wave Wallpaper (Red, Coral, Warm Orange) */}
           <path
             d="M 36 42 Q 200 34 364 42 L 360 166 Q 200 174 40 166 Z"
             fill="url(#heroMonitorWallpaper)"
@@ -621,7 +621,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
             <line key={i} x1={68 + i * 10} y1="52" x2={68 + i * 10} y2="110" stroke="#1E293B" strokeWidth="2.5" />
           ))}
           {/* Brand Badge */}
-          <rect x="85" y="68" width="125" height="26" rx="3" fill="#18181B" stroke="#A855F7" strokeWidth="0.8" />
+          <rect x="85" y="68" width="125" height="26" rx="3" fill="#18181B" stroke="#FF3B1E" strokeWidth="0.8" />
           <text x="147" y="81" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="900" letterSpacing="1.5">
             SAMSUNG 990 PRO
           </text>
@@ -683,7 +683,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
                   if (row === 4 && col > 4 && col <= 10) return null;
                   const w = isSpace ? 88 : 12;
                   const x = 38 + col * 15.5;
-                  const rgbColors = ['#EC4899', '#8B5CF6', '#3B82F6', '#06B6D4', '#10B981'];
+                  const rgbColors = ['#EF4444', '#FF3B1E', '#3B82F6', '#06B6D4', '#10B981'];
                   return (
                     <rect
                       key={col}
@@ -784,16 +784,16 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           <rect x="70" y="35" width="120" height="150" rx="4" fill="#141824" stroke="#475569" strokeWidth="1" />
           {/* 360mm AIO Cooler on Top with 3 RGB Fans */}
           <g>
-            <circle cx="95" cy="55" r="14" fill="#000" stroke="#EC4899" strokeWidth="2" />
-            <circle cx="130" cy="55" r="14" fill="#000" stroke="#8B5CF6" strokeWidth="2" />
+            <circle cx="95" cy="55" r="14" fill="#000" stroke="#EF4444" strokeWidth="2" />
+            <circle cx="130" cy="55" r="14" fill="#000" stroke="#FF3B1E" strokeWidth="2" />
             <circle cx="165" cy="55" r="14" fill="#000" stroke="#3B82F6" strokeWidth="2" />
           </g>
           {/* Motherboard & CPU Cooler Block */}
           <rect x="80" y="80" width="100" height="50" rx="3" fill="#1E293B" />
           <circle cx="110" cy="100" r="12" fill="#0F172A" stroke="url(#rogRgbBar)" strokeWidth="2.5" />
           {/* RAM Sticks */}
-          <rect x="135" y="86" width="3" height="24" fill="#EC4899" />
-          <rect x="142" y="86" width="3" height="24" fill="#8B5CF6" />
+          <rect x="135" y="86" width="3" height="24" fill="#EF4444" />
+          <rect x="142" y="86" width="3" height="24" fill="#FF3B1E" />
           {/* Massive GPU with RGB edge */}
           <rect x="75" y="132" width="110" height="26" rx="4" fill="#090D16" stroke="#475569" strokeWidth="1" />
           <line x1="80" y1="152" x2="180" y2="152" stroke="#38BDF8" strokeWidth="2" />
@@ -835,7 +835,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
           <linearGradient id="rogRgbBar" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#EC4899" />
-            <stop offset="35%" stopColor="#A855F7" />
+            <stop offset="35%" stopColor="#FF3B1E" />
             <stop offset="70%" stopColor="#3B82F6" />
             <stop offset="100%" stopColor="#06B6D4" />
           </linearGradient>
@@ -918,14 +918,14 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           </linearGradient>
 
           <linearGradient id="waveVioletOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7C3AED" />
-            <stop offset="50%" stopColor="#C026D3" />
+            <stop offset="0%" stopColor="#DC2626" />
+            <stop offset="50%" stopColor="#FF3B1E" />
             <stop offset="100%" stopColor="#EA580C" />
           </linearGradient>
 
           <linearGradient id="waveMagenta" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#4F46E5" />
-            <stop offset="60%" stopColor="#DB2777" />
+            <stop offset="0%" stopColor="#B91C1C" />
+            <stop offset="60%" stopColor="#EF4444" />
             <stop offset="100%" stopColor="#F97316" />
           </linearGradient>
 

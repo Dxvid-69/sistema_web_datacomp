@@ -8,32 +8,38 @@
     {
       "name": "Computadoras",
       "description": "Computadoras de escritorio ensambladas para gaming extremo, creación de contenido y productividad empresarial.",
-      "imagen_url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80"
+      "imagen_url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80",
+      "active": true
     },
     {
       "name": "Laptops",
       "description": "Portátiles de alto rendimiento para gaming competitivo, ingeniería, estudios y trabajo de oficina.",
-      "imagen_url": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=80"
+      "imagen_url": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=80",
+      "active": true
     },
     {
       "name": "Periféricos",
       "description": "Mouse esports, teclados mecánicos, audífonos de alta fidelidad y monitores gaming y profesionales.",
-      "imagen_url": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80"
+      "imagen_url": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80",
+      "active": true
     },
     {
       "name": "Accesorios",
       "description": "Fundas protectoras, cables certificados de alta velocidad y complementos esenciales para tu setup.",
-      "imagen_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+      "imagen_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
+      "active": true
     },
     {
       "name": "Componentes",
       "description": "Memorias RAM, almacenamiento SSD NVMe, tarjetas de video y procesadores de última generación.",
-      "imagen_url": "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
+      "imagen_url": "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80",
+      "active": true
     },
     {
       "name": "Redes",
       "description": "Routers Wi-Fi 6/6E/7, sistemas Mesh y soluciones de conectividad estable de baja latencia.",
-      "imagen_url": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80"
+      "imagen_url": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
+      "active": true
     }
   ]
 }

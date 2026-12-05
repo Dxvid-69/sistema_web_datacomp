@@ -80,7 +80,7 @@ export const CartDrawer: React.FC = () => {
             {/* Drawer Header */}
             <div className="p-4 border-b border-slate-200/80 flex items-center justify-between bg-white">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#381466] text-white flex items-center justify-center shadow-xs">
+                <div className="w-8 h-8 rounded-lg bg-[#FF3B1E] text-white flex items-center justify-center shadow-xs">
                   <ShoppingBag className="w-4 h-4" />
                 </div>
                 <div>
@@ -105,7 +105,7 @@ export const CartDrawer: React.FC = () => {
             <div className="bg-zinc-50 p-3.5 border-b border-zinc-200/80">
               {remainingForFreeShipping > 0 ? (
                 <div>
-                  <p className="text-xs text-[#381466] font-semibold mb-1.5 flex items-center gap-1.5">
+                  <p className="text-xs text-[#FF3B1E] font-semibold mb-1.5 flex items-center gap-1.5">
                     <Truck className="w-4 h-4 text-[#FF3B1E]" />
                     <span>
                       Faltan <strong>S/ {remainingForFreeShipping.toLocaleString()}</strong> para <strong>Envío Gratis</strong>
@@ -113,7 +113,7 @@ export const CartDrawer: React.FC = () => {
                   </p>
                   <div className="w-full bg-slate-200/80 rounded-full h-1.5 overflow-hidden">
                     <motion.div
-                      className="bg-[#381466] h-full rounded-full"
+                      className="bg-[#FF3B1E] h-full rounded-full"
                       initial={{ width: 0 }}
                       animate={{ width: `${freeShippingProgress}%` }}
                       transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -144,7 +144,7 @@ export const CartDrawer: React.FC = () => {
                       setIsCartDrawerOpen(false);
                       navigateTo('catalog');
                     }}
-                    className="bg-[#381466] hover:bg-[#4B1B8A] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs transition-colors"
+                    className="bg-[#FF3B1E] hover:bg-[#DC2626] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs transition-colors cursor-pointer"
                   >
                     Ver Catálogo
                   </button>
@@ -175,7 +175,7 @@ export const CartDrawer: React.FC = () => {
 
                       {/* Details */}
                       <div className="flex-1 min-w-0 pr-6">
-                        <span className="text-[10px] font-bold text-[#381466] uppercase tracking-wider">
+                        <span className="text-[10px] font-bold text-[#FF3B1E] uppercase tracking-wider">
                           {item.product.brand}
                         </span>
                         <h4 className="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug">

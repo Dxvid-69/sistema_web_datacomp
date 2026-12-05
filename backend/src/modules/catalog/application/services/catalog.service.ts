@@ -1,6 +1,7 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException, OnModuleInit, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 import {
   BrandResponseDto,
   CategoryResponseDto,
@@ -34,11 +35,27 @@ function normalizeKey(value: string): string {
 }
 
 @Injectable()
-export class CatalogService {
+export class CatalogService implements OnModuleInit {
   constructor(
     private readonly prisma: PrismaService,
     private readonly cacheProxy: CatalogCacheProxy,
+    @Optional() private readonly eventBus?: DomainEventBus,
   ) {}
+
+  onModuleInit(): void {
+    this.eventBus?.subscribe('inventory.updated', async () => {
+      this.cacheProxy.invalidate('products');
+    });
+
+    // Warm up public catalog cache non-blockingly so first visitor gets instant response
+    setTimeout(() => {
+      void Promise.all([
+        this.listCategories(true),
+        this.listBrands(true),
+        this.searchProducts({ page: 1, limit: 20, skip: 0 } as ProductQueryDto),
+      ]).catch(() => undefined);
+    }, 500);
+  }
 
   // ================= CATEGORIES =================
   async listCategories(onlyActive = true): Promise<CategoryResponseDto[]> {
@@ -402,6 +419,7 @@ export class CatalogService {
     else if (query.sort === 'newest') orderBy = [{ createdAt: 'desc' }, { id: 'desc' }];
     else if (query.sort === 'name_asc') orderBy = { name: 'asc' };
 
+    const includeSpecs = onlyActive || query.limit <= 50;
     const [total, products] = await Promise.all([
       this.prisma.product.count({ where }),
       this.prisma.product.findMany({
@@ -414,16 +432,23 @@ export class CatalogService {
           subcategory: { include: { category: true } },
           inventory: true,
           images: { orderBy: { position: 'asc' }, take: 1 },
-          specifications: {
-            include: { specification: true },
-            orderBy: { position: 'asc' },
-            take: 6,
-          },
+          ...(includeSpecs
+            ? {
+                specifications: {
+                  include: { specification: true },
+                  orderBy: { position: 'asc' },
+                  take: 6,
+                },
+              }
+            : {}),
         },
       }),
     ]);
 
-    const reviewStats = await this.getReviewStatsMap(products.map((p) => p.id));
+    const reviewStats =
+      products.length > 0 && includeSpecs
+        ? await this.getReviewStatsMap(products.map((p) => p.id))
+        : new Map();
 
     return {
       data: products.map((p) => this.toSummaryResponse(p, reviewStats.get(p.id.toString()))),
@@ -454,7 +479,20 @@ export class CatalogService {
   }
 
   async searchAdminProducts(query: ProductQueryDto): Promise<PaginatedResponseDto<ProductSummaryResponseDto>> {
-    return this.runProductSearch(query, false);
+    const cacheKey = JSON.stringify({
+      page: query.page,
+      limit: query.limit,
+      category: query.category ?? null,
+      subcategory: query.subcategory ?? null,
+      brand: query.brand ?? null,
+      inStock: query.inStock ?? null,
+      onSale: query.onSale ?? null,
+      minPrice: query.minPrice ?? null,
+      maxPrice: query.maxPrice ?? null,
+      search: query.search ?? null,
+      sort: query.sort ?? null,
+    });
+    return this.cacheProxy.getOrLoad('admin_products', cacheKey, () => this.runProductSearch(query, false));
   }
 
   async getProductByIdOrSku(idOrSku: string): Promise<ProductDetailResponseDto> {

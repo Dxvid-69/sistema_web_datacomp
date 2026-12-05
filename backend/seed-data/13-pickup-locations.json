@@ -6,24 +6,15 @@
   },
   "data": [
     {
-      "name": "Datacomp Showroom San Isidro",
-      "department": "Lima",
-      "province": "Lima",
-      "district": "San Isidro",
-      "address": "Av. Rivera Navarrete 765, Local 102",
-      "reference": "A una cuadra de la estación Canaval y Moreyra",
-      "phone": "+51 1 442-8810",
-      "schedule": "Lun-Vie 9:30 AM - 7:30 PM / Sáb 10:00 AM - 6:00 PM"
-    },
-    {
-      "name": "Datacomp Punto Gamer Jockey Plaza",
-      "department": "Lima",
-      "province": "Lima",
-      "district": "Santiago de Surco",
-      "address": "Av. Javier Prado Este 4200, Nivel 2 - Módulo T-14",
-      "reference": "Zona Boulevard Tecnológico",
-      "phone": "+51 1 437-9120",
-      "schedule": "Lun-Dom 10:00 AM - 9:30 PM"
+      "name": "Datacomp Chincha Alta",
+      "department": "Ica",
+      "province": "Chincha",
+      "district": "Chincha Alta",
+      "address": "Calle / Jirón Italia N° 273",
+      "reference": "Plena zona comercial del centro de Chincha Alta (cuadra 2 de Calle/Jr. Italia, a pocas cuadras de la Plaza de Armas y cerca de la intersección con Jr. Grocio Prado).",
+      "phone": "+51 956 412 890",
+      "schedule": "Lunes a sábado de 8:00 a. m. a 8:30 p. m.; domingos de 10:00 a. m. a 7:00 p. m.",
+      "active": true
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'crypto';
+import { resolveFrontendOrigin } from '../../../../config/app.config';
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
 import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 import {
@@ -315,7 +316,7 @@ export class CheckoutService {
 
       clientSecret = intentResult.clientSecret;
 
-      const defaultOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
+      const defaultOrigin = resolveFrontendOrigin();
       const baseSuccess =
         dto.successUrl || `${defaultOrigin}/?view=order-confirmation&payment_status=success`;
       const successSep = baseSuccess.includes('?') ? '&' : '?';

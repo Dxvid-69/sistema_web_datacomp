@@ -11,7 +11,8 @@
       "phone": "+51 1 614-4800",
       "email": "ventas.pe@ingrammicro.com",
       "address": "Av. El Derby 254, Santiago de Surco, Lima",
-      "contact": "Fernando Paredes"
+      "contact": "Fernando Paredes",
+      "active": true
     },
     {
       "name": "Deltron Computer Wholesalers S.A.",
@@ -19,7 +20,8 @@
       "phone": "+51 1 415-0101",
       "email": "corporativo@deltron.com.pe",
       "address": "Calle Raúl Rebagliati 170, La Victoria, Lima",
-      "contact": "María Elena Castro"
+      "contact": "María Elena Castro",
+      "active": true
     },
     {
       "name": "Intcomex Perú S.A.C.",
@@ -27,7 +29,8 @@
       "phone": "+51 1 619-9500",
       "email": "pedidos@intcomex.com",
       "address": "Av. Argentina 2833, Callao",
-      "contact": "Ricardo Benavides"
+      "contact": "Ricardo Benavides",
+      "active": true
     },
     {
       "name": "Máxima Internacional S.A.",
@@ -35,7 +38,8 @@
       "phone": "+51 1 442-0500",
       "email": "canal.mayorista@maxima.com.pe",
       "address": "Av. República de Panamá 3535, San Isidro, Lima",
-      "contact": "Claudia Mendoza"
+      "contact": "Claudia Mendoza",
+      "active": true
     },
     {
       "name": "Grupo Deltron Distribución Sur S.A.C.",
@@ -43,7 +47,8 @@
       "phone": "+51 54 281-400",
       "email": "sur@deltron.com.pe",
       "address": "Av. Ejército 710, Yanahuara, Arequipa",
-      "contact": "Jorge Luis Quispe"
+      "contact": "Jorge Luis Quispe",
+      "active": true
     },
     {
       "name": "Tecnología y Representaciones Andinas S.A.C.",
@@ -51,7 +56,8 @@
       "phone": "+51 1 480-2100",
       "email": "comercial@tecrandina.pe",
       "address": "Av. Javier Prado Este 4200, Surco, Lima",
-      "contact": "Paola Villanueva"
+      "contact": "Paola Villanueva",
+      "active": true
     },
     {
       "name": "ASUS Distribution Partner Perú S.A.C.",
@@ -59,7 +65,8 @@
       "phone": "+51 1 702-4410",
       "email": "b2b@asuspartner.pe",
       "address": "Av. Pardo y Aliaga 640, San Isidro, Lima",
-      "contact": "Diego Salazar"
+      "contact": "Diego Salazar",
+      "active": true
     },
     {
       "name": "Importaciones Periféricos Pro S.A.C.",
@@ -67,7 +74,8 @@
       "phone": "+51 1 424-7780",
       "email": "mayorista@perifericospro.pe",
       "address": "Av. Garcilaso de la Vega 1251, Cercado de Lima",
-      "contact": "Héctor Morales"
+      "contact": "Héctor Morales",
+      "active": true
     },
     {
       "name": "Soluciones de Redes y Conectividad Perú S.R.L.",
@@ -75,7 +83,8 @@
       "phone": "+51 1 512-3340",
       "email": "ventas@redesconectividad.pe",
       "address": "Av. Tomás Marsano 2145, Surquillo, Lima",
-      "contact": "Lucía Fernández"
+      "contact": "Lucía Fernández",
+      "active": true
     },
     {
       "name": "Componentes Gaming LATAM S.A.C.",
@@ -83,7 +92,8 @@
       "phone": "+51 1 628-9100",
       "email": "supply@gaminglatam.pe",
       "address": "Av. Caminos del Inca 1325, Surco, Lima",
-      "contact": "Andrés Cárdenas"
+      "contact": "Andrés Cárdenas",
+      "active": true
     },
     {
       "name": "Lenovo Commercial Channels Perú S.A.",
@@ -91,7 +101,8 @@
       "phone": "+51 1 611-7200",
       "email": "canales@lenovoperu.pe",
       "address": "Av. Víctor Andrés Belaunde 147, San Isidro, Lima",
-      "contact": "Valeria Soto"
+      "contact": "Valeria Soto",
+      "active": true
     },
     {
       "name": "HP Enterprise & Personal Systems Perú S.R.L.",
@@ -99,7 +110,8 @@
       "phone": "+51 1 411-2000",
       "email": "distribucion@hpperu.pe",
       "address": "Av. Canaval y Moreyra 480, San Isidro, Lima",
-      "contact": "Martín Herrera"
+      "contact": "Martín Herrera",
+      "active": true
     },
     {
       "name": "Samsung Electronics Perú Mayorista S.A.",
@@ -107,7 +119,8 @@
       "phone": "+51 1 700-3500",
       "email": "b2b.it@samsungperu.pe",
       "address": "Av. Rivera Navarrete 501, San Isidro, Lima",
-      "contact": "Soledad Rivas"
+      "contact": "Soledad Rivas",
+      "active": true
     },
     {
       "name": "Kingston Memory & Storage LATAM S.A.C.",
@@ -115,7 +128,8 @@
       "phone": "+51 1 640-1890",
       "email": "orders@kingstonperu.pe",
       "address": "Jr. Domingo Orué 640, Surquillo, Lima",
-      "contact": "Ernesto Chávez"
+      "contact": "Ernesto Chávez",
+      "active": true
     },
     {
       "name": "Logitech & Gaming Gear Imports S.A.C.",
@@ -123,7 +137,8 @@
       "phone": "+51 1 495-6120",
       "email": "canal@logitechimports.pe",
       "address": "Av. Benavides 1944, Miraflores, Lima",
-      "contact": "Daniela Ortiz"
+      "contact": "Daniela Ortiz",
+      "active": true
     },
     {
       "name": "MSI & NVIDIA Authorized Supply S.A.C.",
@@ -131,7 +146,8 @@
       "phone": "+51 1 633-8200",
       "email": "gpu.supply@msiperu.pe",
       "address": "Av. Petit Thouars 2866, San Isidro, Lima",
-      "contact": "Gonzalo Lozano"
+      "contact": "Gonzalo Lozano",
+      "active": true
     },
     {
       "name": "Accesorios y Protección Tech Perú E.I.R.L.",
@@ -139,7 +155,8 @@
       "phone": "+51 1 348-9022",
       "email": "pedidos@protecciontech.pe",
       "address": "Av. Aviación 2985, San Borja, Lima",
-      "contact": "Karina Aguilar"
+      "contact": "Karina Aguilar",
+      "active": true
     },
     {
       "name": "LG Display & Monitors Distribution S.A.",
@@ -147,7 +164,8 @@
       "phone": "+51 1 418-0900",
       "email": "monitores@lgdist.pe",
       "address": "Av. República de Colombia 791, San Isidro, Lima",
-      "contact": "Renato Vargas"
+      "contact": "Renato Vargas",
+      "active": true
     }
   ]
 }

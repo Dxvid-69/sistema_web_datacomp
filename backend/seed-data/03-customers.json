@@ -6,44 +6,34 @@
   },
   "data": [
     {
-      "name": "Andrea Castillo Vargas",
-      "email": "andrea.castillo@example.com",
+      "name": "Mario Almeida",
+      "email": "marioalmeida1467@gmail.com",
       "password": "CustomerSecure2026!",
-      "phone": "+51 984120301",
+      "phone": null,
+      "documentType": null,
+      "documentNumber": null,
+      "registered": true,
+      "active": true
+    },
+    {
+      "name": "David Hurtado",
+      "email": "david.hurtado@gmail.com",
+      "password": "CustomerSecure2026!",
+      "phone": "999999998",
       "documentType": "DNI",
-      "documentNumber": "74829103"
+      "documentNumber": "12345678",
+      "registered": true,
+      "active": true
     },
     {
-      "name": "Luis Fernando Rojas Mejía",
-      "email": "luis.rojas@example.com",
+      "name": "Juan Hurtado",
+      "email": "juandavidhurtado48@gmail.com",
       "password": "CustomerSecure2026!",
-      "phone": "+51 991234567",
+      "phone": "999999997",
       "documentType": "DNI",
-      "documentNumber": "71543289"
-    },
-    {
-      "name": "Inversiones TechLima S.A.C.",
-      "email": "compras@techlima.pe",
-      "password": "CustomerSecure2026!",
-      "phone": "+51 945678123",
-      "documentType": "RUC",
-      "documentNumber": "20604589123"
-    },
-    {
-      "name": "Gabriela Salazar Núñez",
-      "email": "gabriela.salazar@example.com",
-      "password": "CustomerSecure2026!",
-      "phone": "+51 962345789",
-      "documentType": "DNI",
-      "documentNumber": "76321984"
-    },
-    {
-      "name": "Estudio Creativo PixelPro E.I.R.L.",
-      "email": "gerencia@pixelpro.pe",
-      "password": "CustomerSecure2026!",
-      "phone": "+51 951827364",
-      "documentType": "RUC",
-      "documentNumber": "20609876541"
+      "documentNumber": "87654321",
+      "registered": true,
+      "active": true
     }
   ]
 }

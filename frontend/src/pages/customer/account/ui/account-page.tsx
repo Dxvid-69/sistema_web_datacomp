@@ -304,8 +304,8 @@ export const AccountView: React.FC = () => {
       case 'PROCESANDO':
         return {
           label: 'PREPARANDO (En Almacén)',
-          color: 'bg-purple-50 text-purple-700 border-purple-200',
-          dot: 'bg-purple-500'
+          color: 'bg-red-50 text-[#FF3B1E] border-red-200',
+          dot: 'bg-[#FF3B1E]'
         };
       case 'CONFIRMADO':
         return {
@@ -515,24 +515,6 @@ export const AccountView: React.FC = () => {
                     Registrado el {selectedOrder.date} · Comprobante {selectedOrder.invoiceNumber || 'En emisión'}
                   </p>
                 </div>
-
-                <div className="flex items-center gap-2 self-start sm:self-auto">
-                  <button
-                    onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    <Printer className="w-4 h-4" />
-                    <span>Imprimir / PDF</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleRepeatOrder(selectedOrder)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#09090B] hover:bg-[#09090B] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Repetir Pedido</span>
-                  </button>
-                </div>
               </div>
 
               {/* Delivery / Shipping Status Card */}
@@ -552,7 +534,7 @@ export const AccountView: React.FC = () => {
                       </span>
                       <h3 className="text-sm font-bold text-slate-900 mt-0.5">
                         {selectedOrder.shipping.type === 'store-pickup'
-                          ? `Recojo en Tienda DataComp - ${selectedOrder.shipping.storePickupName || 'Sede Miraflores'}`
+                          ? `Recojo en Tienda DataComp - ${selectedOrder.shipping.storePickupName || 'Datacomp Chincha Alta'}`
                           : 'Envío Shalom - Despacho Programado'}
                       </h3>
                     </div>
@@ -674,14 +656,14 @@ export const AccountView: React.FC = () => {
                     <p className="text-slate-800">
                       <strong>Ubicación:</strong>{' '}
                       {selectedOrder.shipping.type === 'store-pickup'
-                        ? selectedOrder.shipping.storePickupName || 'Sede Miraflores'
+                        ? selectedOrder.shipping.storePickupName || 'Datacomp Chincha Alta'
                         : (selectedOrder.shipping.shalomAgency || `Domicilio: ${selectedOrder.shipping.district}, ${selectedOrder.shipping.department}`)}
                     </p>
                     <p className="text-slate-800">
                       <strong>Dirección:</strong> {selectedOrder.shipping.address}
                     </p>
                     <p className="text-slate-800">
-                      <strong>Horario de atención:</strong> Lunes a Sábado de 10:00 AM a 8:00 PM
+                      <strong>Horario de atención:</strong> Lunes a sábado de 8:00 a. m. a 8:30 p. m.; domingos de 10:00 a. m. a 7:00 p. m.
                     </p>
                     <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-800 font-medium">
                       🛡️ Stock verificado y con garantía oficial nacional DataComp.

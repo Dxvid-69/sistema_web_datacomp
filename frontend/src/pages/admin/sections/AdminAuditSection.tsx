@@ -165,9 +165,6 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({ auditLogs 
                       <span className="font-bold text-slate-900 text-xs block">
                         {log.usuario_nombre || 'Sistema'}
                       </span>
-                      <span className="text-slate-400 text-xs">
-                        UID: {log.usuario_id || 'SYS'}
-                      </span>
                     </td>
 
                     <td className="py-3.5 px-4">

@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "entity": "garantias_rma",
+    "endpoint": "POST /api/v1/operations/rma",
+    "auth": "CUSTOMER + ADMIN"
+  },
+  "data": [
+    {
+      "code": "RMA-2026-0001",
+      "orderNumber": "PED-001056",
+      "customerEmail": "marioalmeida1467@gmail.com",
+      "productSku": "LPG-ASU-001",
+      "productName": "Laptop Gamer ASUS ROG Strix G16 15.6\" FHD 165Hz Intel Core i7-14650HX RTX 4060",
+      "serialNumber": "SN-ASUS-G16-994821A",
+      "reason": "Zumbido leve en el ventilador derecho al superar el 80% de carga gráfica.",
+      "status": "EN_REVISION",
+      "diagnosis": "Ingreso a laboratorio técnico. Se programó prueba de estrés térmico y limpieza de ducto.",
+      "resolution": null
+    },
+    {
+      "code": "RMA-2026-0002",
+      "orderNumber": "PED-001058",
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "productSku": "LPG-ASU-002",
+      "productName": "Laptop Gamer ASUS ROG Zephyrus G14 15.6\" FHD 144Hz AMD Ryzen 7 8845HS RTX 4060",
+      "serialNumber": "SN-ASUS-Z14-552109B",
+      "reason": "Puerto USB-C izquierdo presenta desconexión intermitente al conectar monitor externo.",
+      "status": "APROBADO",
+      "diagnosis": "Confirmada falla intermitente en controlador USB-C bajo garantía oficial ASUS.",
+      "resolution": "Aprobado reemplazo de módulo I/O sin costo en centro autorizado."
+    },
+    {
+      "code": "RMA-2026-0003",
+      "orderNumber": "PED-001059",
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "productSku": "LPG-ASU-004",
+      "productName": "Laptop Gamer ASUS ROG Strix SCAR 18 15.6\" FHD 165Hz Intel Core i7-14650HX RTX 4060",
+      "serialNumber": "SN-ASUS-SC18-331044C",
+      "reason": "Pixel atascado en esquina superior derecha detectado al primer encendido.",
+      "status": "SOLICITADO",
+      "diagnosis": null,
+      "resolution": null
+    }
+  ]
+}

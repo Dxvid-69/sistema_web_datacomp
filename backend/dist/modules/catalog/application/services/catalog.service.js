@@ -8,11 +8,15 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatalogService = void 0;
 const common_1 = require("@nestjs/common");
 const client_1 = require("@prisma/client");
 const prisma_service_1 = require("../../../../infrastructure/database/prisma.service");
+const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
 const money_vo_1 = require("../../../../shared/domain/value-objects/money.vo");
 const product_query_builder_1 = require("../../domain/builders/product-query.builder");
 const catalog_cache_proxy_1 = require("../../infrastructure/catalog-cache.proxy");
@@ -27,9 +31,23 @@ function normalizeKey(value) {
 let CatalogService = class CatalogService {
     prisma;
     cacheProxy;
-    constructor(prisma, cacheProxy) {
+    eventBus;
+    constructor(prisma, cacheProxy, eventBus) {
         this.prisma = prisma;
         this.cacheProxy = cacheProxy;
+        this.eventBus = eventBus;
+    }
+    onModuleInit() {
+        this.eventBus?.subscribe('inventory.updated', async () => {
+            this.cacheProxy.invalidate('products');
+        });
+        setTimeout(() => {
+            void Promise.all([
+                this.listCategories(true),
+                this.listBrands(true),
+                this.searchProducts({ page: 1, limit: 20, skip: 0 }),
+            ]).catch(() => undefined);
+        }, 500);
     }
     async listCategories(onlyActive = true) {
         const loader = async () => {
@@ -365,6 +383,7 @@ let CatalogService = class CatalogService {
             orderBy = [{ createdAt: 'desc' }, { id: 'desc' }];
         else if (query.sort === 'name_asc')
             orderBy = { name: 'asc' };
+        const includeSpecs = onlyActive || query.limit <= 50;
         const [total, products] = await Promise.all([
             this.prisma.product.count({ where }),
             this.prisma.product.findMany({
@@ -377,15 +396,21 @@ let CatalogService = class CatalogService {
                     subcategory: { include: { category: true } },
                     inventory: true,
                     images: { orderBy: { position: 'asc' }, take: 1 },
-                    specifications: {
-                        include: { specification: true },
-                        orderBy: { position: 'asc' },
-                        take: 6,
-                    },
+                    ...(includeSpecs
+                        ? {
+                            specifications: {
+                                include: { specification: true },
+                                orderBy: { position: 'asc' },
+                                take: 6,
+                            },
+                        }
+                        : {}),
                 },
             }),
         ]);
-        const reviewStats = await this.getReviewStatsMap(products.map((p) => p.id));
+        const reviewStats = products.length > 0 && includeSpecs
+            ? await this.getReviewStatsMap(products.map((p) => p.id))
+            : new Map();
         return {
             data: products.map((p) => this.toSummaryResponse(p, reviewStats.get(p.id.toString()))),
             meta: {
@@ -413,7 +438,20 @@ let CatalogService = class CatalogService {
         return this.cacheProxy.getOrLoad('products', cacheKey, () => this.runProductSearch(query, true));
     }
     async searchAdminProducts(query) {
-        return this.runProductSearch(query, false);
+        const cacheKey = JSON.stringify({
+            page: query.page,
+            limit: query.limit,
+            category: query.category ?? null,
+            subcategory: query.subcategory ?? null,
+            brand: query.brand ?? null,
+            inStock: query.inStock ?? null,
+            onSale: query.onSale ?? null,
+            minPrice: query.minPrice ?? null,
+            maxPrice: query.maxPrice ?? null,
+            search: query.search ?? null,
+            sort: query.sort ?? null,
+        });
+        return this.cacheProxy.getOrLoad('admin_products', cacheKey, () => this.runProductSearch(query, false));
     }
     async getProductByIdOrSku(idOrSku) {
         const isNumeric = /^\d+$/.test(idOrSku);
@@ -644,7 +682,9 @@ let CatalogService = class CatalogService {
 exports.CatalogService = CatalogService;
 exports.CatalogService = CatalogService = __decorate([
     (0, common_1.Injectable)(),
+    __param(2, (0, common_1.Optional)()),
     __metadata("design:paramtypes", [prisma_service_1.PrismaService,
-        catalog_cache_proxy_1.CatalogCacheProxy])
+        catalog_cache_proxy_1.CatalogCacheProxy,
+        domain_event_bus_service_1.DomainEventBus])
 ], CatalogService);
 //# sourceMappingURL=catalog.service.js.map

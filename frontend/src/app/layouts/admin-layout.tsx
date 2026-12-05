@@ -93,159 +93,183 @@ export const AdminLayout: React.FC = () => {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
-  const qOpts = { enabled: isAdmin, staleTime: 30_000 };
+  const forSections = (...sections: AdminSection[]) => ({
+    enabled: isAdmin && sections.includes(activeSection),
+    staleTime: 60_000,
+  });
 
   // ==========================================================================
-  // Live PostgreSQL Queries via Admin REST API
+  // Live PostgreSQL Queries via Admin REST API (Lazy-loaded per active section)
   // ==========================================================================
   const { data: remoteProducts } = useQuery({
     queryKey: ['admin', 'products'],
     queryFn: () => adminApi.listProducts({ limit: 500 }),
-    ...qOpts,
+    ...forSections(
+      'dashboard',
+      'productos',
+      'producto_especificaciones',
+      'inventarios',
+      'movimientos_inventario',
+      'compras',
+      'pedidos',
+      'producto_resenas',
+      'producto_promociones',
+      'reporte_ventas',
+      'reporte_inventario',
+      'garantias'
+    ),
   });
 
   const { data: remoteCategories = [] } = useQuery({
     queryKey: ['admin', 'categories'],
     queryFn: () => adminApi.listCategories(),
-    ...qOpts,
+    ...forSections('productos', 'categorias', 'subcategorias', 'reporte_inventario'),
   });
 
   const { data: remoteSubcategories = [] } = useQuery({
     queryKey: ['admin', 'subcategories'],
     queryFn: () => adminApi.listSubcategories(),
-    ...qOpts,
+    ...forSections('productos', 'subcategorias'),
   });
 
   const { data: remoteBrands = [] } = useQuery({
     queryKey: ['admin', 'brands'],
     queryFn: () => adminApi.listBrands(),
-    ...qOpts,
+    ...forSections('productos', 'marcas', 'reporte_inventario'),
   });
 
   const { data: remoteSpecs = [] } = useQuery({
     queryKey: ['admin', 'specifications'],
     queryFn: () => adminApi.listSpecifications(),
-    ...qOpts,
+    ...forSections('producto_especificaciones', 'productos'),
   });
 
   const { data: remoteProductSpecs = [] } = useQuery({
     queryKey: ['admin', 'product-specifications'],
     queryFn: () => adminApi.listProductSpecifications(),
-    ...qOpts,
+    ...forSections('producto_especificaciones'),
   });
 
   const { data: remoteInventory } = useQuery({
     queryKey: ['admin', 'inventory'],
     queryFn: () => adminApi.listInventory({ limit: 500 }),
-    ...qOpts,
+    ...forSections('dashboard', 'inventarios', 'reporte_inventario'),
   });
 
   const { data: remoteMovements } = useQuery({
     queryKey: ['admin', 'inventory-movements'],
     queryFn: () => adminApi.listInventoryMovements({ limit: 200 }),
-    ...qOpts,
+    ...forSections('movimientos_inventario', 'reporte_inventario'),
   });
 
   const { data: remoteSuppliers } = useQuery({
     queryKey: ['admin', 'suppliers'],
     queryFn: () => adminApi.listSuppliers({ limit: 200 }),
-    ...qOpts,
+    ...forSections('proveedores', 'compras'),
   });
 
   const { data: remotePurchases } = useQuery({
     queryKey: ['admin', 'purchases'],
     queryFn: () => adminApi.listPurchases({ limit: 200 }),
-    ...qOpts,
+    ...forSections('compras'),
   });
 
   const { data: remoteOrders } = useQuery({
     queryKey: ['admin', 'orders'],
     queryFn: () => adminApi.listOrders({ limit: 200 }),
-    ...qOpts,
+    ...forSections(
+      'dashboard',
+      'pedidos',
+      'envios',
+      'comprobantes',
+      'pagos',
+      'clientes',
+      'reporte_ventas'
+    ),
   });
 
   const { data: remoteShippings = [] } = useQuery({
     queryKey: ['admin', 'shipping'],
     queryFn: () => adminApi.listShippings(),
-    ...qOpts,
+    ...forSections('envios', 'pedidos'),
   });
 
   const { data: remotePickups = [] } = useQuery({
     queryKey: ['admin', 'pickup-locations'],
     queryFn: () => adminApi.listPickupLocations(),
-    ...qOpts,
+    ...forSections('sedes_retiro', 'envios'),
   });
 
   const { data: remoteAgencies = [] } = useQuery({
     queryKey: ['admin', 'shalom-agencies'],
     queryFn: () => adminApi.listShalomAgencies(),
-    ...qOpts,
+    ...forSections('shalom_agencias', 'envios'),
   });
 
   const { data: remoteReceipts = [] } = useQuery({
     queryKey: ['admin', 'receipts'],
     queryFn: () => adminApi.listReceipts(),
-    ...qOpts,
+    ...forSections('comprobantes', 'reporte_ventas'),
   });
 
   const { data: remoteSeries = [] } = useQuery({
     queryKey: ['admin', 'series'],
     queryFn: () => adminApi.listSeries(),
-    ...qOpts,
+    ...forSections('comprobante_series', 'comprobantes'),
   });
 
   const { data: remotePayments = [] } = useQuery({
     queryKey: ['admin', 'payments'],
     queryFn: () => adminApi.listPayments(),
-    ...qOpts,
+    ...forSections('pagos', 'pago_eventos', 'reporte_ventas'),
   });
 
   const { data: remotePaymentEvents = [] } = useQuery({
     queryKey: ['admin', 'payment-events'],
     queryFn: () => adminApi.listPaymentEvents(),
-    ...qOpts,
+    ...forSections('pago_eventos'),
   });
 
   const { data: remoteCustomers } = useQuery({
     queryKey: ['admin', 'customers'],
     queryFn: () => adminApi.listCustomers({ limit: 200 }),
-    ...qOpts,
+    ...forSections('dashboard', 'clientes', 'pedidos'),
   });
 
   const { data: remoteReviews } = useQuery({
     queryKey: ['admin', 'reviews'],
     queryFn: () => adminApi.listReviews({ limit: 200 }),
-    ...qOpts,
+    ...forSections('producto_resenas'),
   });
 
   const { data: remotePromotions = [] } = useQuery({
     queryKey: ['admin', 'promotions'],
     queryFn: () => adminApi.listPromotions(),
-    ...qOpts,
+    ...forSections('producto_promociones'),
   });
 
   const { data: remoteCoupons = [] } = useQuery({
     queryKey: ['admin', 'coupons'],
     queryFn: () => adminApi.listCoupons(),
-    ...qOpts,
+    ...forSections('cupones'),
   });
 
   const { data: remoteUsers } = useQuery({
     queryKey: ['admin', 'users'],
     queryFn: () => adminApi.listUsers({ limit: 100 }),
-    ...qOpts,
+    ...forSections('usuarios', 'roles'),
   });
 
   const { data: remoteRoles = [] } = useQuery({
     queryKey: ['admin', 'roles'],
     queryFn: () => adminApi.listRoles(),
-    ...qOpts,
+    ...forSections('roles', 'usuarios'),
   });
 
   const { data: remoteAudits } = useQuery({
     queryKey: ['admin', 'audits'],
     queryFn: () => adminApi.listAudits({ limit: 200 }),
-    ...qOpts,
+    ...forSections('auditorias'),
   });
 
   // ==========================================================================
@@ -736,13 +760,13 @@ export const AdminLayout: React.FC = () => {
   const auditLogsList: Auditoria[] = useMemo(() => {
     return toArray(remoteAudits).map((a: any) => ({
       id: String(a.id),
-      usuario_id: a.userId || null,
+      usuario_id: a.userId ?? null,
       usuario_nombre: a.userName || 'Sistema',
       entidad: a.entity,
       entidad_id: a.entityId,
       accion: a.action,
-      anterior: a.previousData || null,
-      nuevo: a.newData || null,
+      anterior: a.before ?? a.previousData ?? null,
+      nuevo: a.after ?? a.newData ?? null,
       created_at: a.createdAt,
     }));
   }, [remoteAudits]);

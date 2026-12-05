@@ -23,6 +23,16 @@ class EnvironmentVariables {
     NODE_ENV = Environment.Development;
     PORT = 3000;
     DATABASE_URL;
+    DIRECT_URL;
+    FRONTEND_ORIGIN;
+    ENABLE_SWAGGER;
+    SMTP_HOST;
+    SMTP_PORT;
+    SMTP_SECURE;
+    SMTP_USER;
+    SMTP_PASS;
+    SMTP_FROM;
+    RENIEC_API_TOKEN;
     JWT_SECRET;
     JWT_EXPIRATION = '15m';
     JWT_REFRESH_SECRET;
@@ -48,6 +58,56 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], EnvironmentVariables.prototype, "DATABASE_URL", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "DIRECT_URL", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "FRONTEND_ORIGIN", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "ENABLE_SWAGGER", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "SMTP_HOST", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], EnvironmentVariables.prototype, "SMTP_PORT", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "SMTP_SECURE", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "SMTP_USER", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "SMTP_PASS", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "SMTP_FROM", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "RENIEC_API_TOKEN", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)

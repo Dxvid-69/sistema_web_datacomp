@@ -6,17 +6,18 @@ interface CacheEntry<T> {
   expiresAt: number;
 }
 
-export type CatalogCacheNamespace = 'categories' | 'brands' | 'products';
+export type CatalogCacheNamespace = 'categories' | 'brands' | 'products' | 'admin_products';
 
 /**
  * Patrón GoF: Proxy (Caching Proxy).
- * Intercepta lecturas públicas del catálogo y sirve resultados en memoria con TTL corto (30s),
- * invalidando automáticamente al producirse mutaciones administrativas.
+ * Intercepta lecturas del catálogo y sirve resultados en memoria con coalescing de peticiones
+ * concurrentes y TTL (120s), invalidando automáticamente al producirse mutaciones.
  */
 @Injectable()
 export class CatalogCacheProxy {
   private readonly store = new Map<string, CacheEntry<unknown>>();
-  private readonly ttlMs = 30_000;
+  private readonly inflight = new Map<string, Promise<unknown>>();
+  private readonly ttlMs = 120_000;
 
   constructor(@Optional() private readonly eventBus?: DomainEventBus) {}
 
@@ -33,19 +34,34 @@ export class CatalogCacheProxy {
       return cached.value;
     }
 
-    const freshValue = await loader();
-    this.store.set(compositeKey, {
-      value: freshValue,
-      expiresAt: now + this.ttlMs,
-    });
+    const pending = this.inflight.get(compositeKey) as Promise<T> | undefined;
+    if (pending) {
+      return pending;
+    }
 
-    return freshValue;
+    const promise = loader()
+      .then((freshValue) => {
+        this.store.set(compositeKey, {
+          value: freshValue,
+          expiresAt: Date.now() + this.ttlMs,
+        });
+        this.inflight.delete(compositeKey);
+        return freshValue;
+      })
+      .catch((err) => {
+        this.inflight.delete(compositeKey);
+        throw err;
+      });
+
+    this.inflight.set(compositeKey, promise);
+    return promise;
   }
 
   invalidate(namespace: CatalogCacheNamespace): void {
-    const prefix = `${namespace}:`;
+    const prefixes =
+      namespace === 'products' ? ['products:', 'admin_products:'] : [`${namespace}:`];
     for (const key of this.store.keys()) {
-      if (key.startsWith(prefix)) {
+      if (prefixes.some((p) => key.startsWith(p))) {
         this.store.delete(key);
       }
     }

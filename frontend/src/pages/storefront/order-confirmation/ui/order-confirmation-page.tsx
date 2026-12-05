@@ -6,7 +6,6 @@ import {
   Truck,
   MapPin,
   CreditCard,
-  Printer,
   ChevronRight,
   ShieldCheck,
   Building2,
@@ -175,19 +174,11 @@ export const OrderConfirmationView: React.FC = () => {
               </span>
               <h2 className="text-base sm:text-lg font-black text-slate-900 mt-0.5">
                 {isStorePickup
-                  ? `Sede de Entrega: ${order.shipping.storePickupName || 'Sede Miraflores'}`
+                  ? `Sede de Entrega: ${order.shipping.storePickupName || 'Datacomp Chincha Alta'}`
                   : 'Despacho Programado'}
               </h2>
             </div>
           </div>
-
-          <button
-            onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold transition-colors cursor-pointer self-start sm:self-auto"
-          >
-            <Printer className="w-4 h-4" />
-            <span>Imprimir Constancia</span>
-          </button>
         </div>
 
         {/* Notice for Shalom Shipping: En el transcurso del día se te enviará los datos del envío */}
@@ -243,7 +234,7 @@ export const OrderConfirmationView: React.FC = () => {
             </div>
             <p className="text-slate-900 font-bold text-sm">
               {isStorePickup
-                ? order.shipping.storePickupName || 'DataComp Central Miraflores'
+                ? order.shipping.storePickupName || 'Datacomp Chincha Alta'
                 : (order.shipping.shalomAgency || `Agencia Shalom - ${order.shipping.district || order.shipping.department}`)}
             </p>
             <p className="text-slate-600">

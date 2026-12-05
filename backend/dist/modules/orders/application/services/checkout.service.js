@@ -16,6 +16,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CheckoutService = void 0;
 const common_1 = require("@nestjs/common");
 const crypto_1 = require("crypto");
+const app_config_1 = require("../../../../config/app.config");
 const prisma_service_1 = require("../../../../infrastructure/database/prisma.service");
 const domain_event_bus_service_1 = require("../../../../shared/application/events/domain-event-bus.service");
 const domain_exception_1 = require("../../../../shared/domain/exceptions/domain.exception");
@@ -244,7 +245,7 @@ let CheckoutService = CheckoutService_1 = class CheckoutService {
                 idempotencyKey,
             });
             clientSecret = intentResult.clientSecret;
-            const defaultOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
+            const defaultOrigin = (0, app_config_1.resolveFrontendOrigin)();
             const baseSuccess = dto.successUrl || `${defaultOrigin}/?view=order-confirmation&payment_status=success`;
             const successSep = baseSuccess.includes('?') ? '&' : '?';
             const successUrl = baseSuccess.includes('session_id=')

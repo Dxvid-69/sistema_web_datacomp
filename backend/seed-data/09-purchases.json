@@ -238,7 +238,7 @@
       "supplierRuc": "20300263578",
       "currency": "PEN",
       "note": "Reposición de inventario Samsung Electronics Perú Mayorista S.A. - Lote 13",
-      "action": "PENDING",
+      "action": "DRAFT",
       "items": [
         {
           "sku": "GPU-NVI-001",
@@ -257,7 +257,7 @@
       "supplierRuc": "20603329104",
       "currency": "PEN",
       "note": "Reposición de inventario Kingston Memory & Storage LATAM S.A.C. - Lote 14",
-      "action": "PENDING",
+      "action": "DRAFT",
       "items": [
         {
           "sku": "CPU-AMD-001",
@@ -276,7 +276,7 @@
       "supplierRuc": "20607112458",
       "currency": "PEN",
       "note": "Reposición de inventario Logitech & Gaming Gear Imports S.A.C. - Lote 15",
-      "action": "PENDING",
+      "action": "DRAFT",
       "items": [
         {
           "sku": "ROU-ASU-001",
@@ -295,7 +295,7 @@
       "supplierRuc": "20609445210",
       "currency": "PEN",
       "note": "Reposición de inventario MSI & NVIDIA Authorized Supply S.A.C. - Lote 16",
-      "action": "PENDING",
+      "action": "RECEIVE",
       "items": [
         {
           "sku": "AUD-STE-001",
@@ -314,7 +314,7 @@
       "supplierRuc": "20602198431",
       "currency": "PEN",
       "note": "Reposición de inventario Accesorios y Protección Tech Perú E.I.R.L. - Lote 17",
-      "action": "CANCEL",
+      "action": "DRAFT",
       "items": [
         {
           "sku": "AUD-LOG-011",
@@ -333,7 +333,7 @@
       "supplierRuc": "20375755344",
       "currency": "PEN",
       "note": "Reposición de inventario LG Display & Monitors Distribution S.A. - Lote 18",
-      "action": "CANCEL",
+      "action": "DRAFT",
       "items": [
         {
           "sku": "MON-SAM-002",

@@ -658,4 +658,12 @@ CREATE TABLE IF NOT EXISTS alertas_stock (
   UNIQUE (producto_id, email)
 );
 
+CREATE INDEX IF NOT EXISTS idx_productos_estado_created ON public.productos (estado, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS idx_pedidos_created ON public.pedidos (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_auditorias_created ON public.auditorias (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_movimientos_created ON public.movimientos_inventario (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_resenas_prod_estado ON public.producto_resenas (producto_id, estado);
+CREATE INDEX IF NOT EXISTS idx_reclamos_created ON public.reclamos (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_garantias_created ON public.garantias_rma (created_at DESC);
+
 COMMIT;

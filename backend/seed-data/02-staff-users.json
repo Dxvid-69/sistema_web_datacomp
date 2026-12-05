@@ -2,37 +2,44 @@
   "_meta": {
     "entity": "usuarios y usuario_roles",
     "endpoint": "POST /api/v1/admin/users",
-    "auth": "ADMIN",
-    "availableRoles": ["ADMIN", "VENTAS", "ALMACEN"]
+    "auth": "ADMIN"
   },
   "data": [
     {
       "name": "Valeria Paredes Quispe",
       "email": "valeria.ventas@datacomp.pe",
-      "password": "StaffPassword2026!",
+      "password": "StaffSecure2026!",
       "phone": "+51 987111201",
-      "roleCodes": ["VENTAS"]
+      "roleCodes": [
+        "ADMIN"
+      ]
     },
     {
       "name": "Diego Huamán Torres",
       "email": "diego.almacen@datacomp.pe",
-      "password": "StaffPassword2026!",
+      "password": "StaffSecure2026!",
       "phone": "+51 987111202",
-      "roleCodes": ["ALMACEN"]
+      "roleCodes": [
+        "ADMIN"
+      ]
     },
     {
       "name": "Sofía Morales Delgado",
       "email": "sofia.operaciones@datacomp.pe",
-      "password": "StaffPassword2026!",
+      "password": "StaffSecure2026!",
       "phone": "+51 987111203",
-      "roleCodes": ["VENTAS", "ALMACEN"]
+      "roleCodes": [
+        "ADMIN"
+      ]
     },
     {
       "name": "Ricardo Chávez León",
       "email": "ricardo.admin@datacomp.pe",
-      "password": "StaffPassword2026!",
+      "password": "StaffSecure2026!",
       "phone": "+51 987111204",
-      "roleCodes": ["ADMIN"]
+      "roleCodes": [
+        "ADMIN"
+      ]
     }
   ]
 }

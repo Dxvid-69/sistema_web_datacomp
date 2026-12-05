@@ -7,6 +7,9 @@ import { ActorType, JwtPayload } from '../../domain/enums/actor-type.enum';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
+  private readonly actorCache = new Map<string, { value: any; expiresAt: number }>();
+  private readonly cacheTtlMs = 30_000;
+
   constructor(
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
@@ -23,6 +26,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException('Token inválido.');
     }
 
+    const cacheKey = `${payload.actorType}:${payload.sub}`;
+    const now = Date.now();
+    const cached = this.actorCache.get(cacheKey);
+    if (cached && cached.expiresAt > now) {
+      return cached.value;
+    }
+
     const id = BigInt(payload.sub);
 
     if (payload.actorType === ActorType.USER) {
@@ -36,13 +46,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       }
 
       const roles = user.userRoles.map((ur) => ur.role.code);
-      return {
+      const actor = {
         sub: user.id.toString(),
         email: user.email,
         name: user.name,
         actorType: ActorType.USER,
         roles,
       };
+      this.actorCache.set(cacheKey, { value: actor, expiresAt: now + this.cacheTtlMs });
+      return actor;
     } else if (payload.actorType === ActorType.CUSTOMER) {
       const customer = await this.prisma.customer.findUnique({
         where: { id },
@@ -52,14 +64,16 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         throw new UnauthorizedException('Cliente inactivo o no encontrado.');
       }
 
-      return {
+      const actor = {
         sub: customer.id.toString(),
         email: customer.email,
         name: customer.name,
         actorType: ActorType.CUSTOMER,
       };
+      this.actorCache.set(cacheKey, { value: actor, expiresAt: now + this.cacheTtlMs });
+      return actor;
     }
 
-    throw new UnauthorizedException('Tipo de actor inválido.');
+    throw new UnauthorizedException('Tipo de actor no soportado.');
   }
 }

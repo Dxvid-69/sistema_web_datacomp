@@ -5,19 +5,61 @@
     "auth": "ADMIN"
   },
   "data": [
-    { "name": "ASUS" },
-    { "name": "Lenovo" },
-    { "name": "HP" },
-    { "name": "NVIDIA" },
-    { "name": "AMD" },
-    { "name": "Intel" },
-    { "name": "Samsung" },
-    { "name": "Kingston" },
-    { "name": "Logitech" },
-    { "name": "Corsair" },
-    { "name": "MSI" },
-    { "name": "Razer" },
-    { "name": "SteelSeries" },
-    { "name": "LG" }
+    {
+      "name": "ASUS",
+      "active": true
+    },
+    {
+      "name": "Lenovo",
+      "active": true
+    },
+    {
+      "name": "HP",
+      "active": true
+    },
+    {
+      "name": "NVIDIA",
+      "active": true
+    },
+    {
+      "name": "AMD",
+      "active": true
+    },
+    {
+      "name": "Intel",
+      "active": true
+    },
+    {
+      "name": "Samsung",
+      "active": true
+    },
+    {
+      "name": "Kingston",
+      "active": true
+    },
+    {
+      "name": "Logitech",
+      "active": true
+    },
+    {
+      "name": "Corsair",
+      "active": true
+    },
+    {
+      "name": "MSI",
+      "active": true
+    },
+    {
+      "name": "Razer",
+      "active": true
+    },
+    {
+      "name": "SteelSeries",
+      "active": true
+    },
+    {
+      "name": "LG",
+      "active": true
+    }
   ]
 }

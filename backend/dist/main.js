@@ -42,6 +42,7 @@ const swagger_1 = require("@nestjs/swagger");
 const helmet_1 = __importDefault(require("helmet"));
 const path = __importStar(require("path"));
 const app_module_1 = require("./app.module");
+const app_config_1 = require("./config/app.config");
 const global_exception_filter_1 = require("./shared/presentation/filters/global-exception.filter");
 const logging_interceptor_1 = require("./shared/presentation/interceptors/logging.interceptor");
 async function bootstrap() {
@@ -57,13 +58,9 @@ async function bootstrap() {
     }));
     app.useStaticAssets(path.resolve(process.cwd(), 'uploads'), { prefix: '/uploads' });
     const isProd = process.env.NODE_ENV === 'production';
-    const rawCors = process.env.CORS_ORIGIN || '';
-    const allowedOrigins = rawCors
-        .split(',')
-        .map((s) => s.trim())
-        .filter((s) => Boolean(s) && s !== '*');
+    const corsOrigins = (0, app_config_1.resolveCorsOrigins)(isProd);
     app.enableCors({
-        origin: allowedOrigins.length > 0 ? allowedOrigins : isProd ? false : ['http://localhost:5173', 'http://localhost'],
+        origin: corsOrigins,
         credentials: true,
     });
     app.setGlobalPrefix('api/v1');

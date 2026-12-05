@@ -7,6 +7,16 @@ export declare class EnvironmentVariables {
     NODE_ENV: Environment;
     PORT: number;
     DATABASE_URL: string;
+    DIRECT_URL?: string;
+    FRONTEND_ORIGIN?: string;
+    ENABLE_SWAGGER?: string;
+    SMTP_HOST?: string;
+    SMTP_PORT?: number;
+    SMTP_SECURE?: string;
+    SMTP_USER?: string;
+    SMTP_PASS?: string;
+    SMTP_FROM?: string;
+    RENIEC_API_TOKEN?: string;
     JWT_SECRET: string;
     JWT_EXPIRATION: string;
     JWT_REFRESH_SECRET: string;

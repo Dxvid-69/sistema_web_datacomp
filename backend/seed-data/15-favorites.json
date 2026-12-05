@@ -4,18 +4,5 @@
     "endpoint": "POST /api/v1/customers/me/favorites/{productId}",
     "auth": "CUSTOMER"
   },
-  "data": [
-    {
-      "customerEmail": "andrea.castillo@example.com",
-      "productSkus": ["LPG-ASU-001", "MOU-LOG-001", "AUD-STE-001"]
-    },
-    {
-      "customerEmail": "luis.rojas@example.com",
-      "productSkus": ["ROU-ASU-001", "GPU-NVI-001", "SSD-SAM-001"]
-    },
-    {
-      "customerEmail": "gabriela.salazar@example.com",
-      "productSkus": ["LPO-LEN-001", "TEC-RAZ-001"]
-    }
-  ]
+  "data": []
 }

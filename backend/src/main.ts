@@ -5,6 +5,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import * as path from 'path';
 import { AppModule } from './app.module';
+import { resolveCorsOrigins } from './config/app.config';
 import { GlobalExceptionFilter } from './shared/presentation/filters/global-exception.filter';
 import { LoggingInterceptor } from './shared/presentation/interceptors/logging.interceptor';
 
@@ -30,14 +31,10 @@ async function bootstrap() {
 
   // CORS estricto: en producción exige lista explícita de orígenes (no '*' con credentials)
   const isProd = process.env.NODE_ENV === 'production';
-  const rawCors = process.env.CORS_ORIGIN || '';
-  const allowedOrigins = rawCors
-    .split(',')
-    .map((s) => s.trim())
-    .filter((s) => Boolean(s) && s !== '*');
+  const corsOrigins = resolveCorsOrigins(isProd);
 
   app.enableCors({
-    origin: allowedOrigins.length > 0 ? allowedOrigins : isProd ? false : ['http://localhost:5173', 'http://localhost'],
+    origin: corsOrigins,
     credentials: true,
   });
 

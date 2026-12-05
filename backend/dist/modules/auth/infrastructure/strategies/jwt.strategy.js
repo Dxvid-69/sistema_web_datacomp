@@ -19,6 +19,8 @@ const actor_type_enum_1 = require("../../domain/enums/actor-type.enum");
 let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(passport_jwt_1.Strategy) {
     configService;
     prisma;
+    actorCache = new Map();
+    cacheTtlMs = 30_000;
     constructor(configService, prisma) {
         super({
             jwtFromRequest: passport_jwt_1.ExtractJwt.fromAuthHeaderAsBearerToken(),
@@ -32,6 +34,12 @@ let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(pas
         if (!payload || !payload.sub || !payload.actorType) {
             throw new common_1.UnauthorizedException('Token inválido.');
         }
+        const cacheKey = `${payload.actorType}:${payload.sub}`;
+        const now = Date.now();
+        const cached = this.actorCache.get(cacheKey);
+        if (cached && cached.expiresAt > now) {
+            return cached.value;
+        }
         const id = BigInt(payload.sub);
         if (payload.actorType === actor_type_enum_1.ActorType.USER) {
             const user = await this.prisma.user.findUnique({
@@ -42,13 +50,15 @@ let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(pas
                 throw new common_1.UnauthorizedException('Usuario inactivo o no encontrado.');
             }
             const roles = user.userRoles.map((ur) => ur.role.code);
-            return {
+            const actor = {
                 sub: user.id.toString(),
                 email: user.email,
                 name: user.name,
                 actorType: actor_type_enum_1.ActorType.USER,
                 roles,
             };
+            this.actorCache.set(cacheKey, { value: actor, expiresAt: now + this.cacheTtlMs });
+            return actor;
         }
         else if (payload.actorType === actor_type_enum_1.ActorType.CUSTOMER) {
             const customer = await this.prisma.customer.findUnique({
@@ -57,14 +67,16 @@ let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(pas
             if (!customer || !customer.active) {
                 throw new common_1.UnauthorizedException('Cliente inactivo o no encontrado.');
             }
-            return {
+            const actor = {
                 sub: customer.id.toString(),
                 email: customer.email,
                 name: customer.name,
                 actorType: actor_type_enum_1.ActorType.CUSTOMER,
             };
+            this.actorCache.set(cacheKey, { value: actor, expiresAt: now + this.cacheTtlMs });
+            return actor;
         }
-        throw new common_1.UnauthorizedException('Tipo de actor inválido.');
+        throw new common_1.UnauthorizedException('Tipo de actor no soportado.');
     }
 };
 exports.JwtStrategy = JwtStrategy;

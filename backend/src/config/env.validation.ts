@@ -17,6 +17,46 @@ export class EnvironmentVariables {
   @IsString()
   DATABASE_URL!: string;
 
+  @IsOptional()
+  @IsString()
+  DIRECT_URL?: string;
+
+  @IsOptional()
+  @IsString()
+  FRONTEND_ORIGIN?: string;
+
+  @IsOptional()
+  @IsString()
+  ENABLE_SWAGGER?: string;
+
+  @IsOptional()
+  @IsString()
+  SMTP_HOST?: string;
+
+  @IsOptional()
+  @IsNumber()
+  SMTP_PORT?: number;
+
+  @IsOptional()
+  @IsString()
+  SMTP_SECURE?: string;
+
+  @IsOptional()
+  @IsString()
+  SMTP_USER?: string;
+
+  @IsOptional()
+  @IsString()
+  SMTP_PASS?: string;
+
+  @IsOptional()
+  @IsString()
+  SMTP_FROM?: string;
+
+  @IsOptional()
+  @IsString()
+  RENIEC_API_TOKEN?: string;
+
   @IsString()
   JWT_SECRET!: string;
 

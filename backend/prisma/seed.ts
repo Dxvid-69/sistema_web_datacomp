@@ -120,25 +120,15 @@ async function main() {
   // 5. Sedes de Retiro
   const pickupLocations = [
     {
-      name: 'Sede Principal - CyberPlaza Lima',
-      department: 'Lima',
-      province: 'Lima',
-      district: 'Cercado de Lima',
-      address: 'Av. Garcilaso de la Vega 1348, Tienda 201',
-      reference: 'Frente al Real Plaza Centro Cívico',
-      phone: '(01) 425-6789',
-      schedule: 'Lunes a Sábado de 10:00 AM a 8:00 PM',
-      active: true,
-    },
-    {
-      name: 'Sede Miraflores - Compupalace',
-      department: 'Lima',
-      province: 'Lima',
-      district: 'Miraflores',
-      address: 'Av. Petit Thouars 5356, Tienda 115',
-      reference: 'A 2 cuadras del Parque Kennedy',
-      phone: '(01) 241-9876',
-      schedule: 'Lunes a Sábado de 10:00 AM a 8:00 PM',
+      name: 'Datacomp Chincha Alta',
+      department: 'Ica',
+      province: 'Chincha',
+      district: 'Chincha Alta',
+      address: 'Calle / Jirón Italia N° 273',
+      reference:
+        'Plena zona comercial del centro de Chincha Alta (cuadra 2 de Calle/Jr. Italia, a pocas cuadras de la Plaza de Armas y cerca de la intersección con Jr. Grocio Prado).',
+      phone: '+51 956 412 890',
+      schedule: 'Lunes a sábado de 8:00 a. m. a 8:30 p. m.; domingos de 10:00 a. m. a 7:00 p. m.',
       active: true,
     },
   ];
@@ -159,8 +149,7 @@ async function main() {
       department: 'Lima',
       province: 'Lima',
       district: 'La Victoria',
-      address: 'Av. México 1245',
-      reference: 'Cruce con Jr. Huánuco',
+      address: 'Av. México 1245 (Cruce con Jr. Huánuco)',
       phone: '01 500-7878',
       schedule: 'L-S 08:00 - 19:00',
       active: true,
@@ -171,8 +160,7 @@ async function main() {
       department: 'Arequipa',
       province: 'Arequipa',
       district: 'José Luis Bustamante y Rivero',
-      address: 'Av. Andrés Avelino Cáceres 405',
-      reference: 'Frente al Terminal Terrestre',
+      address: 'Av. Andrés Avelino Cáceres 405 (Frente al Terminal Terrestre)',
       phone: '054 234567',
       schedule: 'L-S 08:00 - 18:00',
       active: true,
@@ -183,8 +171,7 @@ async function main() {
       department: 'La Libertad',
       province: 'Trujillo',
       district: 'Trujillo',
-      address: 'Av. Mansiche 1020',
-      reference: 'Cerca al Mall Aventura',
+      address: 'Av. Mansiche 1020 (Cerca al Mall Aventura)',
       phone: '044 298765',
       schedule: 'L-S 08:00 - 18:00',
       active: true,
@@ -223,59 +210,53 @@ async function main() {
   const categoriesData = [
     {
       name: 'Laptops y Portátiles',
-      slug: 'laptops-y-portatiles',
       description: 'Laptops gamers, ejecutivas y ultraportátiles de alta gama.',
-      featured: true,
       subcategories: [
-        { name: 'Laptops Gamer', slug: 'laptops-gamer', description: 'Portátiles con GPU dedicada' },
-        { name: 'Laptops Ultrabook', slug: 'laptops-ultrabook', description: 'Portátiles delgadas y ligeras' },
+        { name: 'Laptops Gamer', description: 'Portátiles con GPU dedicada' },
+        { name: 'Laptops Ultrabook', description: 'Portátiles delgadas y ligeras' },
       ],
     },
     {
       name: 'Componentes de PC',
-      slug: 'componentes-pc',
       description: 'Procesadores, tarjetas de video, memorias RAM y discos SSD.',
-      featured: true,
       subcategories: [
-        { name: 'Memorias RAM', slug: 'memorias-ram', description: 'DDR4 y DDR5 para gaming y workstation' },
-        { name: 'Almacenamiento SSD', slug: 'almacenamiento-ssd', description: 'NVMe M.2 y SATA III de alta velocidad' },
+        { name: 'Memorias RAM', description: 'DDR4 y DDR5 para gaming y workstation' },
+        { name: 'Almacenamiento SSD', description: 'NVMe M.2 y SATA III de alta velocidad' },
       ],
     },
     {
       name: 'Periféricos y Accesorios',
-      slug: 'perifericos-accesorios',
       description: 'Teclados mecánicos, ratones gamer y auriculares.',
-      featured: false,
       subcategories: [
-        { name: 'Teclados Mecánicos', slug: 'teclados-mecanicos', description: 'Teclados con switches mecánicos' },
-        { name: 'Mouse Gamer', slug: 'mouse-gamer', description: 'Sensores ópticos de alta precisión' },
+        { name: 'Teclados Mecánicos', description: 'Teclados con switches mecánicos' },
+        { name: 'Mouse Gamer', description: 'Sensores ópticos de alta precisión' },
       ],
     },
   ];
 
   for (const c of categoriesData) {
     const cat = await prisma.category.upsert({
-      where: { slug: c.slug },
-      update: { name: c.name, description: c.description, featured: c.featured },
-      create: { name: c.name, slug: c.slug, description: c.description, featured: c.featured, active: true },
+      where: { name: c.name },
+      update: { description: c.description },
+      create: { name: c.name, description: c.description, active: true },
     });
 
     for (const sc of c.subcategories) {
       await prisma.subcategory.upsert({
-        where: { slug: sc.slug },
-        update: { name: sc.name, description: sc.description, categoryId: cat.id },
-        create: { name: sc.name, slug: sc.slug, description: sc.description, categoryId: cat.id, active: true },
+        where: { categoryId_name: { categoryId: cat.id, name: sc.name } },
+        update: { description: sc.description },
+        create: { name: sc.name, description: sc.description, categoryId: cat.id, active: true },
       });
     }
   }
   console.log('✔ Categories and Subcategories seeded.');
 
   // 9. Productos de catálogo de ejemplo
-  const subcatLaptops = await prisma.subcategory.findUniqueOrThrow({ where: { slug: 'laptops-gamer' } });
+  const subcatLaptops = await prisma.subcategory.findFirstOrThrow({ where: { name: 'Laptops Gamer' } });
   const brandAsus = await prisma.brand.findUniqueOrThrow({ where: { name: 'ASUS' } });
   const brandLenovo = await prisma.brand.findUniqueOrThrow({ where: { name: 'Lenovo' } });
   const brandLogitech = await prisma.brand.findUniqueOrThrow({ where: { name: 'Logitech' } });
-  const subcatMouse = await prisma.subcategory.findUniqueOrThrow({ where: { slug: 'mouse-gamer' } });
+  const subcatMouse = await prisma.subcategory.findFirstOrThrow({ where: { name: 'Mouse Gamer' } });
 
   const productsData = [
     {
@@ -283,7 +264,6 @@ async function main() {
       brandId: brandAsus.id,
       sku: 'LAP-ASUS-ROG-001',
       name: 'Laptop ASUS ROG Strix G16 16" FHD 165Hz Intel Core i7-13650HX 16GB 512GB SSD RTX 4060',
-      slug: 'laptop-asus-rog-strix-g16-rtx4060',
       description: 'Potente laptop para gaming competitivo y creación de contenido.',
       purchasePrice: 4200.0,
       salePrice: 5299.0,
@@ -299,7 +279,6 @@ async function main() {
       brandId: brandLenovo.id,
       sku: 'LAP-LEN-LEG-002',
       name: 'Laptop Lenovo Legion Pro 5 16" WQXGA 240Hz AMD Ryzen 7 7745HX 32GB 1TB SSD RTX 4070',
-      slug: 'laptop-lenovo-legion-pro-5-rtx4070',
       description: 'Chasis de aluminio, pantalla IPS de nivel profesional y enfriamiento Legion Coldfront 5.0.',
       purchasePrice: 5800.0,
       salePrice: 6999.0,
@@ -315,7 +294,6 @@ async function main() {
       brandId: brandLogitech.id,
       sku: 'PER-LOG-GPRO-003',
       name: 'Mouse Inalámbrico Logitech G Pro X Superlight 2 Lightspeed Negro',
-      slug: 'mouse-logitech-g-pro-x-superlight-2',
       description: 'Sensor HERO 2 con 32.000 DPI, menos de 60 gramos de peso y switches óptico-mecánicos Lightforce.',
       purchasePrice: 380.0,
       salePrice: 549.9,
@@ -334,7 +312,6 @@ async function main() {
       where: { sku: p.sku },
       update: {
         name: p.name,
-        slug: p.slug,
         salePrice: p.salePrice,
         purchasePrice: p.purchasePrice,
         discount: p.discount,
@@ -382,18 +359,20 @@ async function main() {
   console.log('✔ Initial discount coupons seeded.');
 
   // 11. Reseñas de ejemplo
-  const sampleCustomer = await prisma.customer.upsert({
-    where: { email: 'cliente.demo@datacomp.pe' },
-    update: {},
-    create: {
-      name: 'Cliente Demo Datacomp',
-      email: 'cliente.demo@datacomp.pe',
-      phone: '987654321',
-      documentType: 'DNI',
-      documentNumber: '72345678',
-      active: true,
-    },
-  });
+  const sampleCustomer =
+    (await prisma.customer.findFirst({
+      where: { email: { equals: 'cliente.demo@datacomp.pe', mode: 'insensitive' } },
+    })) ??
+    (await prisma.customer.create({
+      data: {
+        name: 'Cliente Demo Datacomp',
+        email: 'cliente.demo@datacomp.pe',
+        phone: '987654321',
+        documentType: 'DNI',
+        documentNumber: '72345678',
+        active: true,
+      },
+    }));
 
   const firstProduct = await prisma.product.findFirst({ orderBy: { id: 'asc' } });
   if (firstProduct) {

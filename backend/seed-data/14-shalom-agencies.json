@@ -2,8 +2,7 @@
   "_meta": {
     "entity": "shalom_agencias",
     "endpoint": "POST /api/v1/admin/destinations/shalom-agencies",
-    "auth": "ADMIN",
-    "source": "backend/agencias_shalom_peru.md"
+    "auth": "ADMIN"
   },
   "data": [
     {
@@ -14,7 +13,8 @@
       "district": "Chachapoyas",
       "address": "Jr. Dos de Mayo cdra. 15 s/n",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AMA-002",
@@ -24,7 +24,8 @@
       "district": "Chachapoyas",
       "address": "Jr. Grau 270",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AMA-003",
@@ -34,7 +35,8 @@
       "district": "Bagua",
       "address": "Jr. Amazonas C-9 Mz. 126 Lt. 25",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AMA-004",
@@ -44,7 +46,8 @@
       "district": "Jazán",
       "address": "Av. Sacsahuaman 513",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AMA-005",
@@ -54,7 +57,8 @@
       "district": "Luya",
       "address": "Jr. Ramón Castilla 1247",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AMA-006",
@@ -64,7 +68,8 @@
       "district": "Bagua Grande",
       "address": "Av. Chachapoyas 1094, sector Gonchillo",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-APU-007",
@@ -74,7 +79,8 @@
       "district": "Abancay",
       "address": "Av. Panamericana s/n",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-APU-008",
@@ -84,7 +90,8 @@
       "district": "Curahuasi",
       "address": "Av. Panamericana s/n",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–19:00; dom cerrado"
+      "schedule": "Lun–sáb 08:00–19:00; dom cerrado",
+      "active": true
     },
     {
       "externalCode": "SHL-APU-009",
@@ -94,7 +101,8 @@
       "district": "Andahuaylas",
       "address": "Av. Malinas 1355, Pochccota",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-APU-010",
@@ -104,7 +112,8 @@
       "district": "Challhuahuacho",
       "address": "Barrio Wichaypampa Lt. 13, 15 y 16",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–19:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–19:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AYA-011",
@@ -114,7 +123,8 @@
       "district": "Ayacucho",
       "address": "AA.HH. Complejo Artesanal T1 Lt. 1",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AYA-012",
@@ -124,7 +134,8 @@
       "district": "Carmen Alto",
       "address": "AA.HH. Carmen Alto Mz. B1 Lt. 9 Zona II Acuchimay",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AYA-013",
@@ -134,7 +145,8 @@
       "district": "Jesús Nazareno",
       "address": "Jr. José María Eguren 451",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AYA-014",
@@ -144,7 +156,8 @@
       "district": "San Juan Bautista",
       "address": "Av. Venezuela 431, Urb. Aprovisa",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-AYA-015",
@@ -154,7 +167,8 @@
       "district": "Huanta",
       "address": "Jr. Gervasio Santillana 976",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-HUA-016",
@@ -164,7 +178,8 @@
       "district": "Huancavelica",
       "address": "Av. Universitaria 1003",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-HUA-017",
@@ -174,7 +189,8 @@
       "district": "Huancavelica",
       "address": "Av. Andrés A. Cáceres 198",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-018",
@@ -184,7 +200,8 @@
       "district": "Ica",
       "address": "Mz. B, sublote 02 del Fundo La Palma",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-019",
@@ -194,7 +211,8 @@
       "district": "Ica",
       "address": "Psje. Grau 101 San Joaquín",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-020",
@@ -204,7 +222,8 @@
       "district": "Santiago",
       "address": "CP Santiago Mz. E Lt. 01 Sector II",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-021",
@@ -214,7 +233,8 @@
       "district": "Subtanjalla",
       "address": "Sector Macacona, parcela 214 lote 2",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-022",
@@ -224,7 +244,8 @@
       "district": "Ica",
       "address": "Av. Manuel Santana Chiri 359 A1",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-023",
@@ -234,7 +255,8 @@
       "district": "La Tinguiña",
       "address": "Calle Francisco Sales Sotelo 298 sublote 3",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-024",
@@ -244,7 +266,8 @@
       "district": "Parcona",
       "address": "CP Parcona Cercado primera etapa Mz. B Lt. 16",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-025",
@@ -254,7 +277,8 @@
       "district": "Salas",
       "address": "Sublote 01 Panamericana Sur km 293.350",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-026",
@@ -264,7 +288,8 @@
       "district": "Chincha Alta",
       "address": "Calle Los Ángeles 217 01-A",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-027",
@@ -274,7 +299,8 @@
       "district": "Pueblo Nuevo",
       "address": "AA.HH. Los Álamos, calle Los Laureles Mz. 17 Lt. 11-A",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-028",
@@ -284,7 +310,8 @@
       "district": "Chincha Alta",
       "address": "Prolongación Luis Massaro 247",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-029",
@@ -294,7 +321,8 @@
       "district": "Sunampe",
       "address": "Panamericana Sur 198-B",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-030",
@@ -304,7 +332,8 @@
       "district": "Nazca",
       "address": "Esquina Av. Circunvalación con calle Las Mercedes s/n",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-031",
@@ -314,7 +343,8 @@
       "district": "El Ingenio",
       "address": "Av. Principal Tulin 204",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-032",
@@ -324,7 +354,8 @@
       "district": "Marcona",
       "address": "AH San Martín de Porres E-28",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-033",
@@ -334,7 +365,8 @@
       "district": "Vista Alegre",
       "address": "Panamericana Sur 906",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-034",
@@ -344,7 +376,8 @@
       "district": "Pisco",
       "address": "Av. Abraham Valdelomar 965",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-035",
@@ -354,7 +387,8 @@
       "district": "Pisco",
       "address": "CP Villa Los Ángeles Mz. A Lt. 13 B",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-ICA-036",
@@ -364,7 +398,8 @@
       "district": "San Clemente",
       "address": "Av. Los Libertadores Grupo 1 Mz. 91 Lt. 7A",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–19:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–19:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-PAS-037",
@@ -374,7 +409,8 @@
       "district": "Oxapampa",
       "address": "Mz. 239 sublote H-1",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-PAS-038",
@@ -384,7 +420,8 @@
       "district": "Villa Rica",
       "address": "Av. Leopoldo Krausse 442",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-PAS-039",
@@ -394,7 +431,8 @@
       "district": "Chaupimarca",
       "address": "Jr. Huaricapcha s/n AH Túpac Amaru",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-PAS-040",
@@ -404,7 +442,8 @@
       "district": "Huayllay",
       "address": "Calle Lima s/n barrio Arenales",
       "phone": "01 500-7878",
-      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00"
+      "schedule": "Lun–sáb 08:00–20:00; dom 10:00–14:00",
+      "active": true
     },
     {
       "externalCode": "SHL-LIM-041",
@@ -414,7 +453,8 @@
       "district": "La Victoria",
       "address": "Av. México 1187",
       "phone": "01 500-7878",
-      "schedule": "Lunes a sábado 08:00–21:00; domingo sin confirmar"
+      "schedule": "Lunes a sábado 08:00–21:00; domingo sin confirmar",
+      "active": true
     },
     {
       "externalCode": "SHL-LIM-042",
@@ -424,7 +464,8 @@
       "district": "Los Olivos",
       "address": "Av. Las Palmeras 5236",
       "phone": "01 500-7878",
-      "schedule": "Lunes a sábado 08:00–20:00; domingo 08:00–17:00"
+      "schedule": "Lunes a sábado 08:00–20:00; domingo 08:00–17:00",
+      "active": true
     },
     {
       "externalCode": "SHL-LIM-043",
@@ -434,7 +475,8 @@
       "district": "San Juan de Lurigancho",
       "address": "Av. Próceres de la Independencia 1295–1299",
       "phone": "01 500-7878",
-      "schedule": "Lunes a sábado 08:00–19:00; domingo sin confirmar"
+      "schedule": "Lunes a sábado 08:00–19:00; domingo sin confirmar",
+      "active": true
     },
     {
       "externalCode": "SHL-LIM-044",
@@ -444,7 +486,8 @@
       "district": "Huacho",
       "address": "Av. Salaverry 764",
       "phone": "01 500-7878",
-      "schedule": "Lunes a sábado 08:00–20:00; domingo 08:00–17:00"
+      "schedule": "Lunes a sábado 08:00–20:00; domingo 08:00–17:00",
+      "active": true
     }
   ]
 }

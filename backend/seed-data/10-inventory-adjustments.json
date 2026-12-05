@@ -7,6 +7,2251 @@
   "data": [
     {
       "sku": "LPG-ASU-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-ASU-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-ASU-004",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-ASU-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-ASU-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-ASU-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-LEN-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-LEN-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-LEN-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-LEN-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-LEN-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-LEN-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-MSI-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-MSI-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-MSI-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-MSI-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-HP-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-HP-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-MSI-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-MSI-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-HP-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-HP-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-RAZ-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-HP-021",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-RAZ-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-RAZ-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-RAZ-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-RAZ-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-HP-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LEN-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LEN-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LEN-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-HP-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LEN-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LEN-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LEN-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-HP-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-HP-008",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-HP-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-ASU-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-ASU-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-HP-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-HP-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-ASU-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-ASU-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-ASU-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-ASU-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-SAM-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-SAM-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-SAM-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LG-025",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-SAM-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-SAM-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-SAM-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LG-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LG-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LG-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LG-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPO-LG-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-ASU-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-MSI-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-ASU-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-ASU-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-ASU-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-ASU-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-MSI-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-MSI-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-MSI-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-ASU-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-MSI-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-COR-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-COR-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-MSI-012",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-COR-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-COR-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-LEN-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-LEN-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-COR-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-COR-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-LEN-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-LEN-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-LEN-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-LEN-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-HP-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-HP-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-HP-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-HP-029",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-HP-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCG-HP-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-LEN-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-LEN-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-LEN-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-LEN-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-LEN-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-HP-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-LEN-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-HP-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-HP-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-HP-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-HP-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-HP-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-ASU-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-ASU-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-ASU-016",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-ASU-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-ASU-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-MSI-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-MSI-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-ASU-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-MSI-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-MSI-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-MSI-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-INT-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-MSI-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-INT-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-INT-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-INT-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-INT-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "PCO-INT-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-LOG-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-LOG-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-LOG-003",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-LOG-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-LOG-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-LOG-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-RAZ-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-RAZ-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-RAZ-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-RAZ-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-RAZ-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-STE-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-STE-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-COR-020",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-STE-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-STE-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-STE-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-COR-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-STE-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-RAZ-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-COR-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-COR-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-COR-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-COR-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-ASU-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-ASU-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-ASU-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-ASU-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-ASU-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MOU-ASU-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-STE-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-STE-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-LOG-007",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-LOG-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-STE-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-STE-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-STE-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-STE-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-LOG-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-LOG-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-LOG-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-LOG-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-RAZ-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-RAZ-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-RAZ-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-RAZ-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-RAZ-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-RAZ-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-COR-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-COR-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-COR-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-COR-024",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-COR-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-ASU-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-ASU-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-ASU-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-COR-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-ASU-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-ASU-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "AUD-ASU-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-RAZ-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-RAZ-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-RAZ-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-RAZ-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-RAZ-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-RAZ-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-LOG-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-LOG-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-LOG-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-LOG-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-COR-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-COR-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-COR-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-LOG-011",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-LOG-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-COR-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-COR-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-COR-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-STE-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-STE-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-STE-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-ASU-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-STE-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-STE-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-STE-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-ASU-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-ASU-028",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-ASU-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-ASU-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "TEC-ASU-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-SAM-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-SAM-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-SAM-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-SAM-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-LG-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-LG-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-LG-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-LG-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-SAM-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-SAM-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-ASU-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-ASU-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-LG-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-ASU-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-ASU-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-ASU-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-MSI-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-MSI-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-LG-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-ASU-015",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-MSI-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-MSI-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-MSI-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-MSI-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-HP-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-HP-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-HP-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-HP-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-HP-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "MON-HP-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LEN-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LEN-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-HP-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-HP-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LEN-002",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LEN-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-HP-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LEN-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LEN-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-HP-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-HP-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-ASU-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-ASU-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-ASU-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-HP-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-ASU-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-ASU-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-ASU-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-RAZ-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-RAZ-019",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-RAZ-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-RAZ-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-RAZ-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-RAZ-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LOG-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LOG-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LOG-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LOG-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LOG-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "FUN-LOG-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-COR-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-COR-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-COR-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-COR-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-ASU-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-COR-006",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-ASU-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-ASU-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-ASU-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-COR-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-SAM-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-ASU-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-ASU-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-SAM-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-SAM-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-SAM-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-SAM-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-SAM-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LG-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LG-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LG-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LG-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LG-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LG-023",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LOG-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LOG-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LOG-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LOG-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LOG-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CAB-LOG-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-KIN-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-KIN-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-KIN-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-KIN-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-KIN-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-COR-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-COR-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-COR-010",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-KIN-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-COR-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-COR-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-SAM-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-SAM-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-SAM-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-SAM-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-SAM-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-ASU-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-SAM-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-ASU-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-COR-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-ASU-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-ASU-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-ASU-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-MSI-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-MSI-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-MSI-027",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-MSI-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-MSI-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-ASU-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "RAM-MSI-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-SAM-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-SAM-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-SAM-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-SAM-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-SAM-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-SAM-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-KIN-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-KIN-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-KIN-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-KIN-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-KIN-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-KIN-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-COR-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-COR-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-MSI-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-COR-014",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-COR-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-COR-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-COR-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-MSI-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-MSI-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-ASU-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-MSI-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-ASU-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-ASU-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-ASU-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-ASU-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-ASU-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-MSI-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "SSD-MSI-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-NVI-001",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-NVI-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-NVI-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-NVI-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-ASU-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-ASU-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-ASU-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-ASU-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-NVI-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-NVI-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-MSI-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-ASU-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-MSI-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-MSI-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-MSI-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-MSI-018",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-AMD-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-AMD-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-ASU-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-MSI-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-AMD-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-AMD-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-COR-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-AMD-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-AMD-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-COR-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-COR-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-COR-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-COR-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "GPU-COR-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-009",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-005",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-AMD-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-022",
+      "quantityDelta": 2,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-026",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "CPU-INT-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-ASU-001",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-ASU-004",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-ASU-002",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-ASU-003",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-ASU-005",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-ASU-006",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-MSI-007",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-MSI-008",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-MSI-010",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-MSI-009",
+      "quantityDelta": 4,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-MSI-011",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-LEN-013",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-LEN-014",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-LEN-018",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-MSI-012",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-LEN-017",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-HP-019",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-LEN-015",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-LEN-016",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-HP-020",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-HP-022",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-HP-021",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-SAM-025",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-HP-023",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-HP-024",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-SAM-026",
+      "quantityDelta": 3,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-SAM-028",
+      "quantityDelta": 8,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-SAM-027",
+      "quantityDelta": 29,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-SAM-029",
+      "quantityDelta": 15,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "ROU-SAM-030",
+      "quantityDelta": 22,
+      "reason": "Stock inicial de catálogo"
+    },
+    {
+      "sku": "LPG-ASU-001",
       "quantityDelta": -1,
       "reason": "Regularización por auditoría física de almacén"
     },

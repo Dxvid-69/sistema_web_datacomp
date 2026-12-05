@@ -91,8 +91,8 @@ export const OrderDetailModal: React.FC = () => {
       case 'PROCESANDO':
         return {
           label: 'En preparación',
-          bgColor: 'bg-purple-50 text-purple-700 border-purple-200',
-          dotColor: 'bg-purple-500 animate-pulse'
+          bgColor: 'bg-red-50 text-[#FF3B1E] border-red-200',
+          dotColor: 'bg-[#FF3B1E] animate-pulse'
         };
       case 'CONFIRMADO':
         return {

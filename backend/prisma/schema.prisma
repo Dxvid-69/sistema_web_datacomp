@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Audit {
@@ -20,6 +21,7 @@ model Audit {
   user User? @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@index([entity, entityId, createdAt(sort: Desc)], map: "idx_auditorias_entidad")
+  @@index([createdAt(sort: Desc)], map: "idx_auditorias_created")
   @@map("auditorias")
 }
 
@@ -101,6 +103,7 @@ model Customer {
   notifications  Notification[]
   orders         Order[]
   reviews        ProductReview[]
+  rmaRequests    RmaRequest[]
 
   @@map("clientes")
 }
@@ -331,6 +334,7 @@ model InventoryMovement {
 
   @@index([purchaseId], map: "idx_movimientos_compra")
   @@index([productId, createdAt(sort: Desc)], map: "idx_movimientos_producto_fecha")
+  @@index([createdAt(sort: Desc)], map: "idx_movimientos_created")
   @@map("movimientos_inventario")
 }
 
@@ -505,6 +509,7 @@ model Order {
   @@index([customerId, createdAt(sort: Desc)], map: "idx_pedidos_cliente_fecha")
   @@index([couponId], map: "idx_pedidos_cupon")
   @@index([status, createdAt(sort: Desc)], map: "idx_pedidos_estado_fecha")
+  @@index([createdAt(sort: Desc)], map: "idx_pedidos_created")
   @@map("pedidos")
 }
 
@@ -570,6 +575,7 @@ model ProductReview {
   orderDetail OrderDetail? @relation(fields: [orderDetailId], references: [id], onUpdate: NoAction)
   product     Product      @relation(fields: [productId], references: [id], onUpdate: NoAction)
 
+  @@index([productId, status], map: "idx_resenas_prod_estado")
   @@map("producto_resenas")
 }
 
@@ -600,11 +606,13 @@ model Product {
   images          ProductImage[]
   promotions      ProductPromotion[]
   reviews         ProductReview[]
+  stockAlerts     StockAlert[]
   brand           Brand?                 @relation(fields: [brandId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   subcategory     Subcategory            @relation(fields: [subcategoryId], references: [id], onUpdate: NoAction)
 
   @@index([brandId], map: "idx_productos_marca")
   @@index([subcategoryId, status], map: "idx_productos_subcategoria_estado")
+  @@index([status, createdAt(sort: Desc), id(sort: Desc)], map: "idx_productos_estado_created")
   @@map("productos")
 }
 
@@ -774,6 +782,7 @@ model Claim {
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
 
+  @@index([createdAt(sort: Desc)], map: "idx_reclamos_created")
   @@map("reclamos")
 }
 
@@ -793,6 +802,9 @@ model RmaRequest {
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
 
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([createdAt(sort: Desc)], map: "idx_garantias_created")
   @@map("garantias_rma")
 }
 
@@ -803,6 +815,8 @@ model StockAlert {
   notified   Boolean   @default(false) @map("notificado")
   notifiedAt DateTime? @map("notificado_en") @db.Timestamptz(6)
   createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([productId, email])
   @@map("alertas_stock")

@@ -6,444 +6,209 @@
   },
   "data": [
     {
-      "customerEmail": "andrea.castillo@example.com",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 0,
-      "couponCode": "BIENVENIDO10",
+      "orderNumber": "PED-001056",
+      "customerEmail": "marioalmeida1467@gmail.com",
+      "deliveryMethod": "ENVIO",
+      "pickupLocationName": null,
+      "shalomExternalCode": "SHL-ICA-029",
+      "couponCode": "NAVIDAD18",
+      "status": "COMPLETADO",
       "items": [
         {
-          "sku": "LPG-ASU-002",
-          "quantity": 1
+          "sku": "ROU-SAM-027",
+          "quantity": 1,
+          "unitPrice": 1099
         },
         {
-          "sku": "LPG-ASU-005",
-          "quantity": 1
+          "sku": "ROU-SAM-029",
+          "quantity": 1,
+          "unitPrice": 1219
+        },
+        {
+          "sku": "ROU-SAM-028",
+          "quantity": 1,
+          "unitPrice": 364
         }
       ],
       "billing": {
         "receiptType": "BOLETA",
         "documentType": "DNI",
-        "documentNumber": "74829103",
-        "legalName": "Andrea Castillo Vargas",
-        "phone": "984120301",
-        "email": "andrea.castillo@example.com"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "DELIVERED"
-    },
-    {
-      "customerEmail": "luis.rojas@example.com",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 1,
-      "shalomExternalCode": "SHL-AMA-002",
-      "items": [
-        {
-          "sku": "LPG-MSI-013",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "BOLETA",
-        "documentType": "DNI",
-        "documentNumber": "71543289",
-        "legalName": "Luis Fernando Rojas Mejía",
-        "phone": "991234567",
-        "email": "luis.rojas@example.com"
+        "documentNumber": "12345678",
+        "legalName": "Mario Almeida",
+        "phone": "999999999",
+        "email": "marioalmeida1467@gmail.com"
       },
       "consignee": {
-        "fullName": "Luis Fernando Rojas Mejía",
+        "fullName": "Mario Almeida",
         "documentType": "DNI",
-        "documentNumber": "71543289",
-        "phone": "991234567"
+        "documentNumber": "12345678",
+        "phone": "999999999"
       },
       "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "DELIVERED",
-      "shalomOrderNumber": "SHL-ORD-2026-1001",
-      "shalomCode": "COD-4501"
-    },
-    {
-      "customerEmail": "compras@techlima.pe",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 2,
-      "items": [
-        {
-          "sku": "LPG-HP-024",
-          "quantity": 1
-        },
-        {
-          "sku": "LPG-RAZ-027",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20604589123",
-        "legalName": "Inversiones TechLima S.A.C.",
-        "phone": "945678123",
-        "email": "compras@techlima.pe",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "DELIVERED"
-    },
-    {
-      "customerEmail": "gabriela.salazar@example.com",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 3,
-      "shalomExternalCode": "SHL-AMA-004",
-      "couponCode": "BIENVENIDO10",
-      "items": [
-        {
-          "sku": "LPO-LEN-005",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "BOLETA",
-        "documentType": "DNI",
-        "documentNumber": "76321984",
-        "legalName": "Gabriela Salazar Núñez",
-        "phone": "962345789",
-        "email": "gabriela.salazar@example.com"
-      },
-      "consignee": {
-        "fullName": "Gabriela Salazar Núñez",
-        "documentType": "DNI",
-        "documentNumber": "76321984",
-        "phone": "962345789"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "HANDOVER_SHALOM",
-      "shalomOrderNumber": "SHL-ORD-2026-1003",
-      "shalomCode": "COD-4503"
-    },
-    {
-      "customerEmail": "gerencia@pixelpro.pe",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 4,
-      "items": [
-        {
-          "sku": "LPO-ASU-016",
-          "quantity": 1
-        },
-        {
-          "sku": "LPO-SAM-019",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20609876541",
-        "legalName": "Estudio Creativo PixelPro E.I.R.L.",
-        "phone": "951827364",
-        "email": "gerencia@pixelpro.pe",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "HANDOVER_SHALOM"
-    },
-    {
-      "customerEmail": "andrea.castillo@example.com",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 0,
-      "shalomExternalCode": "SHL-AMA-006",
-      "couponCode": "TECH2026",
-      "items": [
-        {
-          "sku": "LPO-LG-027",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "BOLETA",
-        "documentType": "DNI",
-        "documentNumber": "74829103",
-        "legalName": "Andrea Castillo Vargas",
-        "phone": "984120301",
-        "email": "andrea.castillo@example.com"
-      },
-      "consignee": {
-        "fullName": "Andrea Castillo Vargas",
-        "documentType": "DNI",
-        "documentNumber": "74829103",
-        "phone": "984120301"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "READY",
-      "shalomOrderNumber": "SHL-ORD-2026-1005",
-      "shalomCode": "COD-4505"
-    },
-    {
-      "customerEmail": "luis.rojas@example.com",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 1,
-      "couponCode": "BIENVENIDO10",
-      "items": [
-        {
-          "sku": "PCG-MSI-008",
-          "quantity": 1
-        },
-        {
-          "sku": "PCG-MSI-011",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20604589123",
-        "legalName": "SOLUCIONES TECNOLOGICAS PERU S.A.C.",
-        "phone": "991234567",
-        "email": "luis.rojas@example.com",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "READY"
-    },
-    {
-      "customerEmail": "compras@techlima.pe",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 2,
-      "shalomExternalCode": "SHL-APU-008",
-      "items": [
-        {
-          "sku": "PCG-LEN-019",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20604589123",
-        "legalName": "Inversiones TechLima S.A.C.",
-        "phone": "945678123",
-        "email": "compras@techlima.pe",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "consignee": {
-        "fullName": "Inversiones TechLima S.A.C.",
-        "documentType": "DNI",
-        "documentNumber": "74829103",
-        "phone": "945678123"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "PREPARE",
-      "shalomOrderNumber": "SHL-ORD-2026-1007",
-      "shalomCode": "COD-4507"
-    },
-    {
-      "customerEmail": "gabriela.salazar@example.com",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 3,
-      "items": [
-        {
-          "sku": "PCG-HP-030",
-          "quantity": 1
-        },
-        {
-          "sku": "PCO-LEN-003",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "BOLETA",
-        "documentType": "DNI",
-        "documentNumber": "76321984",
-        "legalName": "Gabriela Salazar Núñez",
-        "phone": "962345789",
-        "email": "gabriela.salazar@example.com"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "PREPARE"
-    },
-    {
-      "customerEmail": "gerencia@pixelpro.pe",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 4,
-      "shalomExternalCode": "SHL-APU-010",
-      "couponCode": "BIENVENIDO10",
-      "items": [
-        {
-          "sku": "PCO-HP-011",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20609876541",
-        "legalName": "Estudio Creativo PixelPro E.I.R.L.",
-        "phone": "951827364",
-        "email": "gerencia@pixelpro.pe",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "consignee": {
-        "fullName": "Estudio Creativo PixelPro E.I.R.L.",
-        "documentType": "DNI",
-        "documentNumber": "74829103",
-        "phone": "951827364"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "DELIVERED",
-      "shalomOrderNumber": "SHL-ORD-2026-1009",
-      "shalomCode": "COD-4509"
-    },
-    {
-      "customerEmail": "andrea.castillo@example.com",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 0,
-      "couponCode": "TECH2026",
-      "items": [
-        {
-          "sku": "PCO-MSI-022",
-          "quantity": 1
-        },
-        {
-          "sku": "PCO-INT-025",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20604589123",
-        "legalName": "SOLUCIONES TECNOLOGICAS PERU S.A.C.",
-        "phone": "984120301",
-        "email": "andrea.castillo@example.com",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "HANDOVER_SHALOM"
-    },
-    {
-      "customerEmail": "luis.rojas@example.com",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 1,
-      "shalomExternalCode": "SHL-AYA-012",
-      "items": [
-        {
-          "sku": "MOU-LOG-003",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "BOLETA",
-        "documentType": "DNI",
-        "documentNumber": "71543289",
-        "legalName": "Luis Fernando Rojas Mejía",
-        "phone": "991234567",
-        "email": "luis.rojas@example.com"
-      },
-      "consignee": {
-        "fullName": "Luis Fernando Rojas Mejía",
-        "documentType": "DNI",
-        "documentNumber": "71543289",
-        "phone": "991234567"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "READY",
-      "shalomOrderNumber": "SHL-ORD-2026-1011",
-      "shalomCode": "COD-4511"
-    },
-    {
-      "customerEmail": "compras@techlima.pe",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 2,
-      "couponCode": "BIENVENIDO10",
-      "items": [
-        {
-          "sku": "MOU-STE-014",
-          "quantity": 1
-        },
-        {
-          "sku": "MOU-STE-017",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20604589123",
-        "legalName": "Inversiones TechLima S.A.C.",
-        "phone": "945678123",
-        "email": "compras@techlima.pe",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "PREPARE"
-    },
-    {
-      "customerEmail": "gabriela.salazar@example.com",
-      "deliveryMethod": "ENVIO",
-      "pickupLocationIndex": 3,
-      "shalomExternalCode": "SHL-AYA-014",
-      "items": [
-        {
-          "sku": "MOU-ASU-025",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "BOLETA",
-        "documentType": "DNI",
-        "documentNumber": "76321984",
-        "legalName": "Gabriela Salazar Núñez",
-        "phone": "962345789",
-        "email": "gabriela.salazar@example.com"
-      },
-      "consignee": {
-        "fullName": "Gabriela Salazar Núñez",
-        "documentType": "DNI",
-        "documentNumber": "76321984",
-        "phone": "962345789"
-      },
-      "simulatePayment": true,
-      "issueReceipt": true,
-      "shippingStage": "PAID_ONLY",
-      "shalomOrderNumber": "SHL-ORD-2026-1013",
-      "shalomCode": "COD-4513"
-    },
-    {
-      "customerEmail": "gerencia@pixelpro.pe",
-      "deliveryMethod": "RETIRO",
-      "pickupLocationIndex": 4,
-      "items": [
-        {
-          "sku": "AUD-STE-006",
-          "quantity": 1
-        },
-        {
-          "sku": "AUD-LOG-009",
-          "quantity": 1
-        }
-      ],
-      "billing": {
-        "receiptType": "FACTURA",
-        "documentType": "RUC",
-        "documentNumber": "20609876541",
-        "legalName": "Estudio Creativo PixelPro E.I.R.L.",
-        "phone": "951827364",
-        "email": "gerencia@pixelpro.pe",
-        "taxAddress": "Av. Javier Prado Este 2890, San Borja, Lima"
-      },
-      "simulatePayment": false,
       "issueReceipt": false,
-      "shippingStage": "PENDING_ONLY"
+      "shippingStage": "ENTREGADO_CLIENTE",
+      "shalomOrderNumber": "SH-24",
+      "shalomCode": "COD-24"
+    },
+    {
+      "orderNumber": "PED-001057",
+      "customerEmail": "marioalmeida1467@gmail.com",
+      "deliveryMethod": "ENVIO",
+      "pickupLocationName": null,
+      "shalomExternalCode": "SHL-LIM-041",
+      "couponCode": null,
+      "status": "CONFIRMADO",
+      "items": [
+        {
+          "sku": "ROU-SAM-027",
+          "quantity": 1,
+          "unitPrice": 1099
+        },
+        {
+          "sku": "MON-HP-028",
+          "quantity": 1,
+          "unitPrice": 734
+        },
+        {
+          "sku": "MON-HP-029",
+          "quantity": 1,
+          "unitPrice": 3069
+        },
+        {
+          "sku": "MON-HP-030",
+          "quantity": 1,
+          "unitPrice": 1829
+        }
+      ],
+      "billing": {
+        "receiptType": "BOLETA",
+        "documentType": "DNI",
+        "documentNumber": "12345678",
+        "legalName": "Mario Almeida",
+        "phone": "999999999",
+        "email": "marioalmeida1467@gmail.com"
+      },
+      "consignee": {
+        "fullName": "Mario Almeida",
+        "documentType": "DNI",
+        "documentNumber": "12345678",
+        "phone": "999999999"
+      },
+      "simulatePayment": true,
+      "issueReceipt": false,
+      "shippingStage": "PENDIENTE",
+      "shalomOrderNumber": null,
+      "shalomCode": null
+    },
+    {
+      "orderNumber": "PED-001058",
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "deliveryMethod": "RETIRO",
+      "pickupLocationName": "Datacomp Chincha Alta",
+      "shalomExternalCode": null,
+      "couponCode": null,
+      "status": "CONFIRMADO",
+      "items": [
+        {
+          "sku": "ROU-SAM-029",
+          "quantity": 1,
+          "unitPrice": 1219
+        },
+        {
+          "sku": "ROU-SAM-027",
+          "quantity": 1,
+          "unitPrice": 1099
+        },
+        {
+          "sku": "ROU-SAM-028",
+          "quantity": 1,
+          "unitPrice": 364
+        }
+      ],
+      "billing": {
+        "receiptType": "BOLETA",
+        "documentType": "DNI",
+        "documentNumber": "87654321",
+        "legalName": "Juan Hurtado",
+        "phone": "999999996",
+        "email": "juandavidhurtado48@gmail.com"
+      },
+      "consignee": null,
+      "simulatePayment": true,
+      "issueReceipt": true,
+      "shippingStage": "PENDIENTE",
+      "shalomOrderNumber": null,
+      "shalomCode": null
+    },
+    {
+      "orderNumber": "PED-001059",
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "deliveryMethod": "RETIRO",
+      "pickupLocationName": "Datacomp Chincha Alta",
+      "shalomExternalCode": null,
+      "couponCode": null,
+      "status": "CONFIRMADO",
+      "items": [
+        {
+          "sku": "ROU-SAM-027",
+          "quantity": 1,
+          "unitPrice": 1099
+        },
+        {
+          "sku": "ROU-SAM-030",
+          "quantity": 1,
+          "unitPrice": 1029
+        }
+      ],
+      "billing": {
+        "receiptType": "BOLETA",
+        "documentType": "DNI",
+        "documentNumber": "87654321",
+        "legalName": "Juan Hurtado",
+        "phone": "999999997",
+        "email": "juandavidhurtado48@gmail.com"
+      },
+      "consignee": null,
+      "simulatePayment": true,
+      "issueReceipt": true,
+      "shippingStage": "PENDIENTE",
+      "shalomOrderNumber": null,
+      "shalomCode": null
+    },
+    {
+      "orderNumber": "PED-001060",
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "deliveryMethod": "RETIRO",
+      "pickupLocationName": "Datacomp Chincha Alta",
+      "shalomExternalCode": null,
+      "couponCode": null,
+      "status": "COMPLETADO",
+      "items": [
+        {
+          "sku": "ROU-SAM-027",
+          "quantity": 2,
+          "unitPrice": 1099
+        },
+        {
+          "sku": "ROU-SAM-030",
+          "quantity": 1,
+          "unitPrice": 1029
+        }
+      ],
+      "billing": {
+        "receiptType": "BOLETA",
+        "documentType": "DNI",
+        "documentNumber": "87654321",
+        "legalName": "Juan Hurtado",
+        "phone": "999999997",
+        "email": "juandavidhurtado48@gmail.com"
+      },
+      "consignee": null,
+      "simulatePayment": true,
+      "issueReceipt": true,
+      "shippingStage": "ENTREGADO_CLIENTE",
+      "shalomOrderNumber": null,
+      "shalomCode": null
     }
   ]
 }

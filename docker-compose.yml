@@ -2,7 +2,9 @@ name: datacomp-ecommerce
 
 services:
   postgres:
-    image: postgres:16-alpine
+    build:
+      context: .
+      dockerfile: database/Dockerfile
     container_name: datacomp-postgres
     restart: always
     environment:
@@ -13,8 +15,6 @@ services:
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./backend/prisma/migrations/0001_baseline/migration.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
-      - ./backend/prisma/init_sequence.sql:/docker-entrypoint-initdb.d/02_sequence.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-datacomp_db}"]
       interval: 5s
@@ -34,6 +34,8 @@ services:
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgrespassword}@postgres:5432/${POSTGRES_DB:-datacomp_db}?schema=public
+    volumes:
+      - backend_uploads:/app/uploads
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT:-3000}/api/v1/health || exit 1"]
       interval: 15s
@@ -53,6 +55,7 @@ services:
         VITE_API_PREFIX: ${VITE_API_PREFIX:-/api/v1}
         VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
         VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
+        VITE_WHATSAPP_NUMBER: ${VITE_WHATSAPP_NUMBER:-}
     container_name: datacomp-frontend
     restart: always
     environment:
@@ -65,3 +68,4 @@ services:
 
 volumes:
   postgres_data:
+  backend_uploads:

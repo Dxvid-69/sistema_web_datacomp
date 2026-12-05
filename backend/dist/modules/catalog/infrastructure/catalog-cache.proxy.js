@@ -18,7 +18,8 @@ const domain_event_bus_service_1 = require("../../../shared/application/events/d
 let CatalogCacheProxy = class CatalogCacheProxy {
     eventBus;
     store = new Map();
-    ttlMs = 30_000;
+    inflight = new Map();
+    ttlMs = 120_000;
     constructor(eventBus) {
         this.eventBus = eventBus;
     }
@@ -29,17 +30,30 @@ let CatalogCacheProxy = class CatalogCacheProxy {
         if (cached && cached.expiresAt > now) {
             return cached.value;
         }
-        const freshValue = await loader();
-        this.store.set(compositeKey, {
-            value: freshValue,
-            expiresAt: now + this.ttlMs,
+        const pending = this.inflight.get(compositeKey);
+        if (pending) {
+            return pending;
+        }
+        const promise = loader()
+            .then((freshValue) => {
+            this.store.set(compositeKey, {
+                value: freshValue,
+                expiresAt: Date.now() + this.ttlMs,
+            });
+            this.inflight.delete(compositeKey);
+            return freshValue;
+        })
+            .catch((err) => {
+            this.inflight.delete(compositeKey);
+            throw err;
         });
-        return freshValue;
+        this.inflight.set(compositeKey, promise);
+        return promise;
     }
     invalidate(namespace) {
-        const prefix = `${namespace}:`;
+        const prefixes = namespace === 'products' ? ['products:', 'admin_products:'] : [`${namespace}:`];
         for (const key of this.store.keys()) {
-            if (key.startsWith(prefix)) {
+            if (prefixes.some((p) => key.startsWith(p))) {
                 this.store.delete(key);
             }
         }

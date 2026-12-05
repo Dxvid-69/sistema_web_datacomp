@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "entity": "reclamos",
+    "endpoint": "POST /api/v1/operations/claims",
+    "auth": "PUBLIC + ADMIN"
+  },
+  "data": [
+    {
+      "code": "REC-2026-0001",
+      "type": "RECLAMO",
+      "customerName": "Mario Almeida",
+      "documentType": "DNI",
+      "documentNumber": "72458912",
+      "email": "marioalmeida1467@gmail.com",
+      "phone": "987654321",
+      "orderNumber": "PED-001056",
+      "detail": "El paquete llegó con la caja exterior ligeramente golpeada en una esquina, aunque el equipo interior funciona.",
+      "consumerRequest": "Solicito verificación de registro de embalaje y constancia de garantía vigente.",
+      "status": "ATENDIDO",
+      "providerResponse": "Se verificó que el equipo cuenta con garantía integral de 12 meses y se registró nota de respaldo en su orden PED-001056.",
+      "respondedAt": "2026-12-02T03:50:55.541Z"
+    },
+    {
+      "code": "REC-2026-0002",
+      "type": "QUEJA",
+      "customerName": "Juan Hurtado",
+      "documentType": "DNI",
+      "documentNumber": "74123698",
+      "email": "juandavidhurtado48@gmail.com",
+      "phone": "991234567",
+      "orderNumber": "PED-001058",
+      "detail": "La atención telefónica para confirmar el horario de recojo en sede Chincha Alta tomó más de 20 minutos.",
+      "consumerRequest": "Mejorar tiempos de respuesta en canal de soporte.",
+      "status": "EN_PROCESO",
+      "providerResponse": "Derivado al área de atención al cliente para seguimiento y mejora del SLA.",
+      "respondedAt": null
+    },
+    {
+      "code": "REC-2026-0003",
+      "type": "RECLAMO",
+      "customerName": "David Hurtado",
+      "documentType": "DNI",
+      "documentNumber": "70894512",
+      "email": "david.hurtado@gmail.com",
+      "phone": "965412378",
+      "orderNumber": "PED-001057",
+      "detail": "No se aplicó el cupón promocional al momento de finalizar la compra por un error de actualización en el carrito.",
+      "consumerRequest": "Solicito revisión y aplicación del descuento equivalente o nota de crédito.",
+      "status": "PENDIENTE",
+      "providerResponse": null,
+      "respondedAt": null
+    }
+  ]
+}

@@ -9,48 +9,44 @@
   },
   "data": [
     {
-      "customerEmail": "andrea.castillo@example.com",
-      "productSku": "MOU-LOG-001",
-      "verifiedOrderKey": "order-retiro-completado",
+      "customerEmail": "marioalmeida1467@gmail.com",
+      "productSku": "LPG-ASU-001",
       "rating": 5,
-      "title": "Precisión increíble y peso pluma",
-      "comment": "Se desliza suavemente y la batería dura semanas. Recogido en San Isidro en menos de 10 minutos.",
+      "title": "Excelente rendimiento en 1080p y 144Hz+",
+      "comment": "La ASUS ROG Strix G16 corre todos mis juegos AAA en ultra sin problemas de temperatura. Llegó bien embalada y con boleta.",
       "moderationStatus": "PUBLICADA"
     },
     {
-      "customerEmail": "andrea.castillo@example.com",
-      "productSku": "AUD-STE-001",
-      "verifiedOrderKey": "order-retiro-completado",
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "productSku": "LPG-ASU-002",
       "rating": 5,
-      "title": "Sonido espacial cristalino y comodísimos",
-      "comment": "Excelente aislamiento y micrófono súper limpio para llamadas y gaming.",
+      "title": "Muy ligera y potente para edición",
+      "comment": "La Zephyrus G14 tiene una pantalla increíble y la batería rinde muy bien cuando trabajo fuera de oficina.",
       "moderationStatus": "PUBLICADA"
     },
     {
-      "customerEmail": "luis.rojas@example.com",
-      "productSku": "ROU-ASU-001",
-      "verifiedOrderKey": "order-shalom-completado",
-      "rating": 5,
-      "title": "Cobertura total y cero latencia",
-      "comment": "Llegó perfectamente embalado por Shalom a Arequipa. La estabilidad del Wi-Fi superó mis expectativas.",
+      "customerEmail": "david.hurtado@gmail.com",
+      "productSku": "LPG-ASU-004",
+      "rating": 4,
+      "title": "Buena potencia, algo pesada para mochila",
+      "comment": "El rendimiento con RTX 4060 y el i7 es sobresaliente, aunque el cargador es grande. Recomendada para escritorio gamer.",
       "moderationStatus": "PUBLICADA"
     },
     {
-      "customerEmail": "luis.rojas@example.com",
-      "productSku": "SSD-SAM-001",
-      "verifiedOrderKey": "order-shalom-completado",
+      "customerEmail": "marioalmeida1467@gmail.com",
+      "productSku": "LPG-ASU-003",
       "rating": 5,
-      "title": "Arranque instantáneo y altísima velocidad",
-      "comment": "Instalado en mi PC principal y las cargas en edición 4K y juegos bajaron drásticamente.",
+      "title": "Pantalla OLED espectacular",
+      "comment": "Los negros y los 240Hz de la TUF Gaming con RTX 4080 son otro nivel. Entrega puntual en sede.",
       "moderationStatus": "PUBLICADA"
     },
     {
-      "customerEmail": "gabriela.salazar@example.com",
-      "productSku": "TEC-RAZ-001",
-      "rating": 5,
-      "title": "Excelente sensación táctil y acabados",
-      "comment": "Switches súper precisos y chasis sólido. Muy recomendado para programar y jugar.",
-      "moderationStatus": "PENDIENTE"
+      "customerEmail": "juandavidhurtado48@gmail.com",
+      "productSku": "LPG-ASU-005",
+      "rating": 3,
+      "title": "Cumple pero demoró un día extra en agencia",
+      "comment": "El equipo funciona perfecto desde el primer encendido, solo el envío por agencia tardó 24 horas más de lo estimado.",
+      "moderationStatus": "PUBLICADA"
     }
   ]
 }

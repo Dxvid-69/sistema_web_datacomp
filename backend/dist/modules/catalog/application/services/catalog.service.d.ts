@@ -1,11 +1,15 @@
+import { OnModuleInit } from '@nestjs/common';
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
 import { BrandResponseDto, CategoryResponseDto, CreateBrandRequestDto, CreateCategoryRequestDto, CreateProductRequestDto, CreateSpecificationRequestDto, CreateSubcategoryRequestDto, ProductDetailResponseDto, ProductQueryDto, ProductSpecInputDto, ProductSummaryResponseDto, UpdateBrandRequestDto, UpdateCategoryRequestDto, UpdateProductRequestDto, UpdateSpecificationRequestDto, UpdateSubcategoryRequestDto } from '../../presentation/dto/catalog.dto';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dto/paginated.response.dto';
 import { CatalogCacheProxy } from '../../infrastructure/catalog-cache.proxy';
-export declare class CatalogService {
+export declare class CatalogService implements OnModuleInit {
     private readonly prisma;
     private readonly cacheProxy;
-    constructor(prisma: PrismaService, cacheProxy: CatalogCacheProxy);
+    private readonly eventBus?;
+    constructor(prisma: PrismaService, cacheProxy: CatalogCacheProxy, eventBus?: DomainEventBus | undefined);
+    onModuleInit(): void;
     listCategories(onlyActive?: boolean): Promise<CategoryResponseDto[]>;
     createCategory(dto: CreateCategoryRequestDto): Promise<CategoryResponseDto>;
     updateCategory(id: bigint, dto: UpdateCategoryRequestDto): Promise<CategoryResponseDto>;
