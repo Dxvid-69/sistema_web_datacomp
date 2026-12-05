@@ -1,4 +1,0 @@
-﻿NAME                IMAGE                         COMMAND                  SERVICE    CREATED             STATUS                       PORTS
-datacomp-backend    datacomp-ecommerce-backend    "docker-entrypoint.s…"   backend    About an hour ago   Up About an hour (healthy)   127.0.0.1:3000->3000/tcp
-datacomp-frontend   datacomp-ecommerce-frontend   "/docker-entrypoint.…"   frontend   About an hour ago   Up About an hour (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
-datacomp-postgres   datacomp-ecommerce-postgres   "docker-entrypoint.s…"   postgres   About an hour ago   Up About an hour (healthy)   127.0.0.1:5433->5432/tcp

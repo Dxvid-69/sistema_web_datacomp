@@ -1,8 +1,0 @@
-﻿ modalidad | estado_pedido |   estado_envio    | count 
------------+---------------+-------------------+-------
- ENVIO     | COMPLETADO    | ENTREGADO_CLIENTE |     1
- ENVIO     | CONFIRMADO    | PENDIENTE         |     1
- RETIRO    | COMPLETADO    | ENTREGADO_CLIENTE |     1
- RETIRO    | CONFIRMADO    | PENDIENTE         |     2
-(4 rows)
-

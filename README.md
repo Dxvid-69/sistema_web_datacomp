@@ -1,62 +1,66 @@
 # Datacomp E-Commerce
 
-Plataforma integral de comercio electrónico para **DATACOMP PERU S.A.C.** (Chincha Alta, Ica – Perú), compuesta por tienda online, panel administrativo, gestión de inventario/Kardex, logística bimodal (*Retiro en Sede* y *Envío Nacional Shalom*), facturación interna (Boleta/Factura SUNAT con PDF), Libro de Reclamaciones INDECOPI y gestión de garantías RMA.
+Plataforma integral de comercio electrónico para **DATACOMP PERU S.A.C.** compuesta por tienda online pública, pasarela de pagos, gestión logística bimodal (Retiro en Sede Chincha Alta / Envío Nacional Shalom), emisión de comprobantes internos y panel administrativo.
 
 ---
 
-## 1. Arquitectura y Stack Tecnológico
+## 1. Arquitectura y Estructura del Repositorio
 
-| Capa | Tecnologías verificadas |
-|---|---|
-| **Frontend (Ejecución SPA)** | React `^19.0.1`, React DOM `^19.0.1`, TanStack Query `^5.108.4`, Axios `^1.21.1`, Motion `^12.23.24`, Lucide React `^0.546.0` |
-| **Frontend (Build y Pruebas)** | TypeScript `^7.0.2`, Vite `^8.3.0`, `@vitejs/plugin-react` `^6.1.1`, Tailwind CSS `^4.3.3` (`@tailwindcss/vite`), Vitest `^5.1.2` |
-| **Backend** | NestJS `^12.0.1` (Node.js 22), TypeScript `^6.0.2`, `class-validator`, `class-transformer`, `@nestjs/swagger` (`/api/docs`), `@nestjs/throttler`, `helmet`, `nestjs-pino` |
-| **Base de Datos y ORM** | PostgreSQL `16` (`postgres:16-alpine`), Prisma ORM `6.19.3` (43 modelos en esquema `public`, triggers SQL y bloqueo pesimista `FOR UPDATE`) |
-| **Autenticación y Seguridad** | Argon2id (`argon2`), Passport + JWT (`15m` access / `7d` refresh), Google Identity Services (`id_token`), cifrado AES para clave Shalom |
-| **Integraciones** | Stripe SDK (`PaymentIntent` / `CheckoutSession` + Webhook idempotente), Gmail SMTP (`nodemailer`), generación de PDFs (`puppeteer-core` + Chromium Alpine), consulta opcional RENIEC/SUNAT |
-| **Contenedores y Proxy** | Docker, Docker Compose, Nginx `1.27-alpine` (reverse proxy `/api/` y `/uploads/`, fallback SPA) |
-
-### Enfoque Arquitectónico
-- **Monolito Modular con Arquitectura Hexagonal híbrida** en `backend/src/modules/` (`domain/`, `application/`, `infrastructure/`, `presentation/`): puertos y adaptadores explícitos en bordes críticos (`PaymentGatewayPort`, `StockReservationPort`, `PasswordHasherPort`, `TokenIssuerPort`, `GoogleTokenVerifierPort`, `ClockPort`), junto con persistencia directa vía `PrismaService` en módulos CRUD.
-- **Patrones de Diseño GoF:** 19 patrones GoF explícitos implementados en código (`Factory Method`, `Abstract Factory`, `Builder`, `Prototype`, `Adapter`, `Facade`, `Decorator`, `Proxy`, `Composite`, `Bridge`, `Strategy`, `State`, `Observer`, `Chain of Responsibility`, `Command`, `Template Method`, `Memento`, `Iterator`, `Visitor`) + ciclo de vida `Singleton` gestionado por el contenedor IoC de NestJS. Ver detalle completo en [DOCUMENTACION_PATRONES_GOF.md](./DOCUMENTACION_PATRONES_GOF.md).
-
----
-
-## 2. Estructura del Repositorio
+El proyecto está organizado como un monorepo con tres componentes contenerizados:
 
 ```text
 ecommerce_datacomp/
-├── backend/                  # API REST NestJS + Prisma ORM + migraciones + seed-data
-│   ├── prisma/               # schema.prisma, migrations/0001_baseline, seed.ts, seed-data.ts
-│   ├── seed-data/            # 20 archivos JSON normalizados (catálogo, agencias Shalom, etc.)
-│   ├── src/                  # Módulos de dominio, aplicación, infraestructura y presentación
-│   └── Dockerfile            # Imagen multi-stage Node 22 Alpine + Chromium (USER node)
-├── database/                 # Dockerfile dedicado PostgreSQL 16 + inicialización SQL
-├── frontend/                 # SPA React 19 + TypeScript + Vite + Nginx
-│   ├── nginx/                # Configuración Nginx (reverse proxy + cabeceras de seguridad)
-│   ├── src/                  # Arquitectura Feature-Sliced Design (app, entities, features, pages, shared, widgets)
-│   └── Dockerfile            # Build estático Vite -> nginx:1.27-alpine
-├── evidencias/               # Reportes técnicos, capturas e índice maestro (EV-001..EV-015)
-├── docker-compose.yml        # Orquestación completa (postgres + backend + frontend)
-├── .env.example              # Plantilla de variables globales para Docker Compose
-├── CAPITULO_IV_DESARROLLO_SISTEMA_DATACOMP_FINAL.md
-├── DOCUMENTACION_PATRONES_GOF.md
-└── INFORME_VALIDACION_CAPITULO_IV.md
+├── backend/            # API REST NestJS + Prisma ORM + migraciones + seed-data
+├── database/           # Dockerfile dedicado para PostgreSQL 16 + inicialización SQL
+├── frontend/           # SPA React 19 + TypeScript + Vite + Tailwind CSS + Nginx
+├── docker-compose.yml  # Orquestación unificada de los 3 contenedores
+├── .env.example        # Plantilla de variables para Docker Compose y build
+└── README.md           # Documentación técnica única del proyecto
 ```
 
----
-
-## 3. Configuración de Variables de Entorno
-
-Los archivos `.env` reales están excluidos del control de versiones mediante `.gitignore`. Antes de ejecutar el proyecto, crea tus archivos locales a partir de las plantillas:
-
-1. **Raíz (`.env`):** copiar desde `.env.example` (`POSTGRES_*`, `FRONTEND_PORT`, `VITE_API_ORIGIN`, `VITE_API_PREFIX`, `VITE_GOOGLE_CLIENT_ID`, `VITE_STRIPE_PUBLISHABLE_KEY`, `VITE_WHATSAPP_NUMBER`).
-2. **Backend (`backend/.env`):** copiar desde `backend/.env.example` (`DATABASE_URL`, `DIRECT_URL`, `FRONTEND_ORIGIN`, `CORS_ORIGIN`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `DATA_ENCRYPTION_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `GOOGLE_CLIENT_ID`, `SMTP_*`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD`).
-3. **Frontend (`frontend/.env`):** copiar desde `frontend/.env.example` si se ejecuta Vite de forma independiente.
+### Arquitectura del Backend
+- **Estilo:** Monolito modular con **Arquitectura Hexagonal (Ports & Adapters)** en los bordes críticos (`auth`, `payments`, `inventory`, `time`) y capas `domain/`, `application/`, `infrastructure/` y `presentation/` en sus 18 módulos.
+- **Patrones de diseño GoF aplicados (19 explícitos + Singleton IoC de NestJS):**
+  - **Creacionales:** `Singleton` (ciclo de vida IoC de NestJS para `PrismaService`, `DomainEventBus` y `CatalogCacheProxy`), `Factory Method` (`ReceiptIssuerFactory`), `Abstract Factory` (`PaymentProviderFactory` / `PaymentProviderRegistry`), `Builder` (`ProductQueryBuilder`), `Prototype` (`ProductPrototype`).
+  - **Estructurales:** `Adapter` (Stripe, Google OAuth, Argon2, JWT, reservas Prisma `FOR UPDATE`, reloj), `Facade` (`CheckoutService`), `Decorator` (`OrderPricingService`: base → promoción → cupón → envío → IGV 18 %), `Proxy` (`CatalogCacheProxy` con TTL 120 s y coalescing), `Composite` (`SellableItem` en dominio), `Bridge` (`ComprobanteDocument` + `DocumentRenderer` en frontend: HTML A4, Texto Plano, XML UBL 2.1).
+  - **De comportamiento:** `Strategy` (`DeliveryStrategyResolver`: Retiro vs. Shalom), `State` (`OrderStateMachine` y `ShippingStateMachine`), `Observer` (`DomainEventBus` en memoria con listeners de auditoría, notificaciones, facturación, alertas y caché), `Chain of Responsibility` (`CheckoutValidationChain`), `Command` (`AuditedCommandBus` + `VoidReceiptCommand`), `Template Method` (`AbstractWebhookProcessor` / `StripeWebhookProcessor`), `Memento` (`StoreSettingsMemento` en memoria), `Iterator` (`InventoryMovementIterator` por cursor), `Visitor` (`TaxDeclarationVisitor` e `InventoryValuationVisitor`).
 
 ---
 
-## 4. Despliegue Contenerizado (Docker Compose)
+## 2. Stack Tecnológico
+
+| Capa | Tecnologías principales |
+|---|---|
+| **Frontend (ejecución SPA)** | React 19, TypeScript, TanStack Query, Axios, Motion, Lucide React |
+| **Frontend (build / servidor)** | Vite 8, Tailwind CSS 4, Nginx `1.27-alpine` (proxy inverso `/api/` y `/uploads/`, SPA fallback), Vitest |
+| **Backend** | NestJS 12, Node.js 22 (`node:22-alpine`), TypeScript, Swagger (`/api/docs`), Helmet, Throttler, Pino |
+| **Base de datos y ORM** | PostgreSQL 16 (`postgres:16-alpine`), Prisma ORM `6.19.3` (43 tablas + triggers SQL + índices) |
+| **Seguridad y pagos** | Argon2id, JWT (`access` + `refresh`), Google Identity Services, Stripe SDK (Checkout + Webhook idempotente) |
+| **Correo y PDF** | Nodemailer (SMTP) + `puppeteer-core` con Chromium Alpine (comprobantes y cotizaciones PDF) |
+
+---
+
+## 3. Módulos Funcionales
+
+- **Autenticación y usuarios:** registro/login nativo con Argon2id, Google Sign-In, recuperación de contraseña en 3 pasos (solo cuentas nativas) y RBAC (`ADMIN`).
+- **Catálogo e inventario:** CRUD de productos, categorías, subcategorías, marcas, especificaciones, carga de imágenes (`/uploads`), stock con bloqueo pesimista `SELECT ... FOR UPDATE`, reservas temporales con TTL, Kardex exportable a CSV y alertas de reposición.
+- **Carrito, checkout y pagos:** validación encadenada, cálculo componible con promociones/cupones/IGV 18 %, consulta DNI/RUC, cotización PDF B2B y pasarela Stripe con idempotencia en `pago_eventos`.
+- **Logística y comprobantes:** Retiro en sede **Datacomp Chincha Alta** y envío nacional **Shalom** (44 agencias, clave de retiro cifrada con AES), emisión y anulación de Boleta/Factura interna con correlativos atómicos y envío de PDF por correo.
+- **Compras, postventa y auditoría:** proveedores, órdenes de compra, reseñas moderadas, Libro de Reclamaciones Virtual (INDECOPI), Garantías RMA por número de serie y auditoría transversal automática (`PrismaService.$extends` + `AuditContextInterceptor`).
+
+---
+
+## 4. Variables de Entorno
+
+Antes de ejecutar el proyecto, copia las plantillas y completa tus valores locales (nunca subas archivos `.env` al repositorio):
+
+- Raíz: `.env.example` → `.env` (`POSTGRES_*`, `BACKEND_PORT`, `FRONTEND_PORT`, `VITE_*`).
+- Backend: `backend/.env.example` → `backend/.env` (`DATABASE_URL`, `DIRECT_URL`, `FRONTEND_ORIGIN`, `CORS_ORIGIN`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `DATA_ENCRYPTION_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `GOOGLE_CLIENT_ID`, `SMTP_*`).
+- Frontend: `frontend/.env.example` → `frontend/.env` (`VITE_API_ORIGIN`, `VITE_API_PREFIX`, `VITE_GOOGLE_CLIENT_ID`, `VITE_STRIPE_PUBLISHABLE_KEY`, `VITE_WHATSAPP_NUMBER`).
+
+---
+
+## 5. Despliegue con Docker Compose
 
 Desde la raíz del proyecto:
 
@@ -64,25 +68,39 @@ Desde la raíz del proyecto:
 docker compose up -d --build
 ```
 
-Servicios expuestos localmente:
-- **Tienda Online y Panel Administrativo (Nginx):** `http://localhost` (puerto configurable vía `FRONTEND_PORT`)
-- **API REST (vía Nginx o directo):** `http://localhost/api/v1` / `http://localhost:3000/api/v1`
-- **Documentación Swagger (cuando `ENABLE_SWAGGER=true`):** `http://localhost:3000/api/docs`
-- **Healthchecks:** `GET /healthz` (Frontend Nginx) y `GET /api/v1/health` (Backend NestJS)
-
-### Migraciones y Población de Datos de Prueba
-```bash
-# Aplicar migraciones Prisma
-npx --prefix backend prisma migrate deploy
-
-# Cargar dataset completo normalizado desde backend/seed-data/*.json
-npm --prefix backend run seed:data
-```
-*(También existe `npm --prefix backend run seed` para un sembrado mínimo inicial).*
+Servicios levantados:
+- **Tienda Online y Panel Admin (Nginx):** `http://localhost` (puerto configurable con `FRONTEND_PORT`)
+- **API REST:** `http://localhost/api/v1` (directo: `http://localhost:3000/api/v1`)
+- **Documentación Swagger:** `http://localhost:3000/api/docs` (cuando `ENABLE_SWAGGER=true`)
+- **Healthchecks:** `GET http://localhost/healthz` (frontend) y `GET http://localhost:3000/api/v1/health` (backend)
+- **Volúmenes persistentes:** `postgres_data` (base de datos) y `backend_uploads` (imágenes de productos)
 
 ---
 
-## 5. Desarrollo Local (Sin Contenedores)
+## 6. Base de Datos, Migraciones y Datos de Prueba
+
+El esquema de 43 tablas está versionado en `backend/prisma/schema.prisma` y `backend/prisma/migrations/0001_baseline/migration.sql`.
+
+```bash
+# Aplicar migraciones
+npx --prefix backend prisma migrate deploy
+
+# Seed base mínimo (configuración, rol ADMIN, series y sedes)
+npm --prefix backend run seed
+
+# Poblar catálogo completo y datos de prueba desde backend/seed-data/*.json
+npm --prefix backend run seed:data
+```
+
+### Credenciales iniciales del administrador (solo desarrollo)
+Definidas en `backend/prisma/seed.ts` y `backend/prisma/seed-data.ts` (sobrescribibles mediante `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_PASSWORD` en `backend/.env`):
+- **Acceso:** `/admin-login`
+- **Correo:** `admin@datacomp.pe`
+- **Contraseña:** `AdminSecure2026!` *(cambiar obligatoriamente antes de producción)*
+
+---
+
+## 7. Desarrollo Local y Pruebas
 
 ### Backend (NestJS)
 ```bash
@@ -92,38 +110,23 @@ npx prisma generate
 npm run start:dev
 ```
 
-### Frontend (Vite)
+### Frontend (React + Vite)
 ```bash
 cd frontend
 npm ci
 npm run dev
 ```
 
----
-
-## 6. Pruebas y Calidad de Código
-
+### Verificación de calidad y pruebas
 ```bash
-# Pruebas unitarias Frontend (Vitest: 4 suites / 12 pruebas)
+# Pruebas unitarias Frontend (Vitest)
 npm --prefix frontend test
 
-# Verificación de tipos Frontend y compilación
+# Validación de tipos y build Frontend
 npm --prefix frontend run lint
 npm --prefix frontend run build
 
-# Linter, formato y compilación Backend
-npm --prefix backend run lint
+# Build y lint Backend
 npm --prefix backend run build
-
-# Validación de esquema Prisma
-npx --prefix backend prisma validate
+npm --prefix backend run lint
 ```
-
----
-
-## 7. Documentación Técnica Adicional
-
-- [CAPITULO_IV_DESARROLLO_SISTEMA_DATACOMP_FINAL.md](./CAPITULO_IV_DESARROLLO_SISTEMA_DATACOMP_FINAL.md) — Documentación técnica completa de implementación, accesibilidad, pruebas, despliegue y seguridad.
-- [DOCUMENTACION_PATRONES_GOF.md](./DOCUMENTACION_PATRONES_GOF.md) — Análisis arquitectónico de los 20 patrones GoF y su relación con SOLID y Arquitectura Hexagonal.
-- [INFORME_VALIDACION_CAPITULO_IV.md](./INFORME_VALIDACION_CAPITULO_IV.md) — Resumen de validación, hallazgos priorizados (`H-001`..`H-012`) y limitaciones del entorno local.
-- [evidencias/INDICE_EVIDENCIAS.md](./evidencias/INDICE_EVIDENCIAS.md) — Índice maestro de evidencias técnicas recopiladas (`EV-001`..`EV-015`).
