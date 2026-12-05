@@ -1,0 +1,182 @@
+{
+  "executedAt": "2026-12-05T07:22:58.902Z",
+  "baseUrl": "http://localhost",
+  "browser": "Google Chrome (headless via puppeteer-core)",
+  "pages": [
+    {
+      "route": "/",
+      "name": "Home Desktop",
+      "mobile": false,
+      "lang": "es",
+      "title": "DataComp - Distribuidor Autorizado | Venta de Computadoras y Servicio Técnico",
+      "h1Count": 0,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "imgsTotal": 42,
+      "imgsWithoutAlt": 0,
+      "buttonsTotal": 118,
+      "buttonsWithoutName": 1,
+      "inputsTotal": 3,
+      "inputsWithLabel": 0,
+      "ariaLiveCount": 0,
+      "overflowX": false,
+      "activeTag": "INPUT"
+    },
+    {
+      "route": "/catalogo",
+      "name": "Catálogo Desktop",
+      "mobile": false,
+      "lang": "es",
+      "title": "DataComp - Distribuidor Autorizado | Venta de Computadoras y Servicio Técnico",
+      "h1Count": 1,
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "imgsTotal": 23,
+      "imgsWithoutAlt": 0,
+      "buttonsTotal": 101,
+      "buttonsWithoutName": 1,
+      "inputsTotal": 42,
+      "inputsWithLabel": 37,
+      "ariaLiveCount": 0,
+      "overflowX": false,
+      "activeTag": "BODY"
+    },
+    {
+      "route": "/libro-de-reclamaciones",
+      "name": "Libro de Reclamaciones",
+      "mobile": false,
+      "lang": "es",
+      "title": "DataComp - Distribuidor Autorizado | Venta de Computadoras y Servicio Técnico",
+      "h1Count": 0,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "imgsTotal": 42,
+      "imgsWithoutAlt": 0,
+      "buttonsTotal": 112,
+      "buttonsWithoutName": 1,
+      "inputsTotal": 3,
+      "inputsWithLabel": 0,
+      "ariaLiveCount": 0,
+      "overflowX": false,
+      "activeTag": "BODY"
+    },
+    {
+      "route": "/login",
+      "name": "Login Cliente",
+      "mobile": false,
+      "lang": "es",
+      "title": "DataComp - Distribuidor Autorizado | Venta de Computadoras y Servicio Técnico",
+      "h1Count": 1,
+      "landmarks": {
+        "header": 0,
+        "nav": 0,
+        "main": 0,
+        "footer": 0
+      },
+      "imgsTotal": 1,
+      "imgsWithoutAlt": 0,
+      "buttonsTotal": 9,
+      "buttonsWithoutName": 2,
+      "inputsTotal": 3,
+      "inputsWithLabel": 1,
+      "ariaLiveCount": 0,
+      "overflowX": false,
+      "activeTag": "BODY"
+    },
+    {
+      "route": "/",
+      "name": "Home Móvil 390px",
+      "mobile": true,
+      "lang": "es",
+      "title": "DataComp - Distribuidor Autorizado | Venta de Computadoras y Servicio Técnico",
+      "h1Count": 0,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "imgsTotal": 42,
+      "imgsWithoutAlt": 0,
+      "buttonsTotal": 112,
+      "buttonsWithoutName": 1,
+      "inputsTotal": 3,
+      "inputsWithLabel": 0,
+      "ariaLiveCount": 0,
+      "overflowX": false,
+      "activeTag": "BODY"
+    },
+    {
+      "route": "/admin-login",
+      "name": "Admin Login",
+      "mobile": false,
+      "lang": "es",
+      "title": "DataComp - Distribuidor Autorizado | Venta de Computadoras y Servicio Técnico",
+      "h1Count": 1,
+      "landmarks": {
+        "header": 0,
+        "nav": 0,
+        "main": 0,
+        "footer": 0
+      },
+      "imgsTotal": 1,
+      "imgsWithoutAlt": 0,
+      "buttonsTotal": 3,
+      "buttonsWithoutName": 0,
+      "inputsTotal": 3,
+      "inputsWithLabel": 1,
+      "ariaLiveCount": 0,
+      "overflowX": false,
+      "activeTag": "BODY"
+    }
+  ],
+  "contrasts": [
+    {
+      "pair": "Texto principal #0F172A sobre fondo #F8FAFC",
+      "ratio": 17.06,
+      "aaNormal": "≥4.5"
+    },
+    {
+      "pair": "Texto secundario #475569 sobre blanco #FFFFFF",
+      "ratio": 7.58,
+      "aaNormal": "≥4.5"
+    },
+    {
+      "pair": "Texto atenuado #64748B sobre blanco #FFFFFF",
+      "ratio": 4.76,
+      "aaNormal": "≥4.5"
+    },
+    {
+      "pair": "Texto claro #94A3B8 sobre blanco #FFFFFF",
+      "ratio": 2.56,
+      "aaNormal": "≥4.5"
+    },
+    {
+      "pair": "Blanco #FFFFFF sobre botón negro #09090B",
+      "ratio": 19.9,
+      "aaNormal": "≥4.5"
+    },
+    {
+      "pair": "Blanco #FFFFFF sobre botón rojo marca #FF3B1E",
+      "ratio": 3.56,
+      "aaNormal": "≥4.5"
+    },
+    {
+      "pair": "Blanco #FFFFFF sobre badge verde #059669",
+      "ratio": 3.77,
+      "aaNormal": "≥4.5"
+    }
+  ]
+}

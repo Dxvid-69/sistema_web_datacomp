@@ -1,0 +1,6 @@
+﻿{
+    "id":  "SEG-05",
+    "endpoint":  "/api/v1/webhooks/stripe",
+    "actual":  "HTTP 500",
+    "status":  "Fallido"
+}

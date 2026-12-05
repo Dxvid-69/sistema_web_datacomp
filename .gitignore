@@ -1,1 +1,36 @@
-node_modules
+# Dependencias
+node_modules/
+
+# Variables de entorno y credenciales sensibles (mantener solo *.env.example)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Llaves privadas, certificados y respaldos de base de datos
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.bak
+*.sql.gz
+*-backup.*
+
+# Artefactos de compilación y caché
+dist/
+**/dist/
+build/
+**/build/
+*.tsbuildinfo
+**/*.tsbuildinfo
+.vite/
+coverage/
+
+# Logs y archivos del sistema operativo
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

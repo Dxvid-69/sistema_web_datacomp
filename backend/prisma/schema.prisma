@@ -17,8 +17,7 @@ model Audit {
   before    Json?    @map("anterior")
   after     Json?    @map("nuevo")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  user User? @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@index([entity, entityId, createdAt(sort: Desc)], map: "idx_auditorias_entidad")
   @@index([createdAt(sort: Desc)], map: "idx_auditorias_created")
@@ -31,39 +30,36 @@ model CartItem {
   productId BigInt   @map("producto_id")
   quantity  Int      @map("cantidad")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  product Product @relation(fields: [productId], references: [id], onUpdate: NoAction)
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product   Product  @relation(fields: [productId], references: [id], onUpdate: NoAction)
 
   @@unique([cartId, productId])
   @@map("carrito_detalles")
 }
 
 model Cart {
-  id         BigInt    @id @default(autoincrement()) @map("id")
-  customerId BigInt?   @map("cliente_id")
-  guestToken String?   @unique @map("token_invitado") @db.VarChar(100)
-  status     String    @default("ACTIVO") @map("estado") @db.VarChar(15)
-  expiresAt  DateTime? @map("expires_at") @db.Timestamptz(6)
-  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt  DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  items    CartItem[]
-  customer Customer?  @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  order    Order?
+  id         BigInt     @id @default(autoincrement()) @map("id")
+  customerId BigInt?    @map("cliente_id")
+  guestToken String?    @unique @map("token_invitado") @db.VarChar(100)
+  status     String     @default("ACTIVO") @map("estado") @db.VarChar(15)
+  expiresAt  DateTime?  @map("expires_at") @db.Timestamptz(6)
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
+  items      CartItem[]
+  customer   Customer?  @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  order      Order?
 
   @@map("carritos")
 }
 
 model Category {
-  id          BigInt   @id @default(autoincrement()) @map("id")
-  name        String   @unique @map("nombre") @db.VarChar(120)
-  description String?  @map("descripcion")
-  imageUrl    String?  @map("imagen_url")
-  active      Boolean  @default(true) @map("activo")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
+  id            BigInt        @id @default(autoincrement()) @map("id")
+  name          String        @unique @map("nombre") @db.VarChar(120)
+  description   String?       @map("descripcion")
+  imageUrl      String?       @map("imagen_url")
+  active        Boolean       @default(true) @map("activo")
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
   subcategories Subcategory[]
 
   @@map("categorias")
@@ -75,8 +71,7 @@ model CustomerIdentity {
   provider       String   @map("proveedor") @db.VarChar(30)
   providerUserId String   @map("proveedor_usuario_id") @db.VarChar(255)
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([customerId, provider])
   @@unique([provider, providerUserId])
@@ -84,26 +79,25 @@ model CustomerIdentity {
 }
 
 model Customer {
-  id               BigInt    @id @default(autoincrement()) @map("id")
-  name             String    @map("nombre") @db.VarChar(200)
-  email            String?   @map("email") @db.VarChar(254)
-  phone            String?   @map("telefono") @db.VarChar(30)
-  documentType     String?   @map("tipo_documento") @db.VarChar(20)
-  documentNumber   String?   @map("numero_documento") @db.VarChar(30)
-  passwordHash     String?   @map("password_hash") @db.VarChar(255)
-  registered       Boolean   @default(false) @map("registrado")
-  emailVerifiedAt  DateTime? @map("email_verificado_en") @db.Timestamptz(6)
-  active           Boolean   @default(true) @map("activo")
-  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  carts          Cart[]
-  identities     CustomerIdentity[]
-  favorites      Favorite[]
-  notifications  Notification[]
-  orders         Order[]
-  reviews        ProductReview[]
-  rmaRequests    RmaRequest[]
+  id              BigInt             @id @default(autoincrement()) @map("id")
+  name            String             @map("nombre") @db.VarChar(200)
+  email           String?            @map("email") @db.VarChar(254)
+  phone           String?            @map("telefono") @db.VarChar(30)
+  documentType    String?            @map("tipo_documento") @db.VarChar(20)
+  documentNumber  String?            @map("numero_documento") @db.VarChar(30)
+  passwordHash    String?            @map("password_hash") @db.VarChar(255)
+  registered      Boolean            @default(false) @map("registrado")
+  emailVerifiedAt DateTime?          @map("email_verificado_en") @db.Timestamptz(6)
+  active          Boolean            @default(true) @map("activo")
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime           @default(now()) @map("updated_at") @db.Timestamptz(6)
+  carts           Cart[]
+  identities      CustomerIdentity[]
+  favorites       Favorite[]
+  rmaRequests     RmaRequest[]
+  notifications   Notification[]
+  orders          Order[]
+  reviews         ProductReview[]
 
   @@map("clientes")
 }
@@ -116,9 +110,8 @@ model PurchaseDetail {
   unitCost   Decimal  @map("costo_unitario") @db.Decimal(14, 2)
   subtotal   Decimal? @default(dbgenerated("((cantidad)::numeric * costo_unitario)")) @map("subtotal") @db.Decimal(14, 2)
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  purchase Purchase @relation(fields: [purchaseId], references: [id], onUpdate: NoAction)
-  product  Product  @relation(fields: [productId], references: [id], onUpdate: NoAction)
+  purchase   Purchase @relation(fields: [purchaseId], references: [id], onUpdate: NoAction)
+  product    Product  @relation(fields: [productId], references: [id], onUpdate: NoAction)
 
   @@unique([purchaseId, productId])
   @@index([productId], map: "idx_compra_detalles_producto")
@@ -126,26 +119,25 @@ model PurchaseDetail {
 }
 
 model Purchase {
-  id           BigInt    @id @default(autoincrement()) @map("id")
-  number       String    @unique @map("numero") @db.VarChar(50)
-  supplierId   BigInt    @map("proveedor_id")
-  userId       BigInt    @map("usuario_id")
-  date         DateTime  @default(dbgenerated("CURRENT_DATE")) @map("fecha") @db.Date
-  currency     String    @default("PEN") @map("moneda") @db.Char(3)
-  subtotal     Decimal   @default(0) @map("subtotal") @db.Decimal(14, 2)
-  tax          Decimal   @default(0) @map("impuesto") @db.Decimal(14, 2)
-  total        Decimal   @default(0) @map("total") @db.Decimal(14, 2)
-  status       String    @default("PENDIENTE") @map("estado") @db.VarChar(20)
-  note         String?   @map("observacion")
-  documentUrl  String?   @map("documento_url")
-  receivedAt   DateTime? @map("recibida_en") @db.Timestamptz(6)
-  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  details   PurchaseDetail[]
-  supplier  Supplier         @relation(fields: [supplierId], references: [id], onUpdate: NoAction)
-  user      User             @relation(fields: [userId], references: [id], onUpdate: NoAction)
-  movements InventoryMovement[]
+  id          BigInt              @id @default(autoincrement()) @map("id")
+  number      String              @unique @map("numero") @db.VarChar(50)
+  supplierId  BigInt              @map("proveedor_id")
+  userId      BigInt              @map("usuario_id")
+  date        DateTime            @default(dbgenerated("CURRENT_DATE")) @map("fecha") @db.Date
+  currency    String              @default("PEN") @map("moneda") @db.Char(3)
+  subtotal    Decimal             @default(0) @map("subtotal") @db.Decimal(14, 2)
+  tax         Decimal             @default(0) @map("impuesto") @db.Decimal(14, 2)
+  total       Decimal             @default(0) @map("total") @db.Decimal(14, 2)
+  status      String              @default("PENDIENTE") @map("estado") @db.VarChar(20)
+  note        String?             @map("observacion")
+  documentUrl String?             @map("documento_url")
+  receivedAt  DateTime?           @map("recibida_en") @db.Timestamptz(6)
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime            @default(now()) @map("updated_at") @db.Timestamptz(6)
+  details     PurchaseDetail[]
+  supplier    Supplier            @relation(fields: [supplierId], references: [id], onUpdate: NoAction)
+  user        User                @relation(fields: [userId], references: [id], onUpdate: NoAction)
+  movements   InventoryMovement[]
 
   @@index([supplierId, date(sort: Desc)], map: "idx_compras_proveedor_fecha")
   @@map("compras")
@@ -157,7 +149,6 @@ model ReceiptSeries {
   series     String    @map("serie") @db.VarChar(12)
   nextNumber BigInt    @default(1) @map("siguiente_numero")
   active     Boolean   @default(true) @map("activo")
-
   receipts   Receipt[]
 
   @@unique([type, series])
@@ -165,28 +156,27 @@ model ReceiptSeries {
 }
 
 model Receipt {
-  id                   BigInt    @id @default(autoincrement()) @map("id")
-  orderId              BigInt    @map("pedido_id")
-  seriesId             BigInt    @map("serie_id")
-  number               BigInt    @map("numero")
-  issuerName           String    @map("emisor_nombre") @db.VarChar(200)
-  issuerRuc            String?   @map("emisor_ruc") @db.VarChar(11)
-  customerName         String    @map("cliente_nombre") @db.VarChar(200)
-  customerDocumentType String    @map("cliente_tipo_documento") @db.VarChar(20)
-  customerDocument     String    @map("cliente_documento") @db.VarChar(30)
-  customerAddress      String?   @map("cliente_direccion")
-  currency             String    @default("PEN") @map("moneda") @db.Char(3)
-  subtotal             Decimal   @map("subtotal") @db.Decimal(14, 2)
-  discount             Decimal   @default(0) @map("descuento") @db.Decimal(14, 2)
-  tax                  Decimal   @default(0) @map("impuesto") @db.Decimal(14, 2)
-  total                Decimal   @map("total") @db.Decimal(14, 2)
-  status               String    @default("EMITIDO") @map("estado") @db.VarChar(15)
-  issuedAt             DateTime  @default(now()) @map("fecha_emision") @db.Timestamptz(6)
-  voidReason           String?   @map("motivo_anulacion")
-  voidedAt             DateTime? @map("anulado_en") @db.Timestamptz(6)
-
-  order  Order         @relation(fields: [orderId], references: [id], onUpdate: NoAction)
-  series ReceiptSeries @relation(fields: [seriesId], references: [id], onUpdate: NoAction)
+  id                   BigInt        @id @default(autoincrement()) @map("id")
+  orderId              BigInt        @map("pedido_id")
+  seriesId             BigInt        @map("serie_id")
+  number               BigInt        @map("numero")
+  issuerName           String        @map("emisor_nombre") @db.VarChar(200)
+  issuerRuc            String?       @map("emisor_ruc") @db.VarChar(11)
+  customerName         String        @map("cliente_nombre") @db.VarChar(200)
+  customerDocumentType String        @map("cliente_tipo_documento") @db.VarChar(20)
+  customerDocument     String        @map("cliente_documento") @db.VarChar(30)
+  customerAddress      String?       @map("cliente_direccion")
+  currency             String        @default("PEN") @map("moneda") @db.Char(3)
+  subtotal             Decimal       @map("subtotal") @db.Decimal(14, 2)
+  discount             Decimal       @default(0) @map("descuento") @db.Decimal(14, 2)
+  tax                  Decimal       @default(0) @map("impuesto") @db.Decimal(14, 2)
+  total                Decimal       @map("total") @db.Decimal(14, 2)
+  status               String        @default("EMITIDO") @map("estado") @db.VarChar(15)
+  issuedAt             DateTime      @default(now()) @map("fecha_emision") @db.Timestamptz(6)
+  voidReason           String?       @map("motivo_anulacion")
+  voidedAt             DateTime?     @map("anulado_en") @db.Timestamptz(6)
+  order                Order         @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  series               ReceiptSeries @relation(fields: [seriesId], references: [id], onUpdate: NoAction)
 
   @@unique([seriesId, number])
   @@map("comprobantes")
@@ -221,58 +211,55 @@ model Coupon {
   startDate          DateTime? @map("fecha_inicio") @db.Timestamptz(6)
   endDate            DateTime? @map("fecha_fin") @db.Timestamptz(6)
   active             Boolean   @default(true) @map("activo")
-
-  orders Order[]
+  orders             Order[]
 
   @@map("cupones")
 }
 
 model Shipping {
-  orderId                 BigInt    @id @map("pedido_id")
-  deliveryMethod          String    @map("modalidad") @db.VarChar(10)
-  pickupLocationId        BigInt?   @map("sede_retiro_id")
-  shalomAgencyId          BigInt?   @map("shalom_agencia_id")
-  destinationName         String    @map("destino_nombre") @db.VarChar(200)
-  destinationDepartment   String    @map("destino_departamento") @db.VarChar(100)
-  destinationProvince     String?   @map("destino_provincia") @db.VarChar(100)
-  destinationDistrict     String?   @map("destino_distrito") @db.VarChar(100)
-  destinationAddress      String    @map("destino_direccion")
-  destinationPhone        String?   @map("destino_telefono") @db.VarChar(30)
-  destinationSchedule     String?   @map("destino_horario")
-  costPayableAtDestination Decimal?  @map("costo_pagadero_destino") @db.Decimal(14, 2)
-  status                  String    @default("PENDIENTE") @map("estado") @db.VarChar(24)
-  shalomOrderNumber       String?   @map("shalom_numero_orden") @db.VarChar(80)
-  shalomCode              String?   @map("shalom_codigo") @db.VarChar(40)
-  shalomEncryptedKey      String?   @map("shalom_clave_cifrada")
-  agencyOriginName        String?   @map("agencia_origen_nombre") @db.VarChar(200)
-  agencyHandoverAt        DateTime? @map("fecha_entrega_agencia") @db.Timestamptz(6)
-  agencyHandoverBy        BigInt?   @map("entregado_agencia_por")
-  customerDeliveredAt     DateTime? @map("fecha_entrega_cliente") @db.Timestamptz(6)
-  customerConfirmedBy     BigInt?   @map("confirmado_entrega_por")
-  deliveryNote            String?   @map("observacion_entrega")
-  deliveryProofUrl        String?   @map("evidencia_entrega_url")
-  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt               DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  customerConfirmedByUser User?           @relation("shipping_customer_confirmed_by", fields: [customerConfirmedBy], references: [id], onUpdate: NoAction)
-  agencyHandoverByUser    User?           @relation("shipping_agency_handover_by", fields: [agencyHandoverBy], references: [id], onUpdate: NoAction)
-  order                   Order           @relation(fields: [orderId], references: [id], onUpdate: NoAction)
-  pickupLocation          PickupLocation? @relation(fields: [pickupLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  shalomAgency            ShalomAgency?   @relation(fields: [shalomAgencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  orderId                  BigInt          @id @map("pedido_id")
+  deliveryMethod           String          @map("modalidad") @db.VarChar(10)
+  pickupLocationId         BigInt?         @map("sede_retiro_id")
+  shalomAgencyId           BigInt?         @map("shalom_agencia_id")
+  destinationName          String          @map("destino_nombre") @db.VarChar(200)
+  destinationDepartment    String          @map("destino_departamento") @db.VarChar(100)
+  destinationProvince      String?         @map("destino_provincia") @db.VarChar(100)
+  destinationDistrict      String?         @map("destino_distrito") @db.VarChar(100)
+  destinationAddress       String          @map("destino_direccion")
+  destinationPhone         String?         @map("destino_telefono") @db.VarChar(30)
+  destinationSchedule      String?         @map("destino_horario")
+  costPayableAtDestination Decimal?        @map("costo_pagadero_destino") @db.Decimal(14, 2)
+  status                   String          @default("PENDIENTE") @map("estado") @db.VarChar(24)
+  shalomOrderNumber        String?         @map("shalom_numero_orden") @db.VarChar(80)
+  shalomCode               String?         @map("shalom_codigo") @db.VarChar(40)
+  shalomEncryptedKey       String?         @map("shalom_clave_cifrada")
+  agencyOriginName         String?         @map("agencia_origen_nombre") @db.VarChar(200)
+  agencyHandoverAt         DateTime?       @map("fecha_entrega_agencia") @db.Timestamptz(6)
+  agencyHandoverBy         BigInt?         @map("entregado_agencia_por")
+  customerDeliveredAt      DateTime?       @map("fecha_entrega_cliente") @db.Timestamptz(6)
+  customerConfirmedBy      BigInt?         @map("confirmado_entrega_por")
+  deliveryNote             String?         @map("observacion_entrega")
+  deliveryProofUrl         String?         @map("evidencia_entrega_url")
+  createdAt                DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime        @default(now()) @map("updated_at") @db.Timestamptz(6)
+  customerConfirmedByUser  User?           @relation("shipping_customer_confirmed_by", fields: [customerConfirmedBy], references: [id], onUpdate: NoAction)
+  agencyHandoverByUser     User?           @relation("shipping_agency_handover_by", fields: [agencyHandoverBy], references: [id], onUpdate: NoAction)
+  order                    Order           @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  pickupLocation           PickupLocation? @relation(fields: [pickupLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  shalomAgency             ShalomAgency?   @relation(fields: [shalomAgencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@map("envios")
 }
 
 model Specification {
-  id          BigInt   @id @default(autoincrement()) @map("id")
-  name        String   @unique @map("nombre") @db.VarChar(120)
-  group       String?  @map("grupo") @db.VarChar(100)
-  unit        String?  @map("unidad") @db.VarChar(30)
-  description String?  @map("descripcion")
-  active      Boolean  @default(true) @map("activo")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
+  id                    BigInt                 @id @default(autoincrement()) @map("id")
+  name                  String                 @unique @map("nombre") @db.VarChar(120)
+  group                 String?                @map("grupo") @db.VarChar(100)
+  unit                  String?                @map("unidad") @db.VarChar(30)
+  description           String?                @map("descripcion")
+  active                Boolean                @default(true) @map("activo")
+  createdAt             DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime               @default(now()) @map("updated_at") @db.Timestamptz(6)
   productSpecifications ProductSpecification[]
 
   @@map("especificaciones")
@@ -282,9 +269,8 @@ model Favorite {
   customerId BigInt   @map("cliente_id")
   productId  BigInt   @map("producto_id")
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@id([customerId, productId])
   @@map("favoritos")
@@ -296,41 +282,38 @@ model Inventory {
   reservedStock Int      @default(0) @map("stock_reservado")
   minimumStock  Int      @default(0) @map("stock_minimo")
   updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  product Product @relation(fields: [productId], references: [id], onUpdate: NoAction)
+  product       Product  @relation(fields: [productId], references: [id], onUpdate: NoAction)
 
   @@map("inventarios")
 }
 
 model Brand {
-  id     BigInt  @id @default(autoincrement()) @map("id")
-  name   String  @unique @map("nombre") @db.VarChar(120)
-  active Boolean @default(true) @map("activo")
-
+  id       BigInt    @id @default(autoincrement()) @map("id")
+  name     String    @unique @map("nombre") @db.VarChar(120)
+  active   Boolean   @default(true) @map("activo")
   products Product[]
 
   @@map("marcas")
 }
 
 model InventoryMovement {
-  id              BigInt   @id @default(autoincrement()) @map("id")
-  productId       BigInt   @map("producto_id")
-  purchaseId      BigInt?  @map("compra_id")
-  orderId         BigInt?  @map("pedido_id")
-  type            String   @map("tipo") @db.VarChar(20)
-  quantity        Int      @map("cantidad")
-  stockBefore     Int      @map("stock_anterior")
-  stockAfter      Int      @map("stock_nuevo")
-  reservedBefore  Int      @map("reservado_anterior")
-  reservedAfter   Int      @map("reservado_nuevo")
-  reason          String?  @map("motivo") @db.VarChar(255)
-  userId          BigInt?  @map("usuario_id")
-  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  purchase Purchase? @relation(fields: [purchaseId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  order    Order?    @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  product  Product   @relation(fields: [productId], references: [id], onUpdate: NoAction)
-  user     User?     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  id             BigInt    @id @default(autoincrement()) @map("id")
+  productId      BigInt    @map("producto_id")
+  purchaseId     BigInt?   @map("compra_id")
+  orderId        BigInt?   @map("pedido_id")
+  type           String    @map("tipo") @db.VarChar(20)
+  quantity       Int       @map("cantidad")
+  stockBefore    Int       @map("stock_anterior")
+  stockAfter     Int       @map("stock_nuevo")
+  reservedBefore Int       @map("reservado_anterior")
+  reservedAfter  Int       @map("reservado_nuevo")
+  reason         String?   @map("motivo") @db.VarChar(255)
+  userId         BigInt?   @map("usuario_id")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  purchase       Purchase? @relation(fields: [purchaseId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  order          Order?    @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  product        Product   @relation(fields: [productId], references: [id], onUpdate: NoAction)
+  user           User?     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@index([purchaseId], map: "idx_movimientos_compra")
   @@index([productId, createdAt(sort: Desc)], map: "idx_movimientos_producto_fecha")
@@ -347,9 +330,8 @@ model Notification {
   message    String    @map("mensaje")
   readAt     DateTime? @map("leida_en") @db.Timestamptz(6)
   createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  customer Customer? @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  user     User?     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@index([customerId, createdAt(sort: Desc)], map: "idx_notificaciones_cliente")
   @@index([userId, createdAt(sort: Desc)], map: "idx_notificaciones_usuario")
@@ -366,8 +348,7 @@ model PaymentEvent {
   receivedAt      DateTime  @default(now()) @map("recibido_en") @db.Timestamptz(6)
   processedAt     DateTime? @map("procesado_en") @db.Timestamptz(6)
   errorMessage    String?   @map("mensaje_error")
-
-  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  payment         Payment?  @relation(fields: [paymentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@map("pago_eventos")
 }
@@ -392,10 +373,9 @@ model Payment {
   refundedAt            DateTime?      @map("reembolsado_en") @db.Timestamptz(6)
   createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt             DateTime       @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  events  PaymentEvent[]
-  order   Order          @relation(fields: [orderId], references: [id], onUpdate: NoAction)
-  refunds Refund[]
+  events                PaymentEvent[]
+  order                 Order          @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  refunds               Refund[]
 
   @@index([orderId], map: "idx_pagos_pedido")
   @@map("pagos")
@@ -408,32 +388,30 @@ model OrderConsignee {
   documentNumber String   @map("numero_documento") @db.VarChar(30)
   phone          String   @map("telefono") @db.VarChar(30)
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  order Order @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  order          Order    @relation(fields: [orderId], references: [id], onUpdate: NoAction)
 
   @@map("pedido_consignatarios")
 }
 
 model OrderDetail {
-  id                 BigInt   @id @default(autoincrement()) @map("id")
-  orderId            BigInt   @map("pedido_id")
-  productId          BigInt   @map("producto_id")
-  promotionId        BigInt?  @map("promocion_id")
-  productSku         String   @map("producto_sku") @db.VarChar(80)
-  productName        String   @map("producto_nombre") @db.VarChar(200)
-  quantity           Int      @map("cantidad")
-  unitPrice          Decimal  @map("precio_unitario") @db.Decimal(14, 2)
-  discountPercentage Decimal  @default(0) @map("descuento_porcentaje") @db.Decimal(5, 2)
-  discount           Decimal  @default(0) @map("descuento") @db.Decimal(14, 2)
-  tax                Decimal  @default(0) @map("impuesto") @db.Decimal(14, 2)
-  total              Decimal  @map("total") @db.Decimal(14, 2)
-
-  order            Order             @relation(fields: [orderId], references: [id], onUpdate: NoAction)
-  product          Product           @relation(fields: [productId], references: [id], onUpdate: NoAction)
-  promotion        ProductPromotion? @relation("order_detail_promotion", fields: [promotionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  promotionProduct ProductPromotion? @relation("order_detail_promotion_product", fields: [promotionId, productId], references: [id, productId], onDelete: NoAction, onUpdate: NoAction)
-  review           ProductReview?
-  reservation      StockReservation?
+  id                 BigInt            @id @default(autoincrement()) @map("id")
+  orderId            BigInt            @map("pedido_id")
+  productId          BigInt            @map("producto_id")
+  promotionId        BigInt?           @map("promocion_id")
+  productSku         String            @map("producto_sku") @db.VarChar(80)
+  productName        String            @map("producto_nombre") @db.VarChar(200)
+  quantity           Int               @map("cantidad")
+  unitPrice          Decimal           @map("precio_unitario") @db.Decimal(14, 2)
+  discountPercentage Decimal           @default(0) @map("descuento_porcentaje") @db.Decimal(5, 2)
+  discount           Decimal           @default(0) @map("descuento") @db.Decimal(14, 2)
+  tax                Decimal           @default(0) @map("impuesto") @db.Decimal(14, 2)
+  total              Decimal           @map("total") @db.Decimal(14, 2)
+  order              Order             @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  product            Product           @relation(fields: [productId], references: [id], onUpdate: NoAction)
+  promotion          ProductPromotion? @relation("order_detail_promotion", fields: [promotionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  promotionProduct   ProductPromotion? @relation("order_detail_promotion_product", fields: [promotionId, productId], references: [id, productId], onDelete: NoAction, onUpdate: NoAction)
+  review             ProductReview?
+  reservation        StockReservation?
 
   @@unique([orderId, productId])
   @@index([orderId], map: "idx_pedido_detalles_pedido")
@@ -442,18 +420,17 @@ model OrderDetail {
 }
 
 model OrderEvent {
-  id           BigInt   @id @default(autoincrement()) @map("id")
-  orderId      BigInt   @map("pedido_id")
-  userId       BigInt?  @map("usuario_id")
-  origin       String   @map("origen") @db.VarChar(20)
-  eventType    String   @map("tipo_evento") @db.VarChar(20)
-  stateBefore  String?  @map("estado_anterior") @db.VarChar(30)
-  stateNew     String   @map("estado_nuevo") @db.VarChar(30)
-  description  String?  @map("descripcion")
-  occurredAt   DateTime @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
-
-  order Order @relation(fields: [orderId], references: [id], onUpdate: NoAction)
-  user  User? @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  id          BigInt   @id @default(autoincrement()) @map("id")
+  orderId     BigInt   @map("pedido_id")
+  userId      BigInt?  @map("usuario_id")
+  origin      String   @map("origen") @db.VarChar(20)
+  eventType   String   @map("tipo_evento") @db.VarChar(20)
+  stateBefore String?  @map("estado_anterior") @db.VarChar(30)
+  stateNew    String   @map("estado_nuevo") @db.VarChar(30)
+  description String?  @map("descripcion")
+  occurredAt  DateTime @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
+  order       Order    @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@index([orderId, occurredAt, id], map: "idx_pedido_eventos_fecha")
   @@map("pedido_eventos")
@@ -469,42 +446,40 @@ model OrderBilling {
   email          String   @map("correo") @db.VarChar(254)
   taxAddress     String?  @map("direccion_fiscal")
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  order Order @relation(fields: [orderId], references: [id], onUpdate: NoAction)
+  order          Order    @relation(fields: [orderId], references: [id], onUpdate: NoAction)
 
   @@map("pedido_facturacion")
 }
 
 model Order {
-  id                   BigInt    @id @default(autoincrement()) @map("id")
-  number               String    @unique @map("numero") @db.VarChar(40)
-  customerId           BigInt?   @map("cliente_id")
-  couponId             BigInt?   @map("cupon_id")
-  originCartId         BigInt?   @unique @map("carrito_origen_id")
-  currency             String    @default("PEN") @map("moneda") @db.Char(3)
-  subtotal             Decimal   @map("subtotal") @db.Decimal(14, 2)
-  discount             Decimal   @default(0) @map("descuento") @db.Decimal(14, 2)
-  shippingCost         Decimal   @default(0) @map("costo_envio") @db.Decimal(14, 2)
-  tax                  Decimal   @default(0) @map("impuesto") @db.Decimal(14, 2)
-  total                Decimal   @map("total") @db.Decimal(14, 2)
-  status               String    @default("PENDIENTE") @map("estado") @db.VarChar(20)
-  reservationExpiresAt DateTime? @map("reserva_vence_en") @db.Timestamptz(6)
-  customerNotes        String?   @map("notas_cliente")
-  internalNotes        String?   @map("notas_internas")
-  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt            DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  receipts    Receipt[]
-  shipping    Shipping?
-  movements   InventoryMovement[]
-  payments    Payment[]
-  consignee   OrderConsignee?
-  details     OrderDetail[]
-  events      OrderEvent[]
-  billing     OrderBilling?
-  cart        Cart?               @relation(fields: [originCartId], references: [id], onUpdate: NoAction)
-  customer    Customer?           @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  coupon      Coupon?             @relation(fields: [couponId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  id                   BigInt              @id @default(autoincrement()) @map("id")
+  number               String              @unique @map("numero") @db.VarChar(40)
+  customerId           BigInt?             @map("cliente_id")
+  couponId             BigInt?             @map("cupon_id")
+  originCartId         BigInt?             @unique @map("carrito_origen_id")
+  currency             String              @default("PEN") @map("moneda") @db.Char(3)
+  subtotal             Decimal             @map("subtotal") @db.Decimal(14, 2)
+  discount             Decimal             @default(0) @map("descuento") @db.Decimal(14, 2)
+  shippingCost         Decimal             @default(0) @map("costo_envio") @db.Decimal(14, 2)
+  tax                  Decimal             @default(0) @map("impuesto") @db.Decimal(14, 2)
+  total                Decimal             @map("total") @db.Decimal(14, 2)
+  status               String              @default("PENDIENTE") @map("estado") @db.VarChar(20)
+  reservationExpiresAt DateTime?           @map("reserva_vence_en") @db.Timestamptz(6)
+  customerNotes        String?             @map("notas_cliente")
+  internalNotes        String?             @map("notas_internas")
+  createdAt            DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime            @default(now()) @map("updated_at") @db.Timestamptz(6)
+  receipts             Receipt[]
+  shipping             Shipping?
+  movements            InventoryMovement[]
+  payments             Payment[]
+  consignee            OrderConsignee?
+  details              OrderDetail[]
+  events               OrderEvent[]
+  billing              OrderBilling?
+  cart                 Cart?               @relation(fields: [originCartId], references: [id], onUpdate: NoAction)
+  customer             Customer?           @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  coupon               Coupon?             @relation(fields: [couponId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@index([customerId, createdAt(sort: Desc)], map: "idx_pedidos_cliente_fecha")
   @@index([couponId], map: "idx_pedidos_cupon")
@@ -514,13 +489,12 @@ model Order {
 }
 
 model ProductSpecification {
-  productId       BigInt @map("producto_id")
-  specificationId BigInt @map("especificacion_id")
-  value           String @map("valor")
-  position        Int    @default(0) @map("posicion")
-
-  specification Specification @relation(fields: [specificationId], references: [id], onUpdate: NoAction)
-  product       Product       @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId       BigInt        @map("producto_id")
+  specificationId BigInt        @map("especificacion_id")
+  value           String        @map("valor")
+  position        Int           @default(0) @map("posicion")
+  specification   Specification @relation(fields: [specificationId], references: [id], onUpdate: NoAction)
+  product         Product       @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@id([productId, specificationId])
   @@map("producto_especificaciones")
@@ -532,25 +506,23 @@ model ProductImage {
   url       String  @map("url")
   altText   String? @map("texto_alt") @db.VarChar(255)
   position  Int     @default(0) @map("posicion")
-
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([productId, position])
   @@map("producto_imagenes")
 }
 
 model ProductPromotion {
-  id                 BigInt   @id @default(autoincrement()) @map("id")
-  productId          BigInt   @map("producto_id")
-  name               String   @map("nombre") @db.VarChar(160)
-  description        String?  @map("descripcion")
-  discountPercentage Decimal  @map("descuento_porcentaje") @db.Decimal(5, 2)
-  startsAt           DateTime @map("inicia_en") @db.Timestamptz(6)
-  endsAt             DateTime @map("termina_en") @db.Timestamptz(6)
-  active             Boolean  @default(true) @map("activo")
-  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
+  id                 BigInt        @id @default(autoincrement()) @map("id")
+  productId          BigInt        @map("producto_id")
+  name               String        @map("nombre") @db.VarChar(160)
+  description        String?       @map("descripcion")
+  discountPercentage Decimal       @map("descuento_porcentaje") @db.Decimal(5, 2)
+  startsAt           DateTime      @map("inicia_en") @db.Timestamptz(6)
+  endsAt             DateTime      @map("termina_en") @db.Timestamptz(6)
+  active             Boolean       @default(true) @map("activo")
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
   detailsById        OrderDetail[] @relation("order_detail_promotion")
   detailsByIdAndProd OrderDetail[] @relation("order_detail_promotion_product")
   product            Product       @relation(fields: [productId], references: [id], onUpdate: NoAction)
@@ -560,42 +532,41 @@ model ProductPromotion {
 }
 
 model ProductReview {
-  id            BigInt    @id @default(autoincrement()) @map("id")
-  productId     BigInt    @map("producto_id")
-  customerId    BigInt    @map("cliente_id")
-  orderDetailId BigInt?   @unique @map("pedido_detalle_id")
-  rating        Int       @map("calificacion") @db.SmallInt
-  title         String?   @map("titulo") @db.VarChar(150)
-  comment       String    @map("comentario")
-  status        String    @default("PENDIENTE") @map("estado") @db.VarChar(20)
-  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  customer    Customer     @relation(fields: [customerId], references: [id], onUpdate: NoAction)
-  orderDetail OrderDetail? @relation(fields: [orderDetailId], references: [id], onUpdate: NoAction)
-  product     Product      @relation(fields: [productId], references: [id], onUpdate: NoAction)
+  id            BigInt       @id @default(autoincrement()) @map("id")
+  productId     BigInt       @map("producto_id")
+  customerId    BigInt       @map("cliente_id")
+  orderDetailId BigInt?      @unique @map("pedido_detalle_id")
+  rating        Int          @map("calificacion") @db.SmallInt
+  title         String?      @map("titulo") @db.VarChar(150)
+  comment       String       @map("comentario")
+  status        String       @default("PENDIENTE") @map("estado") @db.VarChar(20)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime     @default(now()) @map("updated_at") @db.Timestamptz(6)
+  customer      Customer     @relation(fields: [customerId], references: [id], onUpdate: NoAction)
+  orderDetail   OrderDetail? @relation(fields: [orderDetailId], references: [id], onUpdate: NoAction)
+  product       Product      @relation(fields: [productId], references: [id], onUpdate: NoAction)
 
   @@index([productId, status], map: "idx_resenas_prod_estado")
   @@map("producto_resenas")
 }
 
 model Product {
-  id             BigInt   @id @default(autoincrement()) @map("id")
-  subcategoryId  BigInt   @map("subcategoria_id")
-  brandId        BigInt?  @map("marca_id")
-  sku            String   @unique @map("sku") @db.VarChar(80)
-  name           String   @map("nombre") @db.VarChar(200)
-  imageUrl       String?  @map("imagen_url")
-  description    String?  @map("descripcion")
-  purchasePrice  Decimal  @default(0) @map("precio_compra") @db.Decimal(14, 2)
-  salePrice      Decimal  @map("precio_venta") @db.Decimal(14, 2)
-  discount       Decimal  @default(0) @map("descuento") @db.Decimal(5, 2)
-  weightKg       Decimal? @map("peso_kg") @db.Decimal(12, 3)
-  warrantyMonths Int?     @map("garantia_meses") @db.SmallInt
-  status         String   @default("ACTIVO") @map("estado") @db.VarChar(15)
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
+  id              BigInt                 @id @default(autoincrement()) @map("id")
+  subcategoryId   BigInt                 @map("subcategoria_id")
+  brandId         BigInt?                @map("marca_id")
+  sku             String                 @unique @map("sku") @db.VarChar(80)
+  name            String                 @map("nombre") @db.VarChar(200)
+  imageUrl        String?                @map("imagen_url")
+  description     String?                @map("descripcion")
+  purchasePrice   Decimal                @default(0) @map("precio_compra") @db.Decimal(14, 2)
+  salePrice       Decimal                @map("precio_venta") @db.Decimal(14, 2)
+  discount        Decimal                @default(0) @map("descuento") @db.Decimal(5, 2)
+  weightKg        Decimal?               @map("peso_kg") @db.Decimal(12, 3)
+  warrantyMonths  Int?                   @map("garantia_meses") @db.SmallInt
+  status          String                 @default("ACTIVO") @map("estado") @db.VarChar(15)
+  createdAt       DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime               @default(now()) @map("updated_at") @db.Timestamptz(6)
+  stockAlerts     StockAlert[]
   cartItems       CartItem[]
   purchaseDetails PurchaseDetail[]
   favorites       Favorite[]
@@ -606,7 +577,6 @@ model Product {
   images          ProductImage[]
   promotions      ProductPromotion[]
   reviews         ProductReview[]
-  stockAlerts     StockAlert[]
   brand           Brand?                 @relation(fields: [brandId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   subcategory     Subcategory            @relation(fields: [subcategoryId], references: [id], onUpdate: NoAction)
 
@@ -617,17 +587,16 @@ model Product {
 }
 
 model Supplier {
-  id        BigInt   @id @default(autoincrement()) @map("id")
-  name      String   @map("nombre") @db.VarChar(200)
-  ruc       String?  @unique @map("ruc") @db.VarChar(11)
-  phone     String?  @map("telefono") @db.VarChar(30)
-  email     String?  @map("email") @db.VarChar(254)
-  address   String?  @map("direccion")
-  contact   String?  @map("contacto") @db.VarChar(160)
-  active    Boolean  @default(true) @map("activo")
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
+  id        BigInt     @id @default(autoincrement()) @map("id")
+  name      String     @map("nombre") @db.VarChar(200)
+  ruc       String?    @unique @map("ruc") @db.VarChar(11)
+  phone     String?    @map("telefono") @db.VarChar(30)
+  email     String?    @map("email") @db.VarChar(254)
+  address   String?    @map("direccion")
+  contact   String?    @map("contacto") @db.VarChar(160)
+  active    Boolean    @default(true) @map("activo")
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
   purchases Purchase[]
 
   @@map("proveedores")
@@ -643,22 +612,20 @@ model Refund {
   reason         String?  @map("motivo")
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  payment Payment @relation(fields: [paymentId], references: [id], onUpdate: NoAction)
+  payment        Payment  @relation(fields: [paymentId], references: [id], onUpdate: NoAction)
 
   @@index([paymentId], map: "idx_reembolsos_pago")
   @@map("reembolsos")
 }
 
 model StockReservation {
-  orderId   BigInt   @map("pedido_id")
-  productId BigInt   @map("producto_id")
-  quantity  Int      @map("cantidad")
-  status    String   @default("ACTIVA") @map("estado") @db.VarChar(15)
-  expiresAt DateTime @map("vence_en") @db.Timestamptz(6)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
+  orderId     BigInt      @map("pedido_id")
+  productId   BigInt      @map("producto_id")
+  quantity    Int         @map("cantidad")
+  status      String      @default("ACTIVA") @map("estado") @db.VarChar(15)
+  expiresAt   DateTime    @map("vence_en") @db.Timestamptz(6)
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime    @default(now()) @map("updated_at") @db.Timestamptz(6)
   orderDetail OrderDetail @relation(fields: [orderId, productId], references: [orderId, productId], onDelete: NoAction, onUpdate: NoAction)
 
   @@id([orderId, productId])
@@ -666,64 +633,60 @@ model StockReservation {
 }
 
 model Role {
-  id        BigInt   @id @default(autoincrement()) @map("id")
-  code      String   @unique @map("codigo") @db.VarChar(40)
-  name      String   @map("nombre") @db.VarChar(80)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-
+  id        BigInt     @id @default(autoincrement()) @map("id")
+  code      String     @unique @map("codigo") @db.VarChar(40)
+  name      String     @map("nombre") @db.VarChar(80)
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   userRoles UserRole[]
 
   @@map("roles")
 }
 
 model PickupLocation {
-  id         BigInt   @id @default(autoincrement()) @map("id")
-  name       String   @map("nombre") @db.VarChar(160)
-  department String   @default("Lima") @map("departamento") @db.VarChar(100)
-  province   String   @default("Lima") @map("provincia") @db.VarChar(100)
-  district   String   @map("distrito") @db.VarChar(100)
-  address    String   @map("direccion")
-  reference  String?  @map("referencia")
-  phone      String?  @map("telefono") @db.VarChar(30)
-  schedule   String?  @map("horario")
-  active     Boolean  @default(true) @map("activo")
-  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  shippings Shipping[]
+  id         BigInt     @id @default(autoincrement()) @map("id")
+  name       String     @map("nombre") @db.VarChar(160)
+  department String     @default("Lima") @map("departamento") @db.VarChar(100)
+  province   String     @default("Lima") @map("provincia") @db.VarChar(100)
+  district   String     @map("distrito") @db.VarChar(100)
+  address    String     @map("direccion")
+  reference  String?    @map("referencia")
+  phone      String?    @map("telefono") @db.VarChar(30)
+  schedule   String?    @map("horario")
+  active     Boolean    @default(true) @map("activo")
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
+  shippings  Shipping[]
 
   @@map("sedes_retiro")
 }
 
 model ShalomAgency {
-  id           BigInt   @id @default(autoincrement()) @map("id")
-  externalCode String?  @unique @map("codigo_externo") @db.VarChar(80)
-  name         String   @map("nombre") @db.VarChar(200)
-  department   String   @map("departamento") @db.VarChar(100)
-  province     String?  @map("provincia") @db.VarChar(100)
-  district     String?  @map("distrito") @db.VarChar(100)
-  address      String   @map("direccion")
-  phone        String?  @map("telefono") @db.VarChar(30)
-  schedule     String?  @map("horario")
-  active       Boolean  @default(true) @map("activo")
-  updatedAt    DateTime @default(now()) @map("actualizado_en") @db.Timestamptz(6)
-
-  shippings Shipping[]
+  id           BigInt     @id @default(autoincrement()) @map("id")
+  externalCode String?    @unique @map("codigo_externo") @db.VarChar(80)
+  name         String     @map("nombre") @db.VarChar(200)
+  department   String     @map("departamento") @db.VarChar(100)
+  province     String?    @map("provincia") @db.VarChar(100)
+  district     String?    @map("distrito") @db.VarChar(100)
+  address      String     @map("direccion")
+  phone        String?    @map("telefono") @db.VarChar(30)
+  schedule     String?    @map("horario")
+  active       Boolean    @default(true) @map("activo")
+  updatedAt    DateTime   @default(now()) @map("actualizado_en") @db.Timestamptz(6)
+  shippings    Shipping[]
 
   @@map("shalom_agencias")
 }
 
 model Subcategory {
-  id          BigInt   @id @default(autoincrement()) @map("id")
-  categoryId  BigInt   @map("categoria_id")
-  name        String   @map("nombre") @db.VarChar(120)
-  description String?  @map("descripcion")
-  active      Boolean  @default(true) @map("activo")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  products Product[]
-  category Category  @relation(fields: [categoryId], references: [id], onUpdate: NoAction)
+  id          BigInt    @id @default(autoincrement()) @map("id")
+  categoryId  BigInt    @map("categoria_id")
+  name        String    @map("nombre") @db.VarChar(120)
+  description String?   @map("descripcion")
+  active      Boolean   @default(true) @map("activo")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  products    Product[]
+  category    Category  @relation(fields: [categoryId], references: [id], onUpdate: NoAction)
 
   @@unique([categoryId, name])
   @@map("subcategorias")
@@ -732,34 +695,33 @@ model Subcategory {
 model UserRole {
   userId BigInt @map("usuario_id")
   roleId BigInt @map("rol_id")
-
-  role Role @relation(fields: [roleId], references: [id], onUpdate: NoAction)
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  role   Role   @relation(fields: [roleId], references: [id], onUpdate: NoAction)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@id([userId, roleId])
   @@index([roleId], map: "idx_usuario_roles_rol")
   @@map("usuario_roles")
 }
 
+/// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
 model User {
-  id                BigInt    @id @default(autoincrement()) @map("id")
-  name              String    @map("nombre") @db.VarChar(160)
-  email             String    @map("email") @db.VarChar(254)
-  passwordHash      String    @map("password_hash") @db.VarChar(255)
-  emailVerifiedAt   DateTime? @map("email_verificado_en") @db.Timestamptz(6)
-  phone             String?   @map("telefono") @db.VarChar(30)
-  active            Boolean   @default(true) @map("activo")
-  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt         DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  audits                   Audit[]
-  purchases                Purchase[]
-  confirmedDeliveries      Shipping[]          @relation("shipping_customer_confirmed_by")
-  agencyHandovers          Shipping[]          @relation("shipping_agency_handover_by")
-  movements                InventoryMovement[]
-  notifications            Notification[]
-  orderEvents              OrderEvent[]
-  userRoles                UserRole[]
+  id                  BigInt              @id @default(autoincrement()) @map("id")
+  name                String              @map("nombre") @db.VarChar(160)
+  email               String              @map("email") @db.VarChar(254)
+  passwordHash        String              @map("password_hash") @db.VarChar(255)
+  emailVerifiedAt     DateTime?           @map("email_verificado_en") @db.Timestamptz(6)
+  phone               String?             @map("telefono") @db.VarChar(30)
+  active              Boolean             @default(true) @map("activo")
+  createdAt           DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime            @default(now()) @map("updated_at") @db.Timestamptz(6)
+  audits              Audit[]
+  purchases           Purchase[]
+  confirmedDeliveries Shipping[]          @relation("shipping_customer_confirmed_by")
+  agencyHandovers     Shipping[]          @relation("shipping_agency_handover_by")
+  movements           InventoryMovement[]
+  notifications       Notification[]
+  orderEvents         OrderEvent[]
+  userRoles           UserRole[]
 
   @@map("usuarios")
 }
@@ -774,10 +736,10 @@ model Claim {
   email            String    @map("email") @db.VarChar(254)
   phone            String    @map("telefono") @db.VarChar(30)
   orderNumber      String?   @map("pedido_numero") @db.VarChar(40)
-  detail           String    @map("detalle") @db.Text
-  consumerRequest  String    @map("pedido_consumidor") @db.Text
+  detail           String    @map("detalle")
+  consumerRequest  String    @map("pedido_consumidor")
   status           String    @default("PENDIENTE") @map("estado") @db.VarChar(30)
-  providerResponse String?   @map("respuesta_proveedor") @db.Text
+  providerResponse String?   @map("respuesta_proveedor")
   respondedAt      DateTime? @map("respondido_en") @db.Timestamptz(6)
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
@@ -787,22 +749,21 @@ model Claim {
 }
 
 model RmaRequest {
-  id            BigInt   @id @default(autoincrement()) @map("id")
-  code          String   @unique @map("codigo") @db.VarChar(30)
-  orderNumber   String   @map("pedido_numero") @db.VarChar(40)
-  customerId    BigInt?  @map("cliente_id")
-  customerEmail String   @map("cliente_email") @db.VarChar(254)
-  productSku    String   @map("producto_sku") @db.VarChar(80)
-  productName   String   @map("producto_nombre") @db.VarChar(255)
-  serialNumber  String   @map("numero_serie") @db.VarChar(120)
-  reason        String   @map("motivo") @db.Text
-  status        String   @default("SOLICITADO") @map("estado") @db.VarChar(30)
-  diagnosis     String?  @map("diagnostico") @db.Text
-  resolution    String?  @map("resolucion") @db.Text
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-
-  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  id            BigInt    @id @default(autoincrement()) @map("id")
+  code          String    @unique @map("codigo") @db.VarChar(30)
+  orderNumber   String    @map("pedido_numero") @db.VarChar(40)
+  customerId    BigInt?   @map("cliente_id")
+  customerEmail String    @map("cliente_email") @db.VarChar(254)
+  productSku    String    @map("producto_sku") @db.VarChar(80)
+  productName   String    @map("producto_nombre") @db.VarChar(255)
+  serialNumber  String    @map("numero_serie") @db.VarChar(120)
+  reason        String    @map("motivo")
+  status        String    @default("SOLICITADO") @map("estado") @db.VarChar(30)
+  diagnosis     String?   @map("diagnostico")
+  resolution    String?   @map("resolucion")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  customer      Customer? @relation(fields: [customerId], references: [id], onUpdate: NoAction)
 
   @@index([createdAt(sort: Desc)], map: "idx_garantias_created")
   @@map("garantias_rma")
@@ -815,8 +776,7 @@ model StockAlert {
   notified   Boolean   @default(false) @map("notificado")
   notifiedAt DateTime? @map("notificado_en") @db.Timestamptz(6)
   createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([productId, email])
   @@map("alertas_stock")

@@ -1,0 +1,20 @@
+﻿
+Key                        Value                        
+---                        -----                        
+Connection                 keep-alive                   
+Vary                       Accept-Encoding              
+Cross-Origin-Opener-Policy same-origin-allow-popups     
+Referrer-Policy            no-referrer-when-downgrade   
+X-Content-Type-Options     nosniff                      
+X-Frame-Options            SAMEORIGIN                   
+Accept-Ranges              bytes                        
+Content-Length             1961                         
+Cache-Control              no-cache                     
+Content-Type               text/html                    
+Date                       Sat, 05 Dec 2026 07:24:03 GMT
+ETag                       "6b13aaad-7a9"               
+Last-Modified              Sat, 05 Dec 2026 06:09:49 GMT
+Server                     nginx                        
+
+
+

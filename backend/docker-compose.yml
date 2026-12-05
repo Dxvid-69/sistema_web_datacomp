@@ -16,7 +16,7 @@ services:
       - ./prisma/migrations/0001_baseline/migration.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
       - ./prisma/init_sequence.sql:/docker-entrypoint-initdb.d/02_sequence.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-datacomp_db}"]
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-datacomp_db}" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -33,9 +33,8 @@ services:
       - .env
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgrespassword}@postgres:5432/${POSTGRES_DB:-datacomp_db}?schema=public
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT:-3000}/api/v1/health || exit 1"]
+      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT:-3000}/api/v1/health || exit 1" ]
       interval: 15s
       timeout: 5s
       start_period: 20s

@@ -1,1 +1,0 @@
-{"version":3,"file":"shipping-transition.policy.js","sourceRoot":"","sources":["../../../../../src/modules/shipping/domain/policies/shipping-transition.policy.ts"],"names":[],"mappings":";;;AAEA,6EAAwE;AAExE,MAAa,wBAAwB;IACnC,MAAM,CAAC,UAAU,CACf,OAAuB,EACvB,IAAoB,EACpB,MAAsB;QAEtB,OAAO,6CAAoB,CAAC,UAAU,CAAC,OAAO,EAAE,IAAI,EAAE,MAAM,CAAC,CAAC;IAChE,CAAC;CACF;AARD,4DAQC"}

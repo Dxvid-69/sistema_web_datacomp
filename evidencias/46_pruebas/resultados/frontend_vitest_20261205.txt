@@ -1,0 +1,25 @@
+﻿
+> react-example@0.0.0 test
+> vitest run --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/Personal/Documents/UNI/Repositorio Git Clone/ecommerce/ecommerce_datacomp/frontend[39m
+
+ [32m✓[39m src/shared/api/session/token-storage.test.ts[2m > [22mtokenStorage[2m > [22mstores and retrieves customer tokens[32m 11[2mms[22m[39m
+ [32m✓[39m src/shared/api/session/token-storage.test.ts[2m > [22mtokenStorage[2m > [22mstores and retrieves admin tokens independently[32m 2[2mms[22m[39m
+ [32m✓[39m src/shared/api/session/token-storage.test.ts[2m > [22mtokenStorage[2m > [22mmanages guest token generation and retrieval[32m 2[2mms[22m[39m
+ [32m✓[39m src/entities/product/lib/product.mapper.test.ts[2m > [22mproduct.mapper[2m > [22mmaps backend DTO to frontend Product interface with correct types and visual deductions[32m 15[2mms[22m[39m
+ [32m✓[39m src/entities/product/lib/product.mapper.test.ts[2m > [22mproduct.mapper[2m > [22mdeduces visualType for GPU hardware properly[32m 1[2mms[22m[39m
+ [32m✓[39m src/shared/api/errors/api-error.mapper.test.ts[2m > [22mmapAxiosErrorToApiError[2m > [22mmaps RFC 7807 Problem Details correctly[32m 15[2mms[22m[39m
+ [32m✓[39m src/shared/api/errors/api-error.mapper.test.ts[2m > [22mmapAxiosErrorToApiError[2m > [22mhandles network errors with fallback[32m 2[2mms[22m[39m
+ [32m✓[39m src/shared/api/errors/api-error.mapper.test.ts[2m > [22mmapAxiosErrorToApiError[2m > [22mhandles timeout errors[32m 1[2mms[22m[39m
+ [32m✓[39m src/shared/lib/comprobante-template.test.ts[2m > [22mcomprobante-template[2m > [22mconvierte montos numéricos a letras formato SUNAT Perú[32m 9[2mms[22m[39m
+ [32m✓[39m src/shared/lib/comprobante-template.test.ts[2m > [22mcomprobante-template[2m > [22mgenera plantilla HTML A4 con rojo del sistema, logo DataComp, ítems reales y sin placeholders[32m 75[2mms[22m[39m
+ [32m✓[39m src/shared/lib/comprobante-template.test.ts[2m > [22mcomprobante-template[2m > [22mcuadra exactamente Op. Gravada + IGV = Importe Total incluso con descuentos[32m 3[2mms[22m[39m
+ [32m✓[39m src/shared/lib/comprobante-template.test.ts[2m > [22mcomprobante-template[2m > [22msepara abstracción y renderizador mediante el patrón Bridge[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 03:18:15
+[2m   Duration [22m 1.68s[2m (import 47%, transform 25%, tests 16%, worker 11%, environment 1%)[22m
+
