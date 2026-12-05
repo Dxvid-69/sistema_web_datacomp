@@ -381,6 +381,76 @@ async function main() {
   }
   console.log('✔ Initial discount coupons seeded.');
 
+  // 11. Reseñas de ejemplo
+  const sampleCustomer = await prisma.customer.upsert({
+    where: { email: 'cliente.demo@datacomp.pe' },
+    update: {},
+    create: {
+      name: 'Cliente Demo Datacomp',
+      email: 'cliente.demo@datacomp.pe',
+      phone: '987654321',
+      documentType: 'DNI',
+      documentNumber: '72345678',
+      active: true,
+    },
+  });
+
+  const firstProduct = await prisma.product.findFirst({ orderBy: { id: 'asc' } });
+  if (firstProduct) {
+    const existingReviews = await prisma.productReview.count();
+    if (existingReviews === 0) {
+      await prisma.productReview.create({
+        data: {
+          productId: firstProduct.id,
+          customerId: sampleCustomer.id,
+          rating: 5,
+          title: 'Excelente equipo y entrega puntual',
+          comment: 'Rendimiento sobresaliente desde el primer día y embalaje seguro.',
+          status: 'PUBLICADA',
+        },
+      });
+    }
+  }
+
+  // 12. Reclamaciones y Garantías RMA de ejemplo
+  await prisma.claim.upsert({
+    where: { code: 'REC-2026-0001' },
+    update: {},
+    create: {
+      code: 'REC-2026-0001',
+      type: 'RECLAMO',
+      customerName: 'Mario Almeida',
+      documentType: 'DNI',
+      documentNumber: '72458912',
+      email: 'marioalmeida1467@gmail.com',
+      phone: '987654321',
+      orderNumber: 'PED-001056',
+      detail: 'El paquete llegó con la caja exterior ligeramente golpeada en una esquina, aunque el equipo interior funciona.',
+      consumerRequest: 'Solicito verificación de registro de embalaje y constancia de garantía vigente.',
+      status: 'ATENDIDO',
+      providerResponse: 'Se verificó que el equipo cuenta con garantía integral de 12 meses.',
+      respondedAt: new Date(),
+    },
+  });
+
+  await prisma.rmaRequest.upsert({
+    where: { code: 'RMA-2026-0001' },
+    update: {},
+    create: {
+      code: 'RMA-2026-0001',
+      orderNumber: 'PED-001056',
+      customerId: sampleCustomer.id,
+      customerEmail: 'marioalmeida1467@gmail.com',
+      productSku: firstProduct?.sku || 'LAP-ASUS-ROG-001',
+      productName: firstProduct?.name || 'Laptop ASUS ROG Strix G16',
+      serialNumber: 'SN-ASUS-G16-994821A',
+      reason: 'Zumbido leve en el ventilador derecho al superar el 80% de carga gráfica.',
+      status: 'EN_REVISION',
+      diagnosis: 'Ingreso a laboratorio técnico para prueba de estrés térmico.',
+    },
+  });
+  console.log('✔ Sample reviews, claims, and RMA requests seeded.');
+
   console.log('🚀 Seeding completed successfully!');
 }
 

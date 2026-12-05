@@ -10,6 +10,7 @@ exports.NotificationsModule = void 0;
 const common_1 = require("@nestjs/common");
 const notifications_service_1 = require("./application/services/notifications.service");
 const email_service_1 = require("./application/services/email.service");
+const receipt_pdf_service_1 = require("./application/services/receipt-pdf.service");
 const notifications_controller_1 = require("./presentation/controllers/notifications.controller");
 const domain_notification_listener_1 = require("./application/listeners/domain-notification.listener");
 let NotificationsModule = class NotificationsModule {
@@ -18,8 +19,8 @@ exports.NotificationsModule = NotificationsModule;
 exports.NotificationsModule = NotificationsModule = __decorate([
     (0, common_1.Module)({
         controllers: [notifications_controller_1.NotificationsController],
-        providers: [notifications_service_1.NotificationsService, email_service_1.EmailService, domain_notification_listener_1.DomainNotificationListener],
-        exports: [notifications_service_1.NotificationsService, email_service_1.EmailService],
+        providers: [notifications_service_1.NotificationsService, email_service_1.EmailService, receipt_pdf_service_1.ReceiptPdfService, domain_notification_listener_1.DomainNotificationListener],
+        exports: [notifications_service_1.NotificationsService, email_service_1.EmailService, receipt_pdf_service_1.ReceiptPdfService],
     })
 ], NotificationsModule);
 //# sourceMappingURL=notifications.module.js.map

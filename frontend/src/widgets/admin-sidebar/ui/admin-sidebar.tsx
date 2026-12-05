@@ -22,7 +22,6 @@ import {
   Bell,
   Settings,
   UserCheck,
-  ExternalLink,
   LogOut,
   X,
   ChevronDown,
@@ -40,7 +39,9 @@ import {
   PanelLeftOpen,
   BarChart3,
   TrendingUp,
-  PieChart
+  PieChart,
+  BookOpen,
+  Wrench
 } from 'lucide-react';
 
 interface AdminSidebarProps {
@@ -48,7 +49,6 @@ interface AdminSidebarProps {
   setActiveSection: (section: AdminSection) => void;
   unreadCount: number;
   onCloseMobile?: () => void;
-  onNavigateToStore: () => void;
   isCollapsed?: boolean;
   onToggleCollapse?: () => void;
 }
@@ -72,7 +72,6 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   setActiveSection,
   unreadCount,
   onCloseMobile,
-  onNavigateToStore,
   isCollapsed = false,
   onToggleCollapse
 }) => {
@@ -189,7 +188,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       items: [
         { section: 'clientes', label: 'Clientes', icon: Users },
         { section: 'producto_resenas', label: 'Reseñas', icon: Star },
-        { section: 'cupones', label: 'Cupones', icon: TicketPercent }
+        { section: 'cupones', label: 'Cupones', icon: TicketPercent },
+        { section: 'garantias', label: 'Garantías (RMA)', icon: Wrench },
+        { section: 'reclamos', label: 'Reclamaciones', icon: BookOpen }
       ]
     },
     {
@@ -468,18 +469,6 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               >
                 <Settings className="w-3.5 h-3.5 text-zinc-400" />
                 <span>Configuración</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsUserMenuOpen(false);
-                  onNavigateToStore();
-                }}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Ver Tienda</span>
               </button>
 
               <div className="my-1 border-t border-zinc-800" />

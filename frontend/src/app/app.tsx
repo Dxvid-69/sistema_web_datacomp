@@ -13,6 +13,8 @@ import { OrderDetailModal } from '@/widgets/order-detail-modal';
 import { ToastContainer } from '@/shared/ui';
 import { ErrorBoundary } from '@/shared/ui/error-boundary';
 import { CompareModal, CompareFloatingBar } from '@/widgets/compare-modal';
+import { WhatsAppBubble } from '@/widgets/whatsapp-bubble/ui/whatsapp-bubble';
+import { ClaimsView, LegalDocumentView } from '@/pages/storefront/legal/ui/legal-pages';
 import { orderCustomerApi } from '@/entities/order/api/customer/order-customer.api';
 import { useRealtimeSync } from '@/shared/api/realtime/realtime-sync';
 import { motion, AnimatePresence } from 'motion/react';
@@ -152,6 +154,10 @@ const AppContent: React.FC = () => {
             {activeView === 'catalog' && <CatalogView />}
             {activeView === 'product-detail' && <ProductDetailView />}
             {activeView === 'cart' && <CartView />}
+            {activeView === 'claims' && <ClaimsView />}
+            {activeView === 'terms' && <LegalDocumentView section="terms" />}
+            {activeView === 'privacy' && <LegalDocumentView section="privacy" />}
+            {activeView === 'warranty' && <LegalDocumentView section="warranty" />}
             <Suspense fallback={<FallbackSpinner />}>
               {activeView === 'checkout' && <CheckoutView />}
               {activeView === 'order-confirmation' && <OrderConfirmationView />}
@@ -165,6 +171,7 @@ const AppContent: React.FC = () => {
       <ToastContainer />
       <CompareModal />
       <CompareFloatingBar />
+      <WhatsAppBubble />
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Order, Product, Category } from '@/shared/types';
+import { operationsApi } from '@/entities/operations/api/operations.api';
 import {
   TrendingUp,
   ShoppingBag,
@@ -302,14 +303,30 @@ export const AdminReporteVentasSection: React.FC<AdminReporteVentasSectionProps>
           <option value="PENDIENTE">Solo Pendientes</option>
         </select>
 
-        <button
-          type="button"
-          onClick={handleExportCSV}
-          className="bg-[#09090B] hover:bg-zinc-800 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5" />
-          <span>Exportar Top 10 CSV</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              operationsApi.downloadAdminCsv(
+                '/admin/billing/export-sales-csv',
+                `registro_ventas_datacomp_${new Date().toISOString().split('T')[0]}.csv`,
+              )
+            }
+            className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Registro Ventas SUNAT (CSV)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportCSV}
+            className="bg-[#09090B] hover:bg-zinc-800 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Exportar Top 10 CSV</span>
+          </button>
+        </div>
       </div>
 
       {/* KPI Cards */}

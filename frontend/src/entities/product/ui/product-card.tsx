@@ -196,12 +196,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           ) : isLowStock ? (
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-              <span>Poco stock disponible ({product.stock} un.)</span>
+              <span>Poco stock disponible</span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-              <span>Disponible ({product.stock} un.)</span>
+              <span>Disponible</span>
             </div>
           )}
         </div>

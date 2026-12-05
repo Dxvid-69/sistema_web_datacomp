@@ -11,6 +11,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
+const core_1 = require("@nestjs/core");
 const config_1 = require("@nestjs/config");
 const schedule_1 = require("@nestjs/schedule");
 const throttler_1 = require("@nestjs/throttler");
@@ -38,8 +39,10 @@ const billing_module_1 = require("./modules/billing/billing.module");
 const reviews_module_1 = require("./modules/reviews/reviews.module");
 const notifications_module_1 = require("./modules/notifications/notifications.module");
 const audit_module_1 = require("./modules/audit/audit.module");
+const operations_module_1 = require("./modules/operations/operations.module");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
+const audit_context_interceptor_1 = require("./shared/presentation/interceptors/audit-context.interceptor");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -77,9 +80,16 @@ exports.AppModule = AppModule = __decorate([
             reviews_module_1.ReviewsModule,
             notifications_module_1.NotificationsModule,
             audit_module_1.AuditModule,
+            operations_module_1.OperationsModule,
         ],
         controllers: [app_controller_1.AppController],
-        providers: [app_service_1.AppService],
+        providers: [
+            app_service_1.AppService,
+            {
+                provide: core_1.APP_INTERCEPTOR,
+                useClass: audit_context_interceptor_1.AuditContextInterceptor,
+            },
+        ],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map

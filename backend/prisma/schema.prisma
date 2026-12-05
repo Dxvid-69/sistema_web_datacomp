@@ -755,3 +755,55 @@ model User {
 
   @@map("usuarios")
 }
+
+model Claim {
+  id               BigInt    @id @default(autoincrement()) @map("id")
+  code             String    @unique @map("codigo") @db.VarChar(30)
+  type             String    @default("RECLAMO") @map("tipo") @db.VarChar(20)
+  customerName     String    @map("nombre_cliente") @db.VarChar(200)
+  documentType     String    @map("tipo_documento") @db.VarChar(20)
+  documentNumber   String    @map("numero_documento") @db.VarChar(30)
+  email            String    @map("email") @db.VarChar(254)
+  phone            String    @map("telefono") @db.VarChar(30)
+  orderNumber      String?   @map("pedido_numero") @db.VarChar(40)
+  detail           String    @map("detalle") @db.Text
+  consumerRequest  String    @map("pedido_consumidor") @db.Text
+  status           String    @default("PENDIENTE") @map("estado") @db.VarChar(30)
+  providerResponse String?   @map("respuesta_proveedor") @db.Text
+  respondedAt      DateTime? @map("respondido_en") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("reclamos")
+}
+
+model RmaRequest {
+  id            BigInt   @id @default(autoincrement()) @map("id")
+  code          String   @unique @map("codigo") @db.VarChar(30)
+  orderNumber   String   @map("pedido_numero") @db.VarChar(40)
+  customerId    BigInt?  @map("cliente_id")
+  customerEmail String   @map("cliente_email") @db.VarChar(254)
+  productSku    String   @map("producto_sku") @db.VarChar(80)
+  productName   String   @map("producto_nombre") @db.VarChar(255)
+  serialNumber  String   @map("numero_serie") @db.VarChar(120)
+  reason        String   @map("motivo") @db.Text
+  status        String   @default("SOLICITADO") @map("estado") @db.VarChar(30)
+  diagnosis     String?  @map("diagnostico") @db.Text
+  resolution    String?  @map("resolucion") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("garantias_rma")
+}
+
+model StockAlert {
+  id         BigInt    @id @default(autoincrement()) @map("id")
+  productId  BigInt    @map("producto_id")
+  email      String    @map("email") @db.VarChar(254)
+  notified   Boolean   @default(false) @map("notificado")
+  notifiedAt DateTime? @map("notificado_en") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([productId, email])
+  @@map("alertas_stock")
+}

@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -26,8 +27,10 @@ import { BillingModule } from './modules/billing/billing.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { AuditModule } from './modules/audit/audit.module';
+import { OperationsModule } from './modules/operations/operations.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuditContextInterceptor } from './shared/presentation/interceptors/audit-context.interceptor';
 
 @Module({
   imports: [
@@ -62,8 +65,15 @@ import { AppService } from './app.service';
     ReviewsModule,
     NotificationsModule,
     AuditModule,
+    OperationsModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: AuditContextInterceptor,
+    },
+  ],
 })
 export class AppModule {}

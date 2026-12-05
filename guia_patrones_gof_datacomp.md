@@ -76,7 +76,7 @@ flowchart TB
 | **Estructural** | **Adapter** | Implementado | **Mantener / Extender** | `payments`, `auth`, `inventory`, SUNAT OSE | Desacoplar el dominio de SDKs externos (Stripe, Argon2, Nubefact, Shalom API) |
 | **Estructural** | **Facade** | Parcial (`CheckoutService`) | **Alta** | `orders/checkout`, `admin-layout` | Simplificar flujos multi-módulo detrás de una interfaz limpia y cohesionada |
 | **Estructural** | **Decorator** | No aplicado | **Alta** | `carts/pricing`, `catalog` | Apilar reglas de descuento/impuesto/envío y capas de caché/logging dinámicamente |
-| **Estructural** | **Proxy** | Parcial (Guards) | **Media-Alta** | `catalog` (caché Redis), `inventory` | Cachear catálogo público (447+ productos) y proteger acceso a recursos costosos |
+| **Estructural** | **Proxy** | Parcial (Guards) | **Media-Alta** | `catalog` (caché en memoria), `inventory` | Cachear catálogo público (447+ productos) y proteger acceso a recursos costosos |
 | **Estructural** | **Composite** | No aplicado | **Media** | `catalog` (Categorías / Combos PC) | Tratar productos individuales y Combos/Kits PC Gamer de forma uniforme |
 | **Estructural** | **Bridge** | No aplicado | **Alta** | `billing`, `reports`, `purchases` | Separar tipo de documento (Factura, Boleta, Kardex) del formato (HTML, PDF, XML, CSV) |
 | **Estructural** | **Flyweight** | Parcial (BD normalizada) | **Baja-Media** | `specifications`, `brands`, `shalom` | Compartir definiciones inmutables en memoria (30 specs × 450 productos) |
@@ -461,13 +461,13 @@ export class CouponDiscountDecorator extends PriceDecorator {
 Cada vez que un visitante entra a la tienda online, `GET /api/v1/products`, `GET /api/v1/categories` y `GET /api/v1/brands` consultan PostgreSQL con joins de especificaciones, imágenes, promociones e inventario. Bajo alto tráfico en producción, esto recarga la BD innecesariamente.
 
 #### ¿Cómo funciona y qué aporta?
-Un **Caching Proxy** (`CachedCatalogServiceProxy`) implementa la misma interfaz de lectura que [catalog.service.ts](file:///c:/Users/Personal/Documents/UNI/Repositorio%20Git%20Clone/ecommerce/ecommerce_datacomp/backend/src/modules/catalog/application/services/catalog.service.ts), interceptando las lecturas para servir desde Redis/memoria (TTL 60s) e invalidando automáticamente cuando el admin edita un producto, categoría o stock.
+Un **Caching Proxy** (`CachedCatalogServiceProxy`) implementa la misma interfaz de lectura que [catalog.service.ts](file:///c:/Users/Personal/Documents/UNI/Repositorio%20Git%20Clone/ecommerce/ecommerce_datacomp/backend/src/modules/catalog/application/services/catalog.service.ts), interceptando las lecturas para servir desde caché en memoria (TTL 60s) e invalidando automáticamente cuando el admin edita un producto, categoría o stock.
 
 ```mermaid
 sequenceDiagram
     participant U as Tienda Online
     participant P as CachedCatalogProxy
-    participant R as Redis Cache
+    participant R as Memory Cache
     participant S as CatalogService (PostgreSQL)
     U->>P: listPublicProducts(filters)
     P->>R: GET catalog:products:{hash}
@@ -866,7 +866,7 @@ sequenceDiagram
 7. **Command:** centralizar la auditoría automática en `AuditService` para acciones administrativas críticas.
 
 ### Fase 3 — Optimización y Funcionalidades Avanzadas
-8. **Proxy (Caché Redis):** acelerar lecturas del catálogo público.
+8. **Proxy (Caché en memoria):** acelerar lecturas del catálogo público.
 9. **Builder:** simplificar filtros complejos en `CatalogService` y reportes.
 10. **Prototype / Composite / Memento:** habilitar clonación de productos con especificaciones, venta de Combos PC Gamer y rollback de configuraciones.
 

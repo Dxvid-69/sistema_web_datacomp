@@ -557,34 +557,6 @@ export const Header: React.FC = () => {
             >
               Pc Gamer
             </button>
-
-            {/* Tienda */}
-            <button
-              onClick={() => navigateTo('catalog')}
-              className="hover:text-[#FF3B1E] transition-colors cursor-pointer py-1"
-            >
-              Tienda
-            </button>
-
-            {/* Contáctanos */}
-            <button
-              onClick={() => {
-                const footer = document.querySelector('footer');
-                if (footer) footer.scrollIntoView({ behavior: 'smooth' });
-                else navigateTo('home');
-              }}
-              className="hover:text-[#FF3B1E] transition-colors cursor-pointer py-1"
-            >
-              Contáctanos
-            </button>
-
-            {/* Nosotros */}
-            <button
-              onClick={() => navigateTo('home')}
-              className="hover:text-[#FF3B1E] transition-colors cursor-pointer py-1"
-            >
-              Nosotros
-            </button>
           </nav>
 
           {/* Right Highlight: Ofertas del Mes */}

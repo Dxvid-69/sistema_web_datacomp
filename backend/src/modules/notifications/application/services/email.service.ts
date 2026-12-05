@@ -1,17 +1,57 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
+import { ReceiptPdfData, ReceiptPdfService } from './receipt-pdf.service';
+
+export interface MailAttachment {
+  filename: string;
+  content: string | Buffer;
+  contentType?: string;
+}
 
 export interface SendMailOptions {
   to: string;
   subject: string;
   html: string;
   text?: string;
+  attachments?: MailAttachment[];
+}
+
+export interface ReceiptEmailItem {
+  description: string;
+  quantity: number;
+  unitPrice: string;
+  subtotal: string;
+  total: string;
+}
+
+export interface SendReceiptEmailParams {
+  to: string;
+  customerName: string;
+  customerDocumentType?: string;
+  customerDocument?: string;
+  customerAddress?: string;
+  issuerName?: string;
+  issuerRuc?: string;
+  issuerAddress?: string;
+  orderNumber: string;
+  receiptType: string;
+  fullNumber: string;
+  issuedAt?: Date | string;
+  paymentMethod?: string;
+  subtotal: string;
+  discount?: string;
+  tax: string;
+  total: string;
+  currency?: string;
+  items?: ReceiptEmailItem[];
 }
 
 @Injectable()
 export class EmailService {
   private readonly logger = new Logger(EmailService.name);
   private transporter: nodemailer.Transporter | null = null;
+
+  constructor(private readonly receiptPdfService: ReceiptPdfService) {}
 
   isConfigured(): boolean {
     return Boolean(process.env.SMTP_USER?.trim() && process.env.SMTP_PASS?.trim());
@@ -60,6 +100,7 @@ export class EmailService {
         subject: options.subject,
         html: options.html,
         text: options.text,
+        attachments: options.attachments,
       });
       this.logger.log(`Correo enviado a ${options.to}: "${options.subject}"`);
       return true;
@@ -73,16 +114,14 @@ export class EmailService {
 
   async sendReceiptEmail(params: {
     to: string;
-    customerName: string;
-    orderNumber: string;
-    receiptType: string;
-    fullNumber: string;
-    total: string;
-    currency?: string;
+    receipt: ReceiptPdfData;
   }): Promise<boolean> {
-    const symbol = params.currency === 'USD' ? '$' : 'S/';
+    const { receipt } = params;
+    const symbol = receipt.currency === 'USD' ? '$' : 'S/';
     const tipoLabel =
-      params.receiptType === 'FACTURA' ? 'Factura Electrónica' : 'Boleta de Venta Electrónica';
+      receipt.receiptType === 'FACTURA' ? 'Factura Electrónica' : 'Boleta de Venta Electrónica';
+    const pdfBuffer = await this.receiptPdfService.generateReceiptPdf(receipt);
+    const filename = `${receipt.fullNumber}_DATACOMP.pdf`;
 
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;">
@@ -91,24 +130,40 @@ export class EmailService {
           <p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px;">Comprobante de Pago Electrónico</p>
         </div>
         <div style="padding: 24px; color: #18181b; font-size: 14px; line-height: 1.6;">
-          <p>Hola <strong>${params.customerName}</strong>,</p>
-          <p>Tu pago ha sido confirmado y se ha emitido tu comprobante electrónico correspondiente al pedido <strong>#${params.orderNumber}</strong>.</p>
+          <p>Hola <strong>${this.escapeHtml(receipt.customerName)}</strong>,</p>
+          <p>Tu pago ha sido confirmado y se ha emitido tu comprobante electrónico correspondiente al pedido <strong>#${this.escapeHtml(receipt.orderNumber)}</strong>.</p>
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 18px 0;">
             <p style="margin: 4px 0;"><strong>Documento:</strong> ${tipoLabel}</p>
-            <p style="margin: 4px 0;"><strong>Número:</strong> ${params.fullNumber}</p>
-            <p style="margin: 4px 0;"><strong>Importe Total:</strong> ${symbol} ${params.total}</p>
+            <p style="margin: 4px 0;"><strong>Número:</strong> ${this.escapeHtml(receipt.fullNumber)}</p>
+            <p style="margin: 4px 0;"><strong>Importe Total:</strong> ${symbol} ${receipt.total.toFixed(2)}</p>
           </div>
-          <p style="color: #475569; font-size: 12px;">Puedes consultar el detalle de tu pedido y comprobante en cualquier momento desde tu cuenta en DataComp.</p>
+          <p style="color: #475569; font-size: 12px;">Adjuntamos tu comprobante electrónico oficial en formato PDF (<strong>${this.escapeHtml(filename)}</strong>).</p>
         </div>
       </div>
     `;
 
     return this.sendMail({
       to: params.to,
-      subject: `${tipoLabel} ${params.fullNumber} — Pedido #${params.orderNumber} | DataComp`,
+      subject: `${tipoLabel} ${receipt.fullNumber} — Pedido #${receipt.orderNumber} | DataComp`,
       html,
-      text: `Hola ${params.customerName}, se emitió tu ${tipoLabel} ${params.fullNumber} por ${symbol} ${params.total} para el pedido #${params.orderNumber}.`,
+      text: `Hola ${receipt.customerName}, se emitió tu ${tipoLabel} ${receipt.fullNumber} por ${symbol} ${receipt.total.toFixed(2)} para el pedido #${receipt.orderNumber}. Adjuntamos el documento en PDF.`,
+      attachments: [
+        {
+          filename,
+          content: pdfBuffer,
+          contentType: 'application/pdf',
+        },
+      ],
     });
+  }
+
+  private escapeHtml(value: unknown): string {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   async sendPasswordResetCodeEmail(to: string, code: string): Promise<boolean> {

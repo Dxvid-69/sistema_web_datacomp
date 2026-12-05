@@ -1,13 +1,15 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
+import * as path from 'path';
 import { AppModule } from './app.module';
 import { GlobalExceptionFilter } from './shared/presentation/filters/global-exception.filter';
 import { LoggingInterceptor } from './shared/presentation/interceptors/logging.interceptor';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { rawBody: true });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
 
   // Confiar en headers de proxy inverso (Nginx / ALB / CloudFront)
   const httpAdapter = app.getHttpAdapter();
@@ -20,8 +22,11 @@ async function bootstrap() {
   app.use(
     helmet({
       crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
+
+  app.useStaticAssets(path.resolve(process.cwd(), 'uploads'), { prefix: '/uploads' });
 
   // CORS estricto: en producción exige lista explícita de orígenes (no '*' con credentials)
   const isProd = process.env.NODE_ENV === 'production';

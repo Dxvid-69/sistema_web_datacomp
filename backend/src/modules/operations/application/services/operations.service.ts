@@ -1,0 +1,554 @@
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException,
+  OnModuleInit,
+} from '@nestjs/common';
+import * as fs from 'fs';
+import * as path from 'path';
+import { randomUUID } from 'crypto';
+import puppeteer from 'puppeteer-core';
+import { PrismaService } from '../../../../infrastructure/database/prisma.service';
+import { DomainEventBus } from '../../../../shared/application/events/domain-event-bus.service';
+import { EmailService } from '../../../notifications/application/services/email.service';
+import { InventoryMovementIterator } from '../../../inventory/domain/iterators/inventory-movement.iterator';
+import {
+  OrderAnalyticsElement,
+  TaxDeclarationVisitor,
+} from '../../../../shared/domain/visitors/business-analytics.visitor';
+
+@Injectable()
+export class OperationsService implements OnModuleInit {
+  private readonly logger = new Logger(OperationsService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly eventBus: DomainEventBus,
+    private readonly emailService: EmailService,
+    private readonly movementIterator: InventoryMovementIterator,
+  ) {}
+
+  onModuleInit(): void {
+    this.eventBus.subscribe('inventory.updated', async (ev) => {
+      if (ev.stock <= 0) return;
+      try {
+        const pendingAlerts = await this.prisma.stockAlert.findMany({
+          where: { productId: BigInt(ev.productId), notified: false },
+        });
+        if (pendingAlerts.length === 0) return;
+
+        const product = await this.prisma.product.findUnique({
+          where: { id: BigInt(ev.productId) },
+          select: { name: true, sku: true, salePrice: true },
+        });
+        if (!product) return;
+
+        for (const alert of pendingAlerts) {
+          if (this.emailService.isConfigured()) {
+            await this.emailService.sendMail({
+              to: alert.email,
+              subject: `¡Stock disponible! ${product.name} — DataComp`,
+              html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;padding:24px;"><h2 style="color:#ff2d1a;margin-top:0;">¡Producto nuevamente en stock!</h2><p>El producto <strong>${product.name}</strong> (SKU: ${product.sku}) ya cuenta con <strong>${ev.stock} unidades</strong> disponibles a <strong>S/ ${Number(product.salePrice).toFixed(2)}</strong>.</p><p>Ingresa a DataComp para completar tu compra antes de que se agote.</p></div>`,
+              text: `El producto ${product.name} (${product.sku}) ya tiene ${ev.stock} unidades disponibles en DataComp.`,
+            });
+          }
+          await this.prisma.stockAlert.update({
+            where: { id: alert.id },
+            data: { notified: true, notifiedAt: new Date() },
+          });
+        }
+      } catch (err: any) {
+        this.logger.warn(`Error procesando alertas de stock: ${err?.message || err}`);
+      }
+    });
+  }
+
+  // =========================================================================
+  // 1. LIBRO DE RECLAMACIONES (INDECOPI)
+  // =========================================================================
+  async createClaim(dto: {
+    type: 'RECLAMO' | 'QUEJA';
+    customerName: string;
+    documentType: string;
+    documentNumber: string;
+    email: string;
+    phone: string;
+    orderNumber?: string;
+    detail: string;
+    consumerRequest: string;
+  }) {
+    const count = await this.prisma.claim.count();
+    const year = new Date().getFullYear();
+    const code = `REC-${year}-${String(count + 1).padStart(4, '0')}`;
+
+    const created = await this.prisma.claim.create({
+      data: {
+        code,
+        type: dto.type === 'QUEJA' ? 'QUEJA' : 'RECLAMO',
+        customerName: dto.customerName.trim(),
+        documentType: dto.documentType.trim().toUpperCase(),
+        documentNumber: dto.documentNumber.trim(),
+        email: dto.email.trim().toLowerCase(),
+        phone: dto.phone.trim(),
+        orderNumber: dto.orderNumber?.trim() || null,
+        detail: dto.detail.trim(),
+        consumerRequest: dto.consumerRequest.trim(),
+        status: 'PENDIENTE',
+      },
+    });
+
+    if (this.emailService.isConfigured()) {
+      void this.emailService.sendMail({
+        to: created.email,
+        subject: `Constancia Libro de Reclamaciones ${created.code} — DataComp`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;padding:24px;"><h2 style="margin-top:0;color:#09090b;">Libro de Reclamaciones Virtual — DataComp</h2><p>Hemos registrado tu <strong>${created.type}</strong> con código <strong>${created.code}</strong>.</p><p><strong>Detalle:</strong> ${created.detail}</p><p><strong>Pedido del consumidor:</strong> ${created.consumerRequest}</p><p style="color:#475569;font-size:12px;">Conforme a ley, nuestro equipo emitirá respuesta en un plazo máximo de 15 días hábiles.</p></div>`,
+        text: `Constancia ${created.code} (${created.type}) registrada en el Libro de Reclamaciones de DataComp.`,
+      });
+    }
+
+    return this.mapClaim(created);
+  }
+
+  async listClaims() {
+    const rows = await this.prisma.claim.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+    });
+    return rows.map((r) => this.mapClaim(r));
+  }
+
+  async respondClaim(
+    id: bigint,
+    dto: { status: string; providerResponse?: string },
+  ) {
+    const existing = await this.prisma.claim.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('Reclamo no encontrado.');
+
+    const updated = await this.prisma.claim.update({
+      where: { id },
+      data: {
+        status: dto.status,
+        providerResponse: dto.providerResponse?.trim() ?? existing.providerResponse,
+        respondedAt: dto.providerResponse?.trim() ? new Date() : existing.respondedAt,
+        updatedAt: new Date(),
+      },
+    });
+
+    if (dto.providerResponse?.trim() && this.emailService.isConfigured()) {
+      void this.emailService.sendMail({
+        to: updated.email,
+        subject: `Respuesta a tu registro ${updated.code} — DataComp`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;padding:24px;"><h2 style="margin-top:0;">Respuesta Oficial — ${updated.code}</h2><p><strong>Estado:</strong> ${updated.status}</p><p>${updated.providerResponse}</p></div>`,
+      });
+    }
+
+    return this.mapClaim(updated);
+  }
+
+  private mapClaim(c: any) {
+    return {
+      id: c.id.toString(),
+      code: c.code,
+      type: c.type,
+      customerName: c.customerName,
+      documentType: c.documentType,
+      documentNumber: c.documentNumber,
+      email: c.email,
+      phone: c.phone,
+      orderNumber: c.orderNumber,
+      detail: c.detail,
+      consumerRequest: c.consumerRequest,
+      status: c.status,
+      providerResponse: c.providerResponse,
+      respondedAt: c.respondedAt?.toISOString() ?? null,
+      createdAt: c.createdAt.toISOString(),
+    };
+  }
+
+  // =========================================================================
+  // 2. GARANTÍAS Y RMA (CONTROL POR N° DE SERIE S/N)
+  // =========================================================================
+  async createRma(
+    dto: {
+      orderNumber: string;
+      productSku: string;
+      productName: string;
+      serialNumber: string;
+      reason: string;
+      customerEmail?: string;
+    },
+    customerId?: bigint,
+    actorEmail?: string,
+  ) {
+    const email = (actorEmail || dto.customerEmail || '').trim().toLowerCase();
+    if (!email) {
+      throw new BadRequestException('Se requiere el correo electrónico del cliente.');
+    }
+    const count = await this.prisma.rmaRequest.count();
+    const year = new Date().getFullYear();
+    const code = `RMA-${year}-${String(count + 1).padStart(4, '0')}`;
+
+    const created = await this.prisma.rmaRequest.create({
+      data: {
+        code,
+        orderNumber: dto.orderNumber.trim(),
+        customerId: customerId ?? null,
+        customerEmail: email,
+        productSku: dto.productSku.trim(),
+        productName: dto.productName.trim(),
+        serialNumber: dto.serialNumber.trim().toUpperCase(),
+        reason: dto.reason.trim(),
+        status: 'SOLICITADO',
+      },
+    });
+    return this.mapRma(created);
+  }
+
+  async listMyRma(customerId?: bigint, email?: string) {
+    const rows = await this.prisma.rmaRequest.findMany({
+      where: customerId
+        ? { OR: [{ customerId }, ...(email ? [{ customerEmail: email.toLowerCase() }] : [])] }
+        : email
+          ? { customerEmail: email.toLowerCase() }
+          : undefined,
+      orderBy: { createdAt: 'desc' },
+    });
+    return rows.map((r) => this.mapRma(r));
+  }
+
+  async listAllRma() {
+    const rows = await this.prisma.rmaRequest.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+    });
+    return rows.map((r) => this.mapRma(r));
+  }
+
+  async updateRma(
+    id: bigint,
+    dto: { status: string; diagnosis?: string; resolution?: string },
+  ) {
+    const existing = await this.prisma.rmaRequest.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('Solicitud RMA no encontrada.');
+
+    const updated = await this.prisma.rmaRequest.update({
+      where: { id },
+      data: {
+        status: dto.status,
+        diagnosis: dto.diagnosis?.trim() ?? existing.diagnosis,
+        resolution: dto.resolution?.trim() ?? existing.resolution,
+        updatedAt: new Date(),
+      },
+    });
+    return this.mapRma(updated);
+  }
+
+  private mapRma(r: any) {
+    return {
+      id: r.id.toString(),
+      code: r.code,
+      orderNumber: r.orderNumber,
+      customerEmail: r.customerEmail,
+      productSku: r.productSku,
+      productName: r.productName,
+      serialNumber: r.serialNumber,
+      reason: r.reason,
+      status: r.status,
+      diagnosis: r.diagnosis,
+      resolution: r.resolution,
+      createdAt: r.createdAt.toISOString(),
+    };
+  }
+
+  // =========================================================================
+  // 3. ALERTAS DE STOCK ("AVÍSAME CUANDO VUELVA")
+  // =========================================================================
+  async subscribeStockAlert(productId: bigint, email: string) {
+    const cleanEmail = email.trim().toLowerCase();
+    const product = await this.prisma.product.findUnique({ where: { id: productId } });
+    if (!product) throw new NotFoundException('Producto no encontrado.');
+
+    await this.prisma.stockAlert.upsert({
+      where: { productId_email: { productId, email: cleanEmail } },
+      update: { notified: false, notifiedAt: null },
+      create: { productId, email: cleanEmail, notified: false },
+    });
+
+    return {
+      ok: true,
+      message: `Te avisaremos al correo ${cleanEmail} en cuanto "${product.name}" vuelva a tener stock.`,
+    };
+  }
+
+  // =========================================================================
+  // 4. CONSULTA / VALIDACIÓN DNI Y RUC (RENIEC / SUNAT)
+  // =========================================================================
+  async lookupDocument(type: string, number: string) {
+    const docType = type.trim().toUpperCase();
+    const docNum = number.trim();
+
+    if (docType === 'DNI' && !/^\d{8}$/.test(docNum)) {
+      throw new BadRequestException('El DNI debe tener exactamente 8 dígitos numéricos.');
+    }
+    if (docType === 'RUC' && !/^(10|20)\d{9}$/.test(docNum)) {
+      throw new BadRequestException('El RUC debe tener 11 dígitos válidos (iniciar en 10 o 20).');
+    }
+
+    const token = process.env.RENIEC_API_TOKEN?.trim();
+    if (token) {
+      try {
+        const endpoint =
+          docType === 'RUC'
+            ? `https://api.apis.net.pe/v2/sunat/ruc?numero=${docNum}`
+            : `https://api.apis.net.pe/v2/reniec/dni?numero=${docNum}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(endpoint, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
+
+        if (res.ok) {
+          const data: any = await res.json();
+          if (docType === 'RUC') {
+            return {
+              valid: true,
+              documentType: 'RUC',
+              documentNumber: docNum,
+              fullName: data.razonSocial || data.nombre || '',
+              address: data.direccion || '',
+              source: 'SUNAT',
+            };
+          }
+          const fullName = [data.nombres, data.apellidoPaterno, data.apellidoMaterno]
+            .filter(Boolean)
+            .join(' ')
+            .trim();
+          return {
+            valid: true,
+            documentType: 'DNI',
+            documentNumber: docNum,
+            fullName,
+            source: 'RENIEC',
+          };
+        }
+      } catch (err: any) {
+        this.logger.warn(`Fallback validación local para ${docType} ${docNum}: ${err?.message}`);
+      }
+    }
+
+    return {
+      valid: true,
+      documentType: docType,
+      documentNumber: docNum,
+      fullName: '',
+      address: '',
+      source: 'FORMAT_VALIDATION',
+    };
+  }
+
+  // =========================================================================
+  // 5. COTIZADOR B2B FORMAL EN PDF
+  // =========================================================================
+  async generateQuotePdf(dto: {
+    customerName?: string;
+    documentNumber?: string;
+    items: Array<{ sku?: string; name: string; quantity: number; unitPrice: number }>;
+  }): Promise<Buffer> {
+    if (!dto.items || dto.items.length === 0) {
+      throw new BadRequestException('El carrito debe contener al menos un producto para cotizar.');
+    }
+
+    const total = dto.items.reduce((acc, it) => acc + Number(it.unitPrice) * Number(it.quantity), 0);
+    const opGravada = total / 1.18;
+    const igv = total - opGravada;
+    const quoteCode = `COT-${new Date().getFullYear()}-${String(Date.now()).slice(-5)}`;
+    const today = new Date().toLocaleDateString('es-PE');
+
+    const rowsHtml = dto.items
+      .map(
+        (it) => `
+      <tr>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:center;">${it.quantity}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${this.escape(it.name)}</strong>${it.sku ? `<br><span style="color:#64748b;font-size:10px;">SKU: ${this.escape(it.sku)}</span>` : ''}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:right;">S/ ${Number(it.unitPrice).toFixed(2)}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">S/ ${(Number(it.unitPrice) * Number(it.quantity)).toFixed(2)}</td>
+      </tr>`,
+      )
+      .join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><style>
+body{font-family:Arial,sans-serif;color:#18181b;margin:0;padding:28px;font-size:12px;}
+.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff2d1a;padding-bottom:14px;margin-bottom:18px;}
+.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:16px;}
+table{width:100%;border-collapse:collapse;}
+thead{background:#09090b;color:#fff;}
+th{padding:9px 8px;text-align:left;font-size:11px;}
+</style></head><body>
+<div class="hdr">
+  <div><div style="font-size:22px;font-weight:900;">DATACOMP PERÚ S.A.C.</div><div style="color:#475569;font-size:11px;">RUC: 20601248911 · Av. Garcilaso de la Vega 1348, Lima</div></div>
+  <div style="text-align:right;"><div style="background:#ff2d1a;color:#fff;padding:6px 12px;border-radius:8px;font-weight:800;">COTIZACIÓN FORMAL</div><div style="font-weight:700;margin-top:6px;">${quoteCode} · ${today}</div></div>
+</div>
+<div class="box">
+  <div><strong>Cliente / Empresa:</strong> ${this.escape(dto.customerName || 'Cliente DataComp')}</div>
+  ${dto.documentNumber ? `<div style="margin-top:4px;"><strong>Documento / RUC:</strong> ${this.escape(dto.documentNumber)}</div>` : ''}
+  <div style="margin-top:4px;color:#475569;">Validez de la oferta: 48 horas o hasta agotar stock. Precios incluyen IGV (18%).</div>
+</div>
+<table>
+  <thead><tr><th style="text-align:center;width:55px;">Cant.</th><th>Producto</th><th style="text-align:right;width:100px;">P. Unit.</th><th style="text-align:right;width:110px;">Total</th></tr></thead>
+  <tbody>${rowsHtml}</tbody>
+</table>
+<div style="margin-top:18px;display:flex;justify-content:flex-end;">
+  <table style="width:260px;">
+    <tr><td style="padding:4px;color:#475569;">Op. Gravada:</td><td style="padding:4px;text-align:right;font-weight:700;">S/ ${opGravada.toFixed(2)}</td></tr>
+    <tr><td style="padding:4px;color:#475569;">IGV (18%):</td><td style="padding:4px;text-align:right;font-weight:700;">S/ ${igv.toFixed(2)}</td></tr>
+    <tr style="background:#ff2d1a;color:#fff;"><td style="padding:8px;font-weight:800;">TOTAL COTIZADO:</td><td style="padding:8px;text-align:right;font-weight:800;">S/ ${total.toFixed(2)}</td></tr>
+  </table>
+</div>
+</body></html>`;
+
+    const executablePath = [
+      process.env.PUPPETEER_EXECUTABLE_PATH,
+      '/usr/bin/chromium-browser',
+      '/usr/bin/chromium',
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    ].find((p) => p && fs.existsSync(p));
+
+    const browser = await puppeteer.launch({
+      ...(executablePath ? { executablePath } : {}),
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
+    });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(html, { waitUntil: 'load' });
+      const pdf = await page.pdf({ format: 'A4', printBackground: true });
+      return Buffer.from(pdf);
+    } finally {
+      await browser.close();
+    }
+  }
+
+  // =========================================================================
+  // 6. EXPORTACIÓN CONTABLE CSV / EXCEL (VISITOR + ITERATOR GoF)
+  // =========================================================================
+  async exportSalesCsv(): Promise<string> {
+    const receipts = await this.prisma.receipt.findMany({
+      where: { status: 'EMITIDO' },
+      include: { series: true, order: { select: { number: true } } },
+      orderBy: { issuedAt: 'desc' },
+    });
+
+    const taxVisitor = new TaxDeclarationVisitor();
+    const lines = [
+      'Fecha Emisión,Tipo,Serie-Número,Pedido,Cliente,Tipo Doc,N° Documento,Moneda,Op. Gravada,Descuento,IGV (18%),Total',
+    ];
+
+    for (const r of receipts) {
+      const total = Number(r.total);
+      const tax = Number(r.tax);
+      const discount = Number(r.discount);
+      const subtotal = Number(r.subtotal);
+      const opGravada = Math.max(0, total - tax);
+      const fullNumber = `${r.series.series}-${r.number.toString().padStart(8, '0')}`;
+      const rType = r.series.type === 'FACTURA' ? 'FACTURA' : 'BOLETA';
+
+      new OrderAnalyticsElement(
+        r.order.number,
+        subtotal,
+        discount,
+        tax,
+        total,
+        rType,
+      ).accept(taxVisitor);
+
+      lines.push(
+        [
+          r.issuedAt.toISOString().slice(0, 10),
+          rType,
+          fullNumber,
+          r.order.number,
+          `"${String(r.customerName).replace(/"/g, '""')}"`,
+          r.customerDocumentType,
+          r.customerDocument,
+          r.currency,
+          opGravada.toFixed(2),
+          discount.toFixed(2),
+          tax.toFixed(2),
+          total.toFixed(2),
+        ].join(','),
+      );
+    }
+
+    const summary = taxVisitor.getReport();
+    lines.push('');
+    lines.push(
+      `RESUMEN TRIBUTARIO,Boletas: ${summary.boletaCount},Facturas: ${summary.facturaCount},Total Docs: ${summary.totalDocuments},,,,,${summary.taxableBase.toFixed(2)},,${summary.totalIgv.toFixed(2)},${summary.totalGross.toFixed(2)}`,
+    );
+
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  async exportKardexCsv(): Promise<string> {
+    const lines = [
+      'ID Movimiento,ID Producto,Tipo,Cantidad,Stock Antes,Stock Después,Reservado Antes,Reservado Después,Motivo,Fecha',
+    ];
+    for await (const mov of this.movementIterator.iterateMovements(250)) {
+      lines.push(
+        [
+          mov.id,
+          mov.productId,
+          mov.type,
+          mov.quantity,
+          mov.stockBefore,
+          mov.stockAfter,
+          mov.reservedBefore,
+          mov.reservedAfter,
+          `"${String(mov.reason || '').replace(/"/g, '""')}"`,
+          mov.createdAt,
+        ].join(','),
+      );
+    }
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  // =========================================================================
+  // 7. SUBIDA DE IMÁGENES DE PRODUCTOS (LOCAL / S3-READY)
+  // =========================================================================
+  async saveUploadedImage(dto: { filename: string; base64Data: string }) {
+    const cleanName = path.basename(dto.filename || 'product.png').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const match = /^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/.exec(dto.base64Data || '');
+    const rawBase64 = match ? match[2] : dto.base64Data;
+    if (!rawBase64) {
+      throw new BadRequestException('Imagen inválida o vacía.');
+    }
+
+    const buffer = Buffer.from(rawBase64, 'base64');
+    if (buffer.length > 5 * 1024 * 1024) {
+      throw new BadRequestException('La imagen excede el tamaño máximo permitido (5 MB).');
+    }
+
+    const uploadDir = path.resolve(process.cwd(), 'uploads/products');
+    fs.mkdirSync(uploadDir, { recursive: true });
+
+    const finalName = `${Date.now()}-${randomUUID().slice(0, 8)}-${cleanName}`;
+    fs.writeFileSync(path.join(uploadDir, finalName), buffer);
+
+    return {
+      url: `/uploads/products/${finalName}`,
+      filename: finalName,
+      sizeBytes: buffer.length,
+    };
+  }
+
+  private escape(v: unknown): string {
+    return String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+}

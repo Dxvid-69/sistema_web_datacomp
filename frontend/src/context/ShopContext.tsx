@@ -131,6 +131,42 @@ function mapServerCartToItems(summary: CartSummaryDto, prevItems: CartItem[] = [
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
+const VIEW_PATHS: Partial<Record<ViewMode, string>> = {
+  home: '/',
+  catalog: '/catalogo',
+  cart: '/carrito',
+  checkout: '/checkout',
+  'order-confirmation': '/confirmacion',
+  account: '/mi-cuenta',
+  claims: '/libro-reclamaciones',
+  terms: '/terminos',
+  privacy: '/privacidad',
+  warranty: '/garantias',
+  login: '/login',
+  register: '/registro',
+  'admin-login': '/admin-login',
+  admin: '/admin',
+};
+
+function resolveViewFromLocation(): { view: ViewMode; productId?: string } {
+  if (typeof window === 'undefined') return { view: 'home' };
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const prodMatch = /^\/producto\/([^/]+)$/.exec(path);
+  if (prodMatch) {
+    return { view: 'product-detail', productId: decodeURIComponent(prodMatch[1]) };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const viewParam = params.get('view') as ViewMode | null;
+  if (path.startsWith('/admin-login')) return { view: 'admin-login' };
+  if (path.startsWith('/admin')) return { view: 'admin' };
+  const byPath = Object.entries(VIEW_PATHS).find(([, p]) => p === path);
+  if (byPath) return { view: byPath[0] as ViewMode };
+  if (viewParam && Object.keys(VIEW_PATHS).includes(viewParam)) {
+    return { view: viewParam };
+  }
+  return { view: 'home' };
+}
+
 export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, user } = useAuth();
 
@@ -140,19 +176,9 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isCartLoading, setIsCartLoading] = useState<boolean>(false);
   const [wishlist, setWishlist] = useState<string[]>([]);
 
-  const [activeView, setActiveView] = useState<ViewMode>(() => {
-    if (typeof window === 'undefined') return 'home';
-    const path = window.location.pathname.toLowerCase();
-    const params = new URLSearchParams(window.location.search);
-    const viewParam = params.get('view') as ViewMode | null;
-    if (path.startsWith('/admin-login')) return 'admin-login';
-    if (path.startsWith('/admin')) return 'admin';
-    if (viewParam && ['home', 'catalog', 'product-detail', 'cart', 'checkout', 'order-confirmation', 'account', 'login', 'register', 'admin', 'admin-login'].includes(viewParam)) {
-      return viewParam;
-    }
-    return 'home';
-  });
-  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+  const initialLoc = resolveViewFromLocation();
+  const [activeView, setActiveView] = useState<ViewMode>(initialLoc.view);
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(initialLoc.productId ?? null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [filterState, setFilterStateState] = useState<FilterState>(initialFilters);
@@ -172,12 +198,19 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const inFlightCartRefreshRef = useRef<Promise<CartSummaryDto | null> | null>(null);
   const cartMutationQueueRef = useRef<Promise<unknown>>(Promise.resolve());
 
-  // Eliminar cualquier carrito residual antiguo de localStorage
+  // Eliminar cualquier carrito residual antiguo de localStorage y escuchar popstate
   useEffect(() => {
     try {
       localStorage.removeItem('datacomp_cart');
       localStorage.removeItem('datacomp_user_orders');
     } catch {}
+    const onPopState = () => {
+      const next = resolveViewFromLocation();
+      setActiveView(next.view);
+      if (next.productId) setSelectedProductId(next.productId);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const refreshCart = useCallback(async (): Promise<CartSummaryDto | null> => {
@@ -617,12 +650,12 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     setActiveView(view);
     if (typeof window !== 'undefined') {
-      if (view === 'admin') {
-        window.history.replaceState({}, '', '/admin');
-      } else if (view === 'admin-login') {
-        window.history.replaceState({}, '', '/admin-login');
-      } else if (window.location.pathname.startsWith('/admin')) {
-        window.history.replaceState({}, '', '/');
+      const targetPath =
+        view === 'product-detail' && options?.productId
+          ? `/producto/${encodeURIComponent(options.productId)}`
+          : VIEW_PATHS[view] || '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ view, productId: options?.productId }, '', targetPath);
       }
     }
     if (options?.productId) setSelectedProductId(options.productId);

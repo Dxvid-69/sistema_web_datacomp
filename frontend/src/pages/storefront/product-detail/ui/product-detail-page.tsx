@@ -7,6 +7,7 @@ import { ProductCard } from '@/entities/product';
 import { productPublicQueries } from '@/entities/product/api/public/product-public.queries';
 import { productPublicApi } from '@/entities/product/api/public/product-public.api';
 import { productPublicKeys } from '@/entities/product/api/public/product-public.keys';
+import { operationsApi } from '@/entities/operations/api/operations.api';
 import { mapBackendProductToUiProduct } from '@/entities/product/lib/product.mapper';
 import {
   Star,
@@ -35,7 +36,7 @@ export const ProductDetailView: React.FC = () => {
     setFilterState,
     addToast
   } = useShop();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: detailData, isLoading: isDetailLoading } = useQuery({
@@ -108,6 +109,61 @@ export const ProductDetailView: React.FC = () => {
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [reviewTitle, setReviewTitle] = useState<string>('');
   const [reviewComment, setReviewComment] = useState<string>('');
+  const [stockAlertEmail, setStockAlertEmail] = useState<string>(user?.email || '');
+  const [isSubscribingAlert, setIsSubscribingAlert] = useState(false);
+
+  // SEO dinámico: Meta tags + JSON-LD Schema.org Product
+  React.useEffect(() => {
+    if (!product) return;
+    const prevTitle = document.title;
+    document.title = `${product.name} | DataComp Perú`;
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', `${product.name} (${product.brand}) a S/ ${product.price.toFixed(2)} con garantía oficial en DataComp Perú.`);
+
+    let ldScript = document.getElementById('product-jsonld') as HTMLScriptElement | null;
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = 'product-jsonld';
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
+    }
+    ldScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      sku: product.sku,
+      brand: { '@type': 'Brand', name: product.brand },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'PEN',
+        price: product.price,
+        availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      },
+    });
+
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [product?.id, product?.name, product?.price, product?.stock]);
+
+  const handleSubscribeStockAlert = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!product?.id || !stockAlertEmail.trim()) return;
+    setIsSubscribingAlert(true);
+    try {
+      const res = await operationsApi.subscribeStockAlert(product.id, stockAlertEmail.trim());
+      addToast('Alerta registrada', res.message, 'success');
+    } catch (err: any) {
+      addToast('Error', err?.response?.data?.message || 'No se pudo registrar tu alerta.', 'error');
+    } finally {
+      setIsSubscribingAlert(false);
+    }
+  };
 
   const createReviewMutation = useMutation({
     mutationFn: (payload: { productId: string; rating: number; title?: string; comment: string }) =>
@@ -470,6 +526,32 @@ export const ProductDetailView: React.FC = () => {
             >
               {isOutOfStock ? 'Producto agotado' : 'Comprar ahora'}
             </button>
+
+            {isOutOfStock && (
+              <form
+                onSubmit={handleSubscribeStockAlert}
+                className="mt-3 p-3.5 bg-amber-50 border border-amber-200 rounded-2xl space-y-2 text-xs"
+              >
+                <p className="font-bold text-amber-950">Avísame cuando vuelva el stock</p>
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={stockAlertEmail}
+                    onChange={(e) => setStockAlertEmail(e.target.value)}
+                    placeholder="tu@correo.com"
+                    className="flex-1 px-3 py-2 bg-white border border-amber-200 rounded-xl outline-none text-slate-900"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubscribingAlert}
+                    className="px-4 py-2 rounded-xl bg-[#09090B] text-white font-bold cursor-pointer shrink-0 disabled:opacity-50"
+                  >
+                    {isSubscribingAlert ? '...' : 'Avisarme'}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
 
           {/* Trust Guarantees Block (Matches Image 4) */}

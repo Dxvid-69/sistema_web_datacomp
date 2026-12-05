@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useShop } from '@/context/ShopContext';
 import { useAuth } from '@/context/AuthContext';
 import { orderCustomerApi, orderCustomerKeys } from '@/entities/order';
+import { operationsApi } from '@/entities/operations/api/operations.api';
 import { cartApi } from '@/entities/cart';
 import { ProductVisual } from '@/entities/product';
 import {
@@ -218,6 +219,34 @@ export const CheckoutView: React.FC = () => {
 
   const shippingCost = 0;
   const finalTotal = Math.max(0, cartSubtotal - cartDiscount + shippingCost);
+
+  const [isLookingUpDoc, setIsLookingUpDoc] = useState(false);
+
+  const handleLookupDocument = async (docType: 'DNI' | 'RUC', docNum: string) => {
+    if (!docNum.trim()) return;
+    setIsLookingUpDoc(true);
+    try {
+      const res = await operationsApi.lookupDocument(docType, docNum.trim());
+      if (docType === 'RUC') {
+        setBillingData((prev) => ({
+          ...prev,
+          companyName: res.fullName ? res.fullName.toUpperCase() : prev.companyName,
+          fiscalAddress: res.address || prev.fiscalAddress,
+        }));
+      } else if (res.fullName) {
+        setBillingData((prev) => ({ ...prev, fullName: res.fullName! }));
+      }
+      addToast(
+        res.fullName ? 'Datos completados' : 'Documento válido',
+        res.fullName ? `Se validó correctamente ${docType} ${docNum}.` : `Formato de ${docType} válido.`,
+        'success',
+      );
+    } catch (err: any) {
+      addToast('Documento inválido', err?.response?.data?.message || 'Verifica el número ingresado.', 'error');
+    } finally {
+      setIsLookingUpDoc(false);
+    }
+  };
 
   // Payment State - Stripe Hosted Checkout Redirection
   const [isProcessing, setIsProcessing] = useState(false);
@@ -1025,6 +1054,16 @@ export const CheckoutView: React.FC = () => {
                           placeholder="72849102"
                           className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#09090B] focus:bg-white text-slate-900 font-bold transition-colors"
                         />
+                        {billingData.documentType === 'DNI' && (
+                          <button
+                            type="button"
+                            disabled={isLookingUpDoc || billingData.documentNumber.length !== 8}
+                            onClick={() => handleLookupDocument('DNI', billingData.documentNumber)}
+                            className="px-3 py-2.5 rounded-xl bg-[#09090B] text-white font-bold text-[11px] disabled:opacity-40 cursor-pointer shrink-0"
+                          >
+                            {isLookingUpDoc ? '...' : 'Validar'}
+                          </button>
+                        )}
                       </div>
                     </div>
 
@@ -1070,14 +1109,24 @@ export const CheckoutView: React.FC = () => {
                       <label className="block font-bold text-slate-700 mb-1">
                         RUC *
                       </label>
-                      <input
-                        type="text"
-                        maxLength={11}
-                        value={billingData.ruc}
-                        onChange={(e) => setBillingData({ ...billingData, ruc: e.target.value.replace(/\D/g, '') })}
-                        placeholder="20608912401"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#09090B] focus:bg-white font-bold text-slate-900"
-                      />
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          maxLength={11}
+                          value={billingData.ruc}
+                          onChange={(e) => setBillingData({ ...billingData, ruc: e.target.value.replace(/\D/g, '') })}
+                          placeholder="20608912401"
+                          className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#09090B] focus:bg-white font-bold text-slate-900"
+                        />
+                        <button
+                          type="button"
+                          disabled={isLookingUpDoc || billingData.ruc.length !== 11}
+                          onClick={() => handleLookupDocument('RUC', billingData.ruc)}
+                          className="px-3 py-2.5 rounded-xl bg-[#09090B] text-white font-bold text-[11px] disabled:opacity-40 cursor-pointer shrink-0"
+                        >
+                          {isLookingUpDoc ? '...' : 'Validar'}
+                        </button>
+                      </div>
                     </div>
 
                     <div>

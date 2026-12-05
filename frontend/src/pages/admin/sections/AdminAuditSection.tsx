@@ -30,6 +30,27 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({ auditLogs 
     return matchesEntity && matchesAction && (user.includes(q) || ent.includes(q) || entId.includes(q));
   });
 
+  const availableEntities = Array.from(
+    new Set([
+      'productos',
+      'categorias',
+      'subcategorias',
+      'marcas',
+      'compras',
+      'inventarios',
+      'pedidos',
+      'envios',
+      'comprobantes',
+      'reclamos',
+      'garantias_rma',
+      'producto_resenas',
+      'cupones',
+      'clientes',
+      'usuarios',
+      ...auditLogs.map((l) => l.entidad).filter(Boolean),
+    ]),
+  ).sort();
+
   const {
     currentPage,
     setCurrentPage,
@@ -89,13 +110,11 @@ export const AdminAuditSection: React.FC<AdminAuditSectionProps> = ({ auditLogs 
             className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none bg-slate-50 text-slate-700 focus:border-[#FF3B1E]"
           >
             <option value="all">Todas las entidades</option>
-            <option value="productos">productos</option>
-            <option value="compras">compras</option>
-            <option value="inventarios">inventarios</option>
-            <option value="pedidos">pedidos</option>
-            <option value="envios">envios</option>
-            <option value="comprobantes">comprobantes</option>
-            <option value="usuarios">usuarios</option>
+            {availableEntities.map((entity) => (
+              <option key={entity} value={entity}>
+                {entity}
+              </option>
+            ))}
           </select>
 
           <select

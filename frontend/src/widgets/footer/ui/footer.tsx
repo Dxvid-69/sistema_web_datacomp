@@ -104,7 +104,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => navigateTo('order-confirmation')}
+                    onClick={() => navigateTo('warranty')}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     Cambios y devoluciones
@@ -170,7 +170,7 @@ export const Footer: React.FC = () => {
               <ul className="space-y-2.5 text-slate-400 text-xs">
                 <li>
                   <button
-                    onClick={() => navigateTo('order-confirmation')}
+                    onClick={() => navigateTo('terms')}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     Términos y condiciones
@@ -178,7 +178,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => navigateTo('order-confirmation')}
+                    onClick={() => navigateTo('privacy')}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     Política de privacidad específica
@@ -186,7 +186,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => navigateTo('order-confirmation')}
+                    onClick={() => navigateTo('privacy')}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     Política de datos personales
@@ -194,7 +194,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <button
-                    onClick={() => navigateTo('order-confirmation')}
+                    onClick={() => navigateTo('privacy')}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     Derecho ARCO y privacidad
@@ -207,7 +207,7 @@ export const Footer: React.FC = () => {
 
         {/* ========================================================
             BOTTOM BAR (MANDATED LAYOUT):
-            - LEFT: Medios de pago (Visa, Yape, Plin con imágenes adjuntas)
+            - LEFT: Medios de pago (Visa, Mastercard)
             - CENTER: Libro de Reclamaciones (imagen adjunta y accionable)
             - RIGHT: Logo o banner oficial
            ======================================================== */}
@@ -225,26 +225,6 @@ export const Footer: React.FC = () => {
                 </span>
               </div>
 
-              {/* Yape Image */}
-              <div className="rounded-xl overflow-hidden shadow-xs border border-zinc-700 h-10 w-10 bg-[#742384] flex items-center justify-center shrink-0">
-                <img
-                  src="/assets/yape-logo.png"
-                  alt="Yape"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Plin Image */}
-              <div className="rounded-full overflow-hidden shadow-xs border border-teal-500/30 h-10 w-10 bg-[#00BCD4] flex items-center justify-center shrink-0">
-                <img
-                  src="/assets/plin-logo.jpg"
-                  alt="Plin"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-
               {/* Mastercard Badge */}
               <div className="bg-white rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-0.5 shadow-xs border border-white/20 h-10 w-14">
                 <div className="w-3.5 h-3.5 rounded-full bg-red-500 opacity-90" />
@@ -259,7 +239,7 @@ export const Footer: React.FC = () => {
           {/* CENTRO: Libro de Reclamaciones con Imagen Adjunta y Accionable */}
           <div className="flex flex-col items-center justify-center text-center space-y-2">
             <button
-              onClick={() => setIsClaimsModalOpen(true)}
+              onClick={() => navigateTo('claims')}
               className="group flex flex-col items-center cursor-pointer p-2 rounded-2xl hover:bg-white/5 transition-all"
               title="Abrir Libro de Reclamaciones Virtual"
             >

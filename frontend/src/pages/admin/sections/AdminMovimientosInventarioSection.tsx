@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AdminPagination, useAdminPagination } from '@/shared/ui';
+import { operationsApi } from '@/entities/operations/api/operations.api';
 import {
   MovimientoInventario,
   MovimientoInventarioTipo,
@@ -12,7 +13,8 @@ import {
   Lock,
   Unlock,
   Search,
-  Warehouse
+  Warehouse,
+  Download
 } from 'lucide-react';
 
 interface AdminMovimientosInventarioSectionProps {
@@ -117,6 +119,20 @@ export const AdminMovimientosInventarioSection: React.FC<AdminMovimientosInventa
             <option value="RESERVA">Reserva</option>
             <option value="LIBERACION">Liberación</option>
           </select>
+
+          <button
+            type="button"
+            onClick={() =>
+              operationsApi.downloadAdminCsv(
+                '/admin/inventory/export-kardex-csv',
+                `kardex_inventario_${new Date().toISOString().split('T')[0]}.csv`,
+              )
+            }
+            className="bg-[#09090B] hover:bg-zinc-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+          >
+            <Download className="w-4 h-4" />
+            <span>Exportar Kardex CSV</span>
+          </button>
 
           {onNavigateToInventarios && (
             <button

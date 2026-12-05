@@ -43,6 +43,7 @@ import { AdminCategoriasSection } from '@/pages/admin/sections/AdminCategoriasSe
 import { AdminSubcategoriasSection } from '@/pages/admin/sections/AdminSubcategoriasSection';
 import { AdminMarcasSection } from '@/pages/admin/sections/AdminBrandsSection';
 import { AdminProductoEspecificacionesSection } from '@/pages/admin/sections/AdminProductoEspecificacionesSection';
+import { AdminReclamosSection, AdminGarantiasSection } from '@/pages/admin/sections/AdminReclamosGarantiasSection';
 import { AdminProductoPromocionesSection } from '@/pages/admin/sections/AdminProductoPromocionesSection';
 import { AdminInventariosSection } from '@/pages/admin/sections/AdminInventariosSection';
 import { AdminMovimientosInventarioSection } from '@/pages/admin/sections/AdminMovimientosInventarioSection';
@@ -85,7 +86,7 @@ function extractErrMsg(err: any, fallback: string): string {
 
 export const AdminLayout: React.FC = () => {
   const { isAdmin, openOrderDetail } = useAuth();
-  const { navigateTo, addToast } = useShop();
+  const { addToast } = useShop();
   const queryClient = useQueryClient();
 
   const [activeSection, setActiveSection] = useState<AdminSection>('dashboard');
@@ -1433,7 +1434,6 @@ export const AdminLayout: React.FC = () => {
           activeSection={activeSection}
           setActiveSection={setActiveSection}
           unreadCount={unreadNotifsCount}
-          onNavigateToStore={() => navigateTo('home')}
           isCollapsed={isSidebarCollapsed}
           onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
         />
@@ -1462,10 +1462,6 @@ export const AdminLayout: React.FC = () => {
                 setActiveSection={setActiveSection}
                 unreadCount={unreadNotifsCount}
                 onCloseMobile={() => setIsMobileSidebarOpen(false)}
-                onNavigateToStore={() => {
-                  setIsMobileSidebarOpen(false);
-                  navigateTo('home');
-                }}
               />
             </motion.div>
           </div>
@@ -1478,7 +1474,6 @@ export const AdminLayout: React.FC = () => {
           activeSection={activeSection}
           setActiveSection={setActiveSection}
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
-          onNavigateToStore={() => navigateTo('home')}
           notifications={notificationsList}
           unreadCount={unreadNotifsCount}
           onMarkAllAsRead={handleMarkAllAsRead}
@@ -1751,6 +1746,10 @@ export const AdminLayout: React.FC = () => {
                   onNavigateToInventario={() => setActiveSection('inventarios')}
                 />
               )}
+
+              {activeSection === 'reclamos' && <AdminReclamosSection />}
+
+              {activeSection === 'garantias' && <AdminGarantiasSection />}
 
               {activeSection === 'profile' && <AdminProfileSection />}
             </motion.div>

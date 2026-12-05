@@ -88,7 +88,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ onCloseMobile }) => {
       {/* Categoría */}
       <div>
         <h4 className="font-bold text-slate-900 text-xs mb-3">Categoría</h4>
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {categories.map((cat) => {
             const isChecked =
               filterState.category.toLowerCase() === cat.name.toLowerCase() ||
@@ -96,13 +96,13 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ onCloseMobile }) => {
             return (
               <label
                 key={cat.id}
-                className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 cursor-pointer"
+                className="flex items-center gap-2.5 py-0.5 text-slate-600 hover:text-slate-900 cursor-pointer select-none leading-snug"
               >
                 <input
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => handleCategoryToggle(cat.name)}
-                  className="rounded border-slate-300 text-[#FF3B1E] focus:ring-[#FF3B1E] accent-[#09090B] w-3.5 h-3.5 cursor-pointer"
+                  className="m-0 shrink-0 rounded border-slate-300 text-[#FF3B1E] focus:ring-[#FF3B1E] accent-[#09090B] w-4 h-4 cursor-pointer"
                 />
                 <span className={isChecked ? 'font-bold text-[#FF3B1E]' : ''}>{cat.name}</span>
               </label>
@@ -117,7 +117,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ onCloseMobile }) => {
           <h4 className="font-bold text-slate-900 text-xs mb-3">
             Subcategoría
           </h4>
-          <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+          <div className="space-y-1.5 max-h-52 overflow-y-auto pr-2">
             {subcategories.map((sub) => {
               const isChecked =
                 filterState.subCategory.toLowerCase() === sub.name.toLowerCase() ||
@@ -125,13 +125,13 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ onCloseMobile }) => {
               return (
                 <label
                   key={sub.id}
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 cursor-pointer"
+                  className="flex items-center gap-2.5 py-0.5 text-slate-600 hover:text-slate-900 cursor-pointer select-none leading-snug"
                 >
                   <input
                     type="checkbox"
                     checked={isChecked}
                     onChange={() => handleSubcategoryToggle(sub.name, sub.categoryName)}
-                    className="rounded border-slate-300 text-[#FF3B1E] focus:ring-[#FF3B1E] accent-[#09090B] w-3.5 h-3.5 cursor-pointer"
+                    className="m-0 shrink-0 rounded border-slate-300 text-[#FF3B1E] focus:ring-[#FF3B1E] accent-[#09090B] w-4 h-4 cursor-pointer"
                   />
                   <span className={isChecked ? 'font-bold text-[#FF3B1E]' : ''}>{sub.name}</span>
                 </label>
@@ -144,19 +144,19 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ onCloseMobile }) => {
       {/* Marca */}
       <div className="pt-4 border-t border-slate-100">
         <h4 className="font-bold text-slate-900 text-xs mb-3">Marca</h4>
-        <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+        <div className="space-y-1.5 max-h-52 overflow-y-auto pr-2">
           {brands.map((brand) => {
             const isChecked = filterState.brand.includes(brand.name);
             return (
               <label
                 key={brand.id}
-                className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 cursor-pointer"
+                className="flex items-center gap-2.5 py-0.5 text-slate-600 hover:text-slate-900 cursor-pointer select-none leading-snug"
               >
                 <input
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => handleBrandToggle(brand.name)}
-                  className="rounded border-slate-300 text-[#FF3B1E] focus:ring-[#FF3B1E] accent-[#09090B] w-3.5 h-3.5 cursor-pointer"
+                  className="m-0 shrink-0 rounded border-slate-300 text-[#FF3B1E] focus:ring-[#FF3B1E] accent-[#09090B] w-4 h-4 cursor-pointer"
                 />
                 <span className={isChecked ? 'font-bold text-[#FF3B1E]' : ''}>{brand.name}</span>
               </label>
@@ -197,25 +197,25 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ onCloseMobile }) => {
       </div>
 
       {/* Disponibilidad y Ofertas */}
-      <div className="pt-4 border-t border-slate-100 space-y-2.5">
-        <h4 className="font-bold text-slate-900 text-xs mb-2">Disponibilidad</h4>
-        <label className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+      <div className="pt-4 border-t border-slate-100 space-y-1.5">
+        <h4 className="font-bold text-slate-900 text-xs mb-2.5">Disponibilidad</h4>
+        <label className="flex items-center gap-2.5 py-0.5 text-slate-600 hover:text-slate-900 cursor-pointer select-none leading-snug">
           <input
             type="checkbox"
             checked={filterState.inStockOnly}
             onChange={() => setFilterState({ inStockOnly: !filterState.inStockOnly })}
-            className="rounded border-slate-300 text-[#FF3B1E] accent-[#09090B] w-3.5 h-3.5 cursor-pointer"
+            className="m-0 shrink-0 rounded border-slate-300 text-[#FF3B1E] accent-[#09090B] w-4 h-4 cursor-pointer"
           />
           <span className={filterState.inStockOnly ? 'font-bold text-[#FF3B1E]' : ''}>
             Solo con stock disponible
           </span>
         </label>
-        <label className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+        <label className="flex items-center gap-2.5 py-0.5 text-slate-600 hover:text-slate-900 cursor-pointer select-none leading-snug">
           <input
             type="checkbox"
             checked={filterState.onSaleOnly}
             onChange={() => setFilterState({ onSaleOnly: !filterState.onSaleOnly })}
-            className="rounded border-slate-300 text-[#FF3B1E] accent-[#09090B] w-3.5 h-3.5 cursor-pointer"
+            className="m-0 shrink-0 rounded border-slate-300 text-[#FF3B1E] accent-[#09090B] w-4 h-4 cursor-pointer"
           />
           <span className={filterState.onSaleOnly ? 'font-bold text-[#FF3B1E]' : ''}>
             Solo productos en oferta

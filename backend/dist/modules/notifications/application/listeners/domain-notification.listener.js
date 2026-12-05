@@ -47,21 +47,75 @@ let DomainNotificationListener = DomainNotificationListener_1 = class DomainNoti
             if (!this.emailService.isConfigured())
                 return;
             try {
-                const order = await this.prisma.order.findUnique({
-                    where: { id: BigInt(ev.orderId) },
-                    include: { billing: true, customer: true },
-                });
+                const [order, storeSetting] = await Promise.all([
+                    this.prisma.order.findUnique({
+                        where: { id: BigInt(ev.orderId) },
+                        include: {
+                            billing: true,
+                            customer: true,
+                            shipping: true,
+                            details: { orderBy: { id: 'asc' } },
+                            payments: { orderBy: { createdAt: 'desc' }, take: 1 },
+                            receipts: { where: { id: BigInt(ev.receiptId) }, include: { series: true } },
+                        },
+                    }),
+                    this.prisma.storeSetting.findUnique({ where: { id: 1 } }),
+                ]);
                 const recipient = order?.billing?.email || order?.customer?.email;
-                if (!recipient)
+                if (!recipient || !order)
                     return;
+                const receipt = order.receipts[0];
+                const payment = order.payments[0];
+                const paymentMethod = payment?.cardBrand
+                    ? `Tarjeta ${payment.cardBrand.toUpperCase()}`
+                    : 'Pago en Línea';
+                const shippingAddress = order.shipping
+                    ? [
+                        order.shipping.destinationAddress,
+                        order.shipping.destinationDistrict,
+                        order.shipping.destinationProvince,
+                        order.shipping.destinationDepartment,
+                    ]
+                        .filter(Boolean)
+                        .join(', ')
+                    : undefined;
                 await this.emailService.sendReceiptEmail({
                     to: recipient,
-                    customerName: order.billing?.legalName || order.customer?.name || 'Cliente',
-                    orderNumber: order.number,
-                    receiptType: ev.receiptType,
-                    fullNumber: ev.fullNumber,
-                    total: ev.total,
-                    currency: order.currency,
+                    receipt: {
+                        fullNumber: ev.fullNumber,
+                        seriesCode: receipt?.series?.series || (ev.receiptType === 'FACTURA' ? 'F001' : 'B001'),
+                        number: Number(receipt?.number || 1),
+                        receiptType: ev.receiptType,
+                        orderNumber: order.number,
+                        issuerName: storeSetting?.businessName || storeSetting?.name || 'DATACOMP PERU S.A.C.',
+                        issuerRuc: storeSetting?.ruc || '20601248911',
+                        issuerAddress: storeSetting?.address || undefined,
+                        issuerPhone: storeSetting?.phone || undefined,
+                        issuerEmail: storeSetting?.contactEmail || undefined,
+                        customerName: order.billing?.legalName || order.customer?.name || 'Cliente',
+                        customerDocumentType: order.billing?.documentType,
+                        customerDocument: order.billing?.documentNumber,
+                        customerAddress: order.billing?.taxAddress || shippingAddress,
+                        paymentMethod,
+                        issuedAt: receipt?.issuedAt || order.createdAt,
+                        currency: order.currency,
+                        subtotal: Number(order.subtotal),
+                        discount: Number(order.discount),
+                        tax: Number(order.tax),
+                        total: Number(ev.total),
+                        status: receipt?.status || 'EMITIDO',
+                        items: order.details.map((d) => {
+                            const itemTotal = Number(d.total);
+                            return {
+                                description: d.productName,
+                                unitMeasure: 'UND',
+                                quantity: d.quantity,
+                                unitPrice: Number(d.unitPrice),
+                                subtotal: Number((itemTotal / 1.18).toFixed(2)),
+                                total: itemTotal,
+                            };
+                        }),
+                    },
                 });
             }
             catch (err) {

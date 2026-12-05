@@ -14,7 +14,6 @@ interface AdminHeaderProps {
   activeSection: AdminSection;
   setActiveSection: (sec: AdminSection) => void;
   onOpenMobileSidebar: () => void;
-  onNavigateToStore: () => void;
   notifications: AdminNotification[];
   unreadCount: number;
   onMarkAllAsRead: () => void;
@@ -26,7 +25,6 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   activeSection,
   setActiveSection,
   onOpenMobileSidebar,
-  onNavigateToStore,
   notifications,
   unreadCount,
   onMarkAllAsRead
@@ -92,6 +90,14 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
     sedes_retiro: {
       title: 'Sedes',
       subtitle: 'Puntos de recojo presencial en tienda'
+    },
+    garantias: {
+      title: 'Garantías RMA',
+      subtitle: 'Gestión de garantías técnicas por número de serie'
+    },
+    reclamos: {
+      title: 'Libro de Reclamaciones',
+      subtitle: 'Atención de reclamos y quejas INDECOPI'
     },
     shalom_agencias: {
       title: 'Shalom',

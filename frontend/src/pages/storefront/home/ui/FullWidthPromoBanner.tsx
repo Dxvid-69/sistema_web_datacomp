@@ -11,11 +11,11 @@ export const FullWidthPromoBanner: React.FC = () => {
   };
 
   return (
-    <section className="w-full relative overflow-hidden bg-[#0A0D14] cursor-pointer group select-none border-y border-zinc-800/80 shadow-md my-2">
+    <section className="w-full relative overflow-hidden bg-white cursor-pointer group select-none my-2">
       {/* Container con altura calibrada responsiva para preservar la proporción sin deformación ni recorte agresivo */}
       <div
         onClick={handleBannerClick}
-        className="relative w-full h-[220px] sm:h-[300px] md:h-[380px] lg:h-[440px] xl:h-[480px] 2xl:h-[540px] overflow-hidden flex items-center justify-center bg-[#09090B]"
+        className="relative w-full h-[220px] sm:h-[300px] md:h-[380px] lg:h-[440px] xl:h-[480px] 2xl:h-[540px] overflow-hidden flex items-center justify-center bg-white"
       >
         <img
           src={bannerMouseAtk}

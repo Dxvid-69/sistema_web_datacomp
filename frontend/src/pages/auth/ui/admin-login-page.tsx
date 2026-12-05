@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  ArrowLeft,
   AlertCircle
 } from 'lucide-react';
 import adminLoginBg from '@/assets/admin-login-bg.jpg';
@@ -84,16 +83,6 @@ export const AdminLoginView: React.FC = () => {
 
       {/* Sutil halo ambiental suave */}
       <div className="absolute inset-0 bg-radial-gradient from-white/20 via-transparent to-slate-900/10 pointer-events-none" />
-
-      {/* Botón sutil flotante superior: Volver a la tienda */}
-      <button
-        type="button"
-        onClick={() => navigateTo('home')}
-        className="absolute top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-white/70 hover:bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/80 shadow-2xs transition-all cursor-pointer z-20 active:scale-95"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" />
-        <span>Volver a la tienda</span>
-      </button>
 
       {/* ============================================================== */}
       {/* CARD CENTRAL DE LOGIN ADMINISTRATIVO (ESTRUCTURA IDÉNTICA)     */}

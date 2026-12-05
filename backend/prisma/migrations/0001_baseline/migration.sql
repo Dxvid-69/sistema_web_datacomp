@@ -611,4 +611,51 @@ BEGIN
 END; $$;
 CREATE TRIGGER trg_confirmar_pedido BEFORE INSERT OR UPDATE OF estado ON pedidos FOR EACH ROW EXECUTE FUNCTION validar_confirmacion_pedido();
 CREATE SEQUENCE IF NOT EXISTS pedido_numero_seq START WITH 1001;
+
+CREATE TABLE IF NOT EXISTS reclamos (
+  id BIGSERIAL PRIMARY KEY,
+  codigo VARCHAR(30) NOT NULL UNIQUE,
+  tipo VARCHAR(20) NOT NULL DEFAULT 'RECLAMO',
+  nombre_cliente VARCHAR(200) NOT NULL,
+  tipo_documento VARCHAR(20) NOT NULL,
+  numero_documento VARCHAR(30) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  telefono VARCHAR(30) NOT NULL,
+  pedido_numero VARCHAR(40),
+  detalle TEXT NOT NULL,
+  pedido_consumidor TEXT NOT NULL,
+  estado VARCHAR(30) NOT NULL DEFAULT 'PENDIENTE',
+  respuesta_proveedor TEXT,
+  respondido_en TIMESTAMPTZ(6),
+  created_at TIMESTAMPTZ(6) NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ(6) NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS garantias_rma (
+  id BIGSERIAL PRIMARY KEY,
+  codigo VARCHAR(30) NOT NULL UNIQUE,
+  pedido_numero VARCHAR(40) NOT NULL,
+  cliente_id BIGINT REFERENCES clientes(id) ON DELETE SET NULL,
+  cliente_email VARCHAR(254) NOT NULL,
+  producto_sku VARCHAR(80) NOT NULL,
+  producto_nombre VARCHAR(255) NOT NULL,
+  numero_serie VARCHAR(120) NOT NULL,
+  motivo TEXT NOT NULL,
+  estado VARCHAR(30) NOT NULL DEFAULT 'SOLICITADO',
+  diagnostico TEXT,
+  resolucion TEXT,
+  created_at TIMESTAMPTZ(6) NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ(6) NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS alertas_stock (
+  id BIGSERIAL PRIMARY KEY,
+  producto_id BIGINT NOT NULL REFERENCES productos(id) ON DELETE CASCADE,
+  email VARCHAR(254) NOT NULL,
+  notificado BOOLEAN NOT NULL DEFAULT FALSE,
+  notificado_en TIMESTAMPTZ(6),
+  created_at TIMESTAMPTZ(6) NOT NULL DEFAULT NOW(),
+  UNIQUE (producto_id, email)
+);
+
 COMMIT;

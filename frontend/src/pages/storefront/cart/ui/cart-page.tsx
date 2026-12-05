@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useShop } from '@/context/ShopContext';
 import { useAuth } from '@/context/AuthContext';
 import { ProductVisual } from '@/entities/product';
+import { operationsApi } from '@/entities/operations/api/operations.api';
 import {
   ShoppingBag,
   Trash2,
@@ -10,11 +11,12 @@ import {
   ChevronRight,
   ChevronLeft,
   Lock,
-  Tag
+  Tag,
+  FileDown
 } from 'lucide-react';
 
 export const CartView: React.FC = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const {
     cart,
     removeFromCart,
@@ -27,6 +29,29 @@ export const CartView: React.FC = () => {
     couponCode,
     addToast
   } = useShop();
+  const [isDownloadingQuote, setIsDownloadingQuote] = useState(false);
+
+  const handleDownloadQuote = async () => {
+    if (cart.length === 0) return;
+    setIsDownloadingQuote(true);
+    try {
+      await operationsApi.downloadQuotePdf({
+        customerName: user ? `${user.firstName} ${user.lastName}`.trim() : undefined,
+        documentNumber: user?.documentNumber || undefined,
+        items: cart.map((c) => ({
+          sku: c.product.sku,
+          name: c.product.name,
+          quantity: c.quantity,
+          unitPrice: c.product.price,
+        })),
+      });
+      addToast('Cotización descargada', 'Se generó tu cotización formal DataComp en PDF.', 'success');
+    } catch {
+      addToast('Error', 'No se pudo generar la cotización en PDF.', 'error');
+    } finally {
+      setIsDownloadingQuote(false);
+    }
+  };
 
   const [inputCoupon, setInputCoupon] = useState('');
   const [couponError, setCouponError] = useState('');
@@ -336,13 +361,23 @@ export const CartView: React.FC = () => {
           </div>
 
           {/* Big CTA: Finalizar compra > (Red/Orange #FF3B1E) */}
-          <div>
+          <div className="space-y-2.5">
             <button
               onClick={() => navigateTo('checkout')}
               className="w-full bg-[#FF3B1E] hover:bg-[#E03016] text-white py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.99] cursor-pointer"
             >
               <span>Finalizar compra</span>
               <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadQuote}
+              disabled={isDownloadingQuote}
+              className="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 py-2.5 px-5 rounded-full font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <FileDown className="w-4 h-4 text-[#FF3B1E]" />
+              <span>{isDownloadingQuote ? 'Generando PDF...' : 'Descargar Cotización (PDF)'}</span>
             </button>
           </div>
 

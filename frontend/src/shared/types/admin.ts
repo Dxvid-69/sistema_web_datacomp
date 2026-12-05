@@ -35,6 +35,8 @@ export type AdminSection =
   | 'permisos'
   | 'auditorias'
   | 'notificaciones'
+  | 'reclamos'
+  | 'garantias'
   | 'configuracion_tienda'
   | 'reporte_ventas'
   | 'reporte_inventario'

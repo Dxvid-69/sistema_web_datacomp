@@ -16,6 +16,10 @@ const envSchema = z.object({
     .string()
     .optional()
     .default(''),
+  whatsappNumber: z
+    .string()
+    .optional()
+    .default(''),
 });
 
 const rawOrigin = import.meta.env.VITE_API_ORIGIN;
@@ -27,6 +31,7 @@ const parsed = envSchema.safeParse({
   prefix: import.meta.env.VITE_API_PREFIX || '/api/v1',
   stripePublicKey: import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || import.meta.env.VITE_STRIPE_PUBLIC_KEY,
   googleClientId: import.meta.env.VITE_GOOGLE_CLIENT_ID || '',
+  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
 });
 
 export const apiConfig = parsed.success
@@ -36,6 +41,7 @@ export const apiConfig = parsed.success
       prefix: '/api/v1',
       stripePublicKey: '',
       googleClientId: '',
+      whatsappNumber: '',
     };
 
 export const API_BASE_URL = `${apiConfig.origin.replace(/\/+$/, '')}${apiConfig.prefix.replace(/\/+$/, '')}`;

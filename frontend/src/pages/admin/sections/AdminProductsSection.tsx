@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useShop } from '@/context/ShopContext';
+import { operationsApi } from '@/entities/operations/api/operations.api';
 import { AdminPagination, useAdminPagination } from '@/shared/ui';
 import { ToggleSwitch } from '@/shared/ui';
 
@@ -617,6 +618,25 @@ export const AdminProductsSection: React.FC<AdminProductsSectionProps> = ({
                       placeholder="https://images.unsplash.com/..."
                       className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#FF3B1E]"
                     />
+                    <label className="px-3 py-2 bg-[#09090B] hover:bg-zinc-800 text-white font-bold text-[11px] rounded-xl cursor-pointer shrink-0">
+                      Subir
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          try {
+                            const uploaded = await operationsApi.uploadProductImage(file);
+                            setFormImageUrl(uploaded.url);
+                            addToast('Imagen subida', 'La imagen se cargó correctamente.', 'success');
+                          } catch {
+                            addToast('Error', 'No se pudo subir la imagen (máx 5MB).', 'error');
+                          }
+                        }}
+                      />
+                    </label>
                   </div>
                 </div>
 
